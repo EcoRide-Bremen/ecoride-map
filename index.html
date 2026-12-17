@@ -4,6 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>EcoRide – Live-Karte</title>
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
 
   <!-- Supabase -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1356,7 +1360,7 @@
     <div class="panel-shell" id="panelShell">
       <div class="title" id="panelTitle">
         <span class="panel-handle" role="button" tabindex="0" aria-expanded="false" aria-label="Panel ziehen oder öffnen"></span>
-        <span class="title-text" id="panelStatusText">EcoRide</span>
+        <span class="title-text" id="panelStatusText" role="status" aria-live="polite">EcoRide</span>
       </div>
 
       <div class="panel-body" id="panelBody">
@@ -1367,7 +1371,7 @@
 
       <!-- Accordion Block 1: Abholpunkt – Header immer sichtbar -->
       <div class="pax-acc-block" id="paxAccBlock1">
-        <div class="pax-acc-header" id="paxAccHeader1" role="button" aria-expanded="true">
+        <div class="pax-acc-header" id="paxAccHeader1" role="button" tabindex="0" aria-expanded="true">
           <span class="pax-acc-label" id="paxAccLabel1">Abholung</span>
           <span class="pax-acc-value" id="paxAccVal1"></span>
           <span class="pax-acc-edit pax-map-icon" aria-hidden="true">
@@ -1389,10 +1393,12 @@
             </div>
             <div class="pax-address-choice-row" id="paxPickupAddressChoiceRow">
               <div class="pax-location-search" id="paxPickupLocationSearch">
-                <div class="pax-location-label">Adresseingabe</div>
+                <div class="pax-location-label" id="paxPickupLocationLabel">Adresseingabe</div>
                 <input
                   class="pax-location-input"
                   id="paxPickupLocationInput"
+                  aria-labelledby="paxPickupLocationLabel"
+                  aria-describedby="paxPickupLocationMessage"
                   type="search"
                   inputmode="search"
                   placeholder="Ort oder Adresse suchen"
@@ -1400,7 +1406,7 @@
                   enterkeyhint="search"
                 />
                 <div class="pax-location-results" id="paxPickupLocationResults"></div>
-                <div class="pax-location-message" id="paxPickupLocationMessage"></div>
+                <div class="pax-location-message" id="paxPickupLocationMessage" role="status" aria-live="polite"></div>
               </div>
               <button class="pax-map-clear-btn pax-address-clear-btn" id="btnPaxPickupAddressClear" type="button" hidden aria-label="Abholadresse aufheben" title="Abholadresse aufheben">X</button>
             </div>
@@ -1414,14 +1420,14 @@
                 <button class="pax-map-clear-btn" id="btnPaxMarkerClear" type="button" hidden aria-label="Treffpunkt aufheben" title="Treffpunkt aufheben">X</button>
               </div>
             </div>
-            <div class="pax-status" id="paxMarkerStatus"></div>
+            <div class="pax-status" id="paxMarkerStatus" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
       <!-- Accordion Block 3: Ziel – sichtbar sobald Abholpunkt gesetzt -->
       <div class="pax-acc-block" id="paxAccBlock3" style="display:none">
-        <div class="pax-acc-header" id="paxAccHeader3" role="button" aria-expanded="false">
+        <div class="pax-acc-header" id="paxAccHeader3" role="button" tabindex="0" aria-expanded="false">
           <span class="pax-acc-label">Ankunft</span>
           <span class="pax-acc-value" id="paxAccVal3">nicht gesetzt</span>
           <span class="pax-acc-edit pax-map-icon" aria-hidden="true">
@@ -1432,14 +1438,16 @@
             </svg>
           </span>
         </div>
-        <div class="pax-acc-body pax-closed" id="paxTargetBlock">
+        <div class="pax-acc-body pax-closed" id="paxTargetBlock" inert>
           <div class="pax-acc-inner">
             <div class="pax-address-choice-row" id="paxTargetAddressChoiceRow">
               <div class="pax-location-search" id="paxTargetLocationSearch">
-                <div class="pax-location-label">Adresseingabe</div>
+                <div class="pax-location-label" id="paxTargetLocationLabel">Adresseingabe</div>
                 <input
                   class="pax-location-input"
                   id="paxTargetLocationInput"
+                  aria-labelledby="paxTargetLocationLabel"
+                  aria-describedby="paxTargetLocationMessage"
                   type="search"
                   inputmode="search"
                   placeholder="Ort oder Adresse suchen"
@@ -1447,7 +1455,7 @@
                   enterkeyhint="search"
                 />
                 <div class="pax-location-results" id="paxTargetLocationResults"></div>
-                <div class="pax-location-message" id="paxTargetLocationMessage"></div>
+                <div class="pax-location-message" id="paxTargetLocationMessage" role="status" aria-live="polite"></div>
               </div>
               <button class="pax-map-clear-btn pax-address-clear-btn" id="btnPaxTargetAddressClear" type="button" hidden aria-label="Zieladresse aufheben" title="Zieladresse aufheben">X</button>
             </div>
@@ -1459,14 +1467,14 @@
               </button>
               <button class="pax-map-clear-btn" id="btnPaxTargetClear" type="button" hidden aria-label="Ziel aufheben" title="Ziel aufheben">X</button>
             </div>
-            <div class="pax-status" id="paxTargetStatus"></div>
+            <div class="pax-status" id="paxTargetStatus" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
       <!-- Accordion Block 2: Startzeitfenster – sichtbar sobald Abholpunkt gesetzt -->
       <div class="pax-acc-block" id="paxAccBlock2" style="display:none">
-        <div class="pax-acc-header" id="paxAccHeader2" role="button" aria-expanded="false">
+        <div class="pax-acc-header" id="paxAccHeader2" role="button" tabindex="0" aria-expanded="false">
           <span class="pax-acc-label">Startzeit</span>
           <span class="pax-acc-value" id="paxAccVal2">HH:MM</span>
           <span class="pax-acc-edit pax-time-icon" aria-hidden="true">
@@ -1476,20 +1484,20 @@
             </svg>
           </span>
         </div>
-        <div class="pax-acc-body pax-closed" id="paxTimeBlock">
+        <div class="pax-acc-body pax-closed" id="paxTimeBlock" inert>
           <div class="pax-acc-inner">
             <div class="pax-time-inner">
               <div class="pax-datetime-fields">
                 <div class="pax-date-field">
-                  <div class="pax-time-label">Datum</div>
+                  <div class="pax-time-label" id="paxDateLabel">Datum</div>
                   <div class="pax-time-input-wrap">
-                    <input id="paxDateInput" type="date" autocomplete="off" />
+                    <input id="paxDateInput" aria-labelledby="paxDateLabel" type="date" autocomplete="off" />
                   </div>
                 </div>
                 <div class="pax-time-field">
-                  <div class="pax-time-label">Startzeit eingeben</div>
+                  <div class="pax-time-label" id="paxTimeLabel">Startzeit eingeben</div>
                   <div class="pax-time-input-wrap">
-                    <input id="paxTimeInput" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" />
+                    <input id="paxTimeInput" aria-labelledby="paxTimeLabel" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" />
                   </div>
                 </div>
               </div>
@@ -1500,7 +1508,7 @@
               <button class="pax-search-btn" id="btnPaxSearch">Fahrer finden</button>
               <button class="pax-cancel-btn" id="btnPaxCancel">✕ Abbrechen</button>
             </div>
-            <p class="passenger-hint" id="paxHint">Abholpunkt setzen um Fahrer zu finden.</p>
+            <p class="passenger-hint" id="paxHint" role="status" aria-live="polite">Abholpunkt setzen um Fahrer zu finden.</p>
           </div>
         </div>
       </div>
@@ -1509,7 +1517,7 @@
       <div id="paxSearchBlock" style="display:none">
         <section class="pax-matching-sector" id="paxMatchingSector" aria-labelledby="paxMatchingTitle">
           <div class="pax-matching-title" id="paxMatchingTitle">Matching</div>
-          <div class="pax-match-status" id="paxMatchStatus"></div>
+          <div class="pax-match-status" id="paxMatchStatus" role="status" aria-live="polite"></div>
           <div class="pax-result-list" id="paxResultList"></div>
         </section>
       </div>
@@ -5505,6 +5513,54 @@
         }
       });
     });
+  </script>
+
+  <script>
+    // A11y: Accordion-Header per Tastatur bedienbar; aria-expanded/aria-disabled spiegeln den echten Zustand.
+    (function () {
+      const pairs = [
+        ["paxAccHeader1", "paxAccBody1"],
+        ["paxAccHeader3", "paxTargetBlock"],
+        ["paxAccHeader2", "paxTimeBlock"]
+      ];
+      pairs.forEach(([hid, bid]) => {
+        const hdr = document.getElementById(hid);
+        const body = document.getElementById(bid);
+        if (!hdr || !body) return;
+        hdr.setAttribute("aria-controls", bid);
+        const sync = () => {
+          const closed = body.classList.contains("pax-closed");
+          hdr.setAttribute("aria-expanded", closed ? "false" : "true");
+          if (closed && body.contains(document.activeElement)) hdr.focus();
+          body.inert = closed;
+          hdr.setAttribute("aria-disabled", hdr.classList.contains("locked") ? "true" : "false");
+        };
+        hdr.addEventListener("keydown", (e) => {
+          if (e.target !== hdr) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (!e.repeat) hdr.click();
+          }
+        });
+        const mo = new MutationObserver(sync);
+        mo.observe(body, { attributes: true, attributeFilter: ["class"] });
+        mo.observe(hdr, { attributes: true, attributeFilter: ["class"] });
+        sync();
+      });
+      const theme = document.getElementById("themeToggle");
+      if (theme) {
+        const syncTheme = () => theme.setAttribute("aria-pressed", document.body.classList.contains("theme-light") ? "true" : "false");
+        new MutationObserver(syncTheme).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        syncTheme();
+      }
+    })();
+
+    // PWA: expliziter Service-Worker (network-only, kein Cache), relative Pfade.
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
