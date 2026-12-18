@@ -3181,11 +3181,14 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
     // ─────────────────────────────────────────────────
     // CONFIG
     // ─────────────────────────────────────────────────
-   const CONFIG = window.ER_CONFIG ?? {
-    mapboxToken: "MAPBOX_TOKEN_PLACEHOLDER",
-    supabaseUrl: "https://ihpszsoivqcrkkiucjvv.supabase.co",
-    supabaseAnonKey: "SUPABASE_KEY_PLACEHOLDER",
-  };
+   const CONFIG = window.ER_CONFIG;
+    if (!CONFIG) {
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.textContent = 'Konfiguration fehlt';
+      (document.body || document.documentElement).prepend(message);
+      throw new Error('Konfiguration fehlt');
+    }
 
 
     // ─────────────────────────────────────────────────
