@@ -2328,7 +2328,7 @@ body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStand
   <div class="pax-b-walk" hidden><span class="pax-card-axis" aria-hidden="true"><span class="pax-card-line"></span></span><dt hidden>Fußweg zum Einstiegspunkt</dt><dd id="paxOwnWalk"><svg class="pax-walk-icon" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="2.5" r="1.25"/><path d="m3 8 3-2 2-1 2 3 3 1M8 5 7 9l-3 5m3-5 4 2 1 4"/></svg> <span id="paxOwnWalkText"></span></dd></div>
   <div class="trip-own-stop pax-route-stop trip-target pax-card-route-node"><span class="pax-card-axis" aria-hidden="true"><span class="pax-card-dot"></span></span><dt>Ziel</dt><dd id="paxOwnTarget">Ziel wählen</dd></div>
   <div class="pax-b-fare">
-   <div class="pax-b-seats"><dt>Plätze</dt><dd id="paxOwnSeats">—</dd></div>
+   <div class="pax-b-seats"><dt>Plätze</dt><dd id="paxOwnSeats">–</dd></div>
    <div class="pax-b-seatprice"><dt>Preis pro Sitz</dt><dd id="paxOwnSeatPrice">—</dd></div>
   </div>
   <div class="pax-b-more">
@@ -2539,7 +2539,26 @@ body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStand
   <script src="config.js"></script>
 
   <script>const paxSimpleUi={consent:null,queued:false,lastKey:null,timer:null,send:null,chosen:null,choiceGeneration:0,expiryShown:null};
-function paxSeatCountDisplay(){const v=document.getElementById('paxSeatsInput')?.value;return /^[1-8]$/.test(v||'')?Number(v):null;}
+// Presentation only: a default or an automatic quote is not a seat choice.
+let paxExplicitSeatValue=null;
+function paxSeatDisplayText(request,row){
+ const value=document.getElementById('paxSeatsInput')?.value;
+ const count=request?(row?.request_seats??request.seats):value===paxExplicitSeatValue?Number(value):null;
+ return Number.isInteger(count)&&count>0?count+(count===1?' Sitz':' Sitze'):'–';
+}
+function installPaxSeatDisplay(){
+ const input=document.getElementById('paxSeatsInput');
+ if(!input)return;
+ const choose=e=>{
+  if(!e.isTrusted||input.disabled||e.isComposing)return;
+  if(e.type==='keydown'&&e.key!=='Enter')return;
+  paxExplicitSeatValue=/^[1-8]$/.test(input.value)?input.value:null;
+  const m=paxOwnRideModel();
+  if(!m?.request)paxOwnSet('paxOwnSeats',paxSeatDisplayText(null,null));
+ };
+ input.addEventListener('input',choose);
+ input.addEventListener('keydown',choose);
+}
 function paxFreshBoardRelation(s){
  const r=s.row,n=r&&tripProtocol.nodes.get(r.request_id);
  return r&&s.q?.id===r.request_id&&protocolReadHealthy()&&protocolServerNow()!==null&&protocolCurrent(v3View.key)&&tripProtocol.key===v3View.key&&v3Bound(n)&&n.row===r&&Number.isSafeInteger(r.read_revision)&&r.read_revision>=(v3View.floors.get(r.ride_id)||0)?r:null;
@@ -2636,9 +2655,7 @@ function paxCard01Presentation(){
  set('paxOwnPlanTime',wishAt?paxBoardWhen(wishAt):'',!!wishAt);
  set('paxOwnWishTime',null,false);set('paxOwnPickupTime',null,false);
  const driver=selected&&m.driver&&!/nicht verfügbar|nicht erfasst/i.test(m.driver);set('paxOwnDriver',driver?m.driver:'',!!driver&&!s.row);
- const seatCount=q?(s.row?.request_seats??q.seats):paxSeatCountDisplay();
- const seatText=Number.isInteger(seatCount)&&seatCount>0?seatCount+(seatCount===1?' Sitz':' Sitze'):'';
- set('paxOwnSeats',seatText||'—');
+ set('paxOwnSeats',paxSeatDisplayText(q,s.row));
 
  const price=document.getElementById('paxOwnPrice');if(price)price.parentElement.hidden=!selected||!price.textContent.trim();
  const row=m&&!m.signedOut&&!m.authChecking&&!m.ambiguous&&q&&q.mitfahrer_id===authUser?.id&&protocolRows().find(r=>r.request_id===q.id&&r.ride_id===q.ride_id&&r.request_status===q.status);
@@ -2676,7 +2693,7 @@ function paxSimpleCompact(){
  const at=state.at,wish=m?.selection?.protocolWish,ride=m?.rideId&&activeRides.get(m.rideId);setrow('paxOwnWishTime',selected&&!!wish&&protocolTime(wish)!==protocolTime(at));setrow('paxOwnPickupTime',false);
  setrow('paxOwnDriver',selected&&!state.row&&!!m?.driver&&!/nicht verfügbar|nicht erfasst/i.test(m.driver));
  const row=state.row,mode=s?.quote.mode||state.mode,price=s?Number(s.quote.full_price):row?.request_price!=null?Number(row.request_price):null;
- paxOwnSet('paxOwnBookingMode',mode==='regular'?'Regulär':mode==='short'?'Kurzfristig':'');setrow('paxOwnBookingMode',selected&&['regular','short'].includes(mode));const seats=s?.quote.seats||row?.request_seats||m?.request?.seats;const seatN=Number.isInteger(seats)?seats:paxSeatCountDisplay();paxOwnSet('paxOwnSeats',seatN?seatN+(seatN===1?' Sitz':' Sitze'):'—');const seatInput=document.getElementById('paxSeatsInput');if(seatInput)seatInput.disabled=!!m?.request||!authUser?.id||authV1Checking;
+ paxOwnSet('paxOwnBookingMode',mode==='regular'?'Regulär':mode==='short'?'Kurzfristig':'');setrow('paxOwnBookingMode',selected&&['regular','short'].includes(mode));const seatInput=document.getElementById('paxSeatsInput');if(seatInput)seatInput.disabled=!!m?.request||!authUser?.id||authV1Checking;
  paxOwnSet('paxOwnPrice',Number.isFinite(price)?price.toLocaleString('de-DE',{style:'currency',currency:'EUR'}):'');setrow('paxOwnPrice',selected&&Number.isFinite(price));
  const area=document.getElementById('paxRideProtocolArea');if(area)area.hidden=!m?.request;
  const status=document.getElementById('paxOwnRequestStatus');if(status){if(!selected&&!m?.signedOut&&!m?.authChecking&&!m?.unresolved&&!m?.ambiguous)status.textContent='';else if(r)status.textContent='Einstiegspunkt vorgeschlagen';else if(m?.request?.status==='offen')status.textContent='Anfrage gesendet – wartet auf Fahrer';else if(m?.request?.status==='angenommen')status.textContent=state.agreed?'Mitfahrt vereinbart':'Mitfahrt angenommen – Treffzeit wird geprüft';}
@@ -2851,6 +2868,7 @@ function paxRequestResult(){const v=paxOwnRideView.choice;return currentPaxOwnVi
 function v3InitialSyncBeforeShortR3(){if(TRIP_ROLE!=='passenger')return;const s=shortUi.selection;if(s&&!shortSelection(s.ride)){s.confirmed=false;shortUi.selection=null;}}
 function v3InitialSync(){v3InitialSyncBeforeShortR3();shortPaint();}
 function v3InitialInstall(){if(TRIP_ROLE!=='passenger')return;
+ installPaxSeatDisplay();
  const inputs=new Set(['paxSeatsInput','paxDateInput','paxTimeInput','paxWishOffset','paxPickupLocationInput','paxTargetLocationInput']);
  for(const type of ['input','change'])document.getElementById('passengerPanel')?.addEventListener(type,e=>{if(inputs.has(e.target?.id)){if(e.target.id==='paxSeatsInput'){if(e.target.dataset.qtyLastProcessed===e.target.value)return;e.target.dataset.qtyLastProcessed=e.target.value;}paxRequestInvalidate();shortPaint();paxSimpleQueue();if(e.target.id==="paxSeatsInput")renderPaxResults(paxRideResults);}},true);
  const resets=new Set(['btnPaxPickupReset','btnPaxTargetReset','btnPaxTimeReset','btnPaxResetDraft','btnPaxCancel','btnPaxGps','btnPaxUseGps','btnPaxMarker','btnPaxTarget','authV1Logout']);
@@ -6789,6 +6807,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
 	        updatePaxUI();
 	        return;
 	      }
+	      paxExplicitSeatValue=null;
 	      bumpPassengerOperationGeneration();
 	      bumpPaxDraftGeneration();
 	      bumpPaxPickupSelectionGeneration();
