@@ -2069,7 +2069,8 @@ body.theme-light #paxOwnRideCard{background:rgba(15,23,42,.025);border-color:rgb
 /* Auftrag01 UI finish: driver-reference frame/type/axis; passenger card only. */
 #paxOwnRideCard{--status-bg:rgba(17,24,37,.5);--status-border:rgba(255,255,255,.08);--text-muted:rgba(234,240,255,.78);background:var(--status-bg);border:1px solid var(--status-border);border-radius:8px;padding:14px 14px 13px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
 body.theme-light #paxOwnRideCard{--status-bg:rgba(255,255,255,.86);--status-border:rgba(15,23,42,.10);--text-muted:rgba(17,24,39,.72);background:rgba(255,255,255,.94);border-color:rgba(15,23,42,.10);box-shadow:0 12px 28px rgba(15,23,42,.10)}
-#paxOwnRideCard h2{font-size:1.0625rem;margin:0 0 8px}#paxOwnRideCard .pax-card-section-title{font-size:.8125rem;margin:12px 0 8px;padding-top:10px}
+#paxOwnRideCard h2{font-size:1.5rem;font-weight:700;line-height:normal;margin:calc(.83em - 8px) 0}
+#paxOwnRideCard #btnPaxMyRide{font-weight:inherit;line-height:inherit;padding:0}#paxOwnRideCard .pax-card-section-title{font-size:.8125rem;margin:12px 0 8px;padding-top:10px}
 #paxOwnRideCard #paxOwnRideDetails{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important;gap:0!important;margin:0 0 10px}
 #paxOwnRideCard #paxOwnRideDetails>div{grid-column:1/-1;border:0;padding:4px 0;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:8px}
 #paxOwnRideCard #paxOwnRideDetails dt{font-size:.6875rem;line-height:1.2;font-weight:800;color:var(--text-muted);opacity:1}
@@ -2078,7 +2079,8 @@ body.theme-light #paxOwnRideCard{--status-bg:rgba(255,255,255,.86);--status-bord
 #paxOwnRideCard #paxOwnRideDetails>.pax-card-route-node dt{text-transform:uppercase;letter-spacing:.05em;margin:0 0 3px}
 #paxOwnRideCard #paxOwnRideDetails>.pax-card-route-node dd{font-size:.875rem;line-height:1.35}
 #paxOwnRideCard .pax-card-axis{position:absolute;left:0;top:0;bottom:0;width:20px;display:grid;justify-items:center;padding-top:3px}
-#paxOwnRideCard .pax-card-dot{width:9px;height:9px;border-radius:999px;background:var(--fg);opacity:.72;border:2px solid var(--status-bg);box-shadow:0 0 0 1px var(--status-border);z-index:1}
+#paxOwnRideCard .pax-card-dot{box-sizing:border-box;width:9px;height:9px;border-radius:999px;background:var(--fg);opacity:.72;border:2px solid var(--status-bg);box-shadow:0 0 0 1px var(--status-border);z-index:1}
+body.theme-light #paxOwnRideCard .pax-card-dot{border-color:rgba(255,255,255,.94)}
 #paxOwnRideCard .pax-card-line{position:absolute;top:9px;bottom:-9px;width:1px;background:var(--status-border)}
 #paxOwnRideCard #paxOwnRideDetails>.pax-terms-row{display:flex;border-top:1px solid var(--status-border);padding-top:8px;margin-top:6px;gap:8px 18px}
 #paxOwnRideCard .pax-terms-row:not(:has(>div:not([hidden]))){display:none!important}
