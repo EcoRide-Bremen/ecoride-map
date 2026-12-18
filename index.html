@@ -2105,9 +2105,9 @@ body.theme-light #passengerPanel>#paxAccBlock1{background:rgba(255,255,255,.86);
 
 /* Dein Standort: one group, three equal paths; the selected path is marked by its border and aria state only. */
 #paxAccBlock1 .pax-standort{display:grid;gap:10px}
-#paxStandortGroup .pax-btn-sub[hidden]{display:none}
+#paxStandortGroup .pax-btn-sub[hidden],#paxGpsAcquireBlock .pax-btn-sub[hidden]{display:none}
 #paxAccBlock1 .pax-standort-path{display:grid;gap:8px;margin:0}
-#paxAccBlock1 #btnPaxGps{border-radius:12px}
+#paxGpsAcquireBlock #btnPaxGps{border-radius:12px}
 
 /* Auftrag03: existing passenger Start block only. */
 #passengerPanel>#paxAccBlock1{display:grid;gap:11px;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
@@ -2129,6 +2129,22 @@ body.theme-light #passengerPanel>#paxAccBlock1{background:rgba(255,255,255,.86);
 #paxAccBlock1 #btnPaxMarker{border-radius:12px}
 #paxAccBlock1 #btnPaxMarker.active-pax{border-color:rgba(74,222,128,.62);box-shadow:0 0 0 1px rgba(74,222,128,.14)}
 #paxAccBlock1 #btnPaxPickupReset{min-height:52px;border-radius:12px}
+/* Einstiegspunkt: four fixed rows; the "aktiv" lines are reserved so selecting never shifts the layout. */
+#paxAccBlock1 .pax-standort{gap:11px}
+#paxAccBlock1 .pax-standort-option{display:grid;gap:8px;min-width:0;width:100%}
+.pax-gps-acquire{display:grid;gap:8px;min-width:0;width:100%}
+#paxAccBlock1 .pax-active-status{margin:0 0 -4px;min-height:18px;color:#4ade80;font-size:14px;font-weight:700;line-height:1.25;text-align:left;visibility:hidden}
+#paxAccBlock1 .pax-active-status[data-active="true"]{visibility:visible}
+#paxAccBlock1 .pax-address-active-text{display:block;visibility:hidden;color:#4ade80;font-size:14px;font-weight:700;line-height:1.25;margin-top:-3px;text-align:center}
+#paxAccBlock1 .pax-address-active-text[data-active="true"]{visibility:visible}
+#paxAccBlock1 #paxPickupLocationSearch #paxPickupLocationInput{height:36px;min-height:36px}
+#paxAccBlock1 .pax-start-address-field{padding-block:6px}
+#paxStandortGroup #btnPaxUseGps .pax-btn-sub[hidden]{display:block;visibility:hidden}
+#paxStandortGroup #btnPaxUseGps .pax-btn-sub,#paxStandortGroup #btnPaxMarker .pax-btn-sub{min-height:18px;line-height:18px;margin-top:0}
+#paxStandortGroup #btnPaxMarker.map-editing:not(.active-pax){border-color:var(--line);box-shadow:none}
+body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStandortGroup .pax-address-active-text,body.theme-light #paxStandortGroup .pax-choice-btn.active-pax .pax-btn-sub{color:#166534}
+#paxAccBlock1 #btnPaxUseGps{border-radius:12px}
+#paxAccBlock1 #btnPaxUseGps.active-pax{border-color:rgba(74,222,128,.62);box-shadow:0 0 0 1px rgba(74,222,128,.14)}
 #paxAccBlock1 #btnPaxPickupReset:disabled{opacity:.4;cursor:default}
 body.theme-light #passengerPanel>#paxAccBlock1{background:#fff}
 body.theme-light #paxAccBlock1 .pax-start-address-field{background:rgba(255,255,255,.94);border-color:rgba(15,23,42,.10)}
@@ -2144,6 +2160,12 @@ body.theme-light #paxAccBlock1 #paxMarkerHint{background:#EEF3F7;color:#334155}
 #paxAccBlock1 #paxMarkerHint #paxMarkerHintClose:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 #paxAccBlock1 #paxMarkerHint #paxMarkerHintClose:hover{background:rgba(128,128,128,.15)}
 /* Auftrag04: GPS adoption is a pickup choice, independent of the GPS card. */
+#paxAccBlock1 #paxPickupLocationSearch #paxPickupLocationInput{height:36px;min-height:36px}
+#paxAccBlock1 .pax-start-address-field{padding-block:6px}
+#paxStandortGroup #btnPaxUseGps .pax-btn-sub[hidden]{display:block;visibility:hidden}
+#paxStandortGroup #btnPaxUseGps .pax-btn-sub,#paxStandortGroup #btnPaxMarker .pax-btn-sub{min-height:18px;line-height:18px;margin-top:0}
+#paxStandortGroup #btnPaxMarker.map-editing:not(.active-pax){border-color:var(--line);box-shadow:none}
+body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStandortGroup .pax-address-active-text,body.theme-light #paxStandortGroup .pax-choice-btn.active-pax .pax-btn-sub{color:#166534}
 #paxAccBlock1 #btnPaxUseGps{border-radius:12px}
 #paxAccBlock1 #btnPaxUseGps.active-pax{border-color:rgba(74,222,128,.62);box-shadow:0 0 0 1px rgba(74,222,128,.14)}
 /* Native Mapbox drops retain their SVG, size and native anchor; paint-only overlap contour. */
@@ -2245,6 +2267,13 @@ body.theme-light #paxAccBlock1 #paxMarkerHint{background:#EEF3F7;color:#334155}
  <span id="paxOwnAnnouncement" class="pax-own-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
 </section>
 <!-- ORION_MY_RIDE_MARKUP_END -->
+            <div class="pax-gps-acquire" id="paxGpsAcquireBlock">
+              <div class="pax-location-label">Aktueller Standort</div>
+              <button class="pax-btn pax-choice-btn" id="btnPaxGps" type="button">
+                <span class="pax-btn-main">GPS verwenden</span>
+                <span class="pax-btn-sub" hidden></span>
+              </button>
+            </div>
       <!-- Accordion Block 1: Abholpunkt – Header immer sichtbar -->
       <div class="pax-acc-block" id="paxAccBlock1">
         <div class="pax-acc-header" id="paxAccHeader1">
@@ -2253,39 +2282,36 @@ body.theme-light #paxAccBlock1 #paxMarkerHint{background:#EEF3F7;color:#334155}
         </div>
         <div class="pax-acc-body" id="paxAccBody1">
           <div class="pax-acc-inner">
-            <div class="pax-standort" id="paxStandortGroup" role="group" aria-labelledby="paxStandortTitle">
-              <div class="pax-location-label" id="paxStandortTitle">Dein Standort</div>
-              <div class="pax-pickup-options pax-standort-path" id="paxPickupGpsChoice" data-path="gps">
-                <button class="pax-btn pax-choice-btn" id="btnPaxGps" type="button">
-                  <span class="pax-btn-main">GPS verwenden</span>
-                  <span class="pax-btn-sub" hidden></span>
-                </button>
-                <button class="pax-btn pax-choice-btn" id="btnPaxUseGps" type="button">
-                  <span class="pax-btn-main">Als Einstiegspunkt übernehmen</span>
-                </button>
-              </div>
-              <div class="pax-address-choice-row pax-standort-path" id="paxPickupAddressChoiceRow" data-path="address">
-                <div class="pax-location-search" id="paxPickupLocationSearch">
-                  <div class="pax-start-address-field">
-                  <input
-                    class="pax-location-input"
-                    id="paxPickupLocationInput"
-                    type="search"
-                    inputmode="search"
-                    placeholder="Adresse eingeben"
-                    aria-label="Adresse eingeben"
-                    autocomplete="off"
-                    enterkeyhint="search"
-                  />
-                  <div class="pax-location-message" id="paxPickupLocationMessage"></div>
+            <div class="pax-standort" id="paxStandortGroup" role="group" aria-label="Einstiegspunkt wählen">
+              <div class="pax-standort-option" id="paxPickupAddressOption" data-path="address">
+                <p class="pax-active-status" id="paxPickupAddressStatus" data-active="false">aktiv</p>
+                <div class="pax-location-label">Einstiegsadresse</div>
+                <div class="pax-address-choice-row" id="paxPickupAddressChoiceRow">
+                  <div class="pax-location-search" id="paxPickupLocationSearch">
+                    <div class="pax-start-address-field">
+                    <input
+                      class="pax-location-input"
+                      id="paxPickupLocationInput"
+                      type="search"
+                      inputmode="search"
+                      placeholder="Einstiegsadresse eingeben"
+                      aria-label="Einstiegsadresse eingeben"
+                      autocomplete="off"
+                      enterkeyhint="search"
+                    />
+                    <span class="pax-address-active-text" id="paxPickupAddressActiveText" data-active="false">aktiv</span>
+                    <div class="pax-location-message" id="paxPickupLocationMessage"></div>
+                    </div>
+                    <div class="pax-location-results" id="paxPickupLocationResults"></div>
                   </div>
-                  <div class="pax-location-results" id="paxPickupLocationResults"></div>
                 </div>
               </div>
-              <div class="pax-pickup-options pax-standort-path" data-path="map">
+              <div class="pax-standort-option" id="paxPickupMapOption" data-path="map">
+                <p class="pax-active-status" id="paxPickupMapStatus" data-active="false">aktiv</p>
+                <div class="pax-location-label">Dein Einstiegspunkt</div>
                 <div class="pax-map-choice-row" id="paxPickupMapChoiceRow">
                   <button class="pax-btn pax-choice-btn" id="btnPaxMarker" type="button">
-                    <span class="pax-btn-main">Auf Karte wählen</span>
+                    <span class="pax-btn-main">Einstiegspunkt auf Karte wählen</span>
                     <span class="pax-btn-sub">Position selbst auf der Karte festlegen</span>
                   </button>
                   <div id="paxMarkerHint" role="status" hidden>
@@ -2294,14 +2320,22 @@ body.theme-light #paxAccBlock1 #paxMarkerHint{background:#EEF3F7;color:#334155}
                   </div>
                 </div>
               </div>
+              <div class="pax-standort-option" id="paxPickupGpsChoice" data-path="gps">
+                <p class="pax-active-status" id="paxPickupGpsStatus" data-active="false">aktiv</p>
+                <div class="pax-location-label">Aktuellen Standort verwenden</div>
+                <button class="pax-btn pax-choice-btn" id="btnPaxUseGps" type="button">
+                  <span class="pax-btn-main">Als Einstiegspunkt übernehmen</span>
+                  <span class="pax-btn-sub" hidden>aktiv</span>
+                </button>
+              </div>
+              <div class="pax-standort-option" id="paxPickupResetOption" data-path="reset">
+                <div class="pax-location-label">Auswahl</div>
+                <button class="pax-btn pax-choice-btn pax-reset-btn pax-pickup-reset-btn" id="btnPaxPickupReset" type="button">
+                  <span class="pax-btn-main">Löschen</span>
+                </button>
+              </div>
             </div>
             <div class="pax-status" id="paxMarkerStatus"></div>
-            <div class="pax-pickup-options">
-              <div class="pax-location-label">Auswahl</div>
-              <button class="pax-btn pax-choice-btn pax-reset-btn pax-pickup-reset-btn" id="btnPaxPickupReset" type="button">
-                <span class="pax-btn-main">Löschen</span>
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -2744,6 +2778,9 @@ function protocolPhase(iso,now=protocolServerNow()){const t=protocolTime(iso);if
 function paxGeneratedPickupDisplay(text){
  switch(text){
   case 'Gewählter Treffpunkt auf der angebotenen Route':
+  case 'Beim Senden gewählter GPS-Treffpunkt':
+  case 'Auf Karte gewählter Treffpunkt':
+  case 'Treffpunkt der Anfrage':
    return text.replace('Treffpunkt','Einstiegspunkt');
   default: return text;
  }
@@ -5020,6 +5057,8 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	      const isGps = confirmedGps && !paxMarkerMode && !addressEditing;
 	      const isAddress = confirmedAddress && !paxMarkerMode && !addressEditing;
 	      const isMap = confirmedMap && hasConfirmedPaxPickupMap() && !paxMarkerMode && !addressEditing;
+	      // One source variable, so at most one mode can be selected at any time.
+	      const activeMode = isGps ? "gps" : isAddress ? "address" : isMap ? "map" : null;
 
 	      if (paxMarkerMode) {
 	        return {
@@ -5028,14 +5067,15 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	          headerClassName: "pax-acc-value",
 	          bodyText: "Einstiegspunkt auf Karte wählen",
 	          bodyClassName: "pax-status",
-	          gpsActive: false,
+	          activeMode: null,
+          gpsActive: false,
 	          gpsMainText: "GPS-Standort",
 	          gpsSubText: "Aktuellen Standort verwenden",
 	          addressActive: false,
 	          addressEditing: false,
 	          mapActive: false,
 	          mapEditing: true,
-	          mapMainText: hasPendingPickup ? "Einstiegspunkt fixieren" : "Auf Karte wählen",
+	          mapMainText: hasPendingPickup ? "Einstiegspunkt fixieren" : "Einstiegspunkt auf Karte wählen",
 	          mapSubText: hasPendingPickup ? "Position übernehmen" : "Position selbst auf Karte festlegen",
 	          mapClearVisible: hasConfirmedPaxPickupMap()
 	        };
@@ -5047,17 +5087,32 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         headerClassName: hasPickup ? "pax-acc-value set" : "pax-acc-value",
         bodyText: "",
         bodyClassName: hasPickup ? "pax-status set" : "pax-status",
-	        gpsActive: isGps,
+	        activeMode,
+	        gpsActive: activeMode === "gps",
 	        gpsMainText: "GPS-Standort",
 	        gpsSubText: "Aktuellen Standort verwenden",
-	        addressActive: isAddress,
+	        addressActive: activeMode === "address",
 	        addressEditing,
-	        mapActive: isMap,
+	        mapActive: activeMode === "map",
 	        mapEditing: false,
-	        mapMainText: "Auf Karte wählen",
-	        mapSubText: "Position selbst auf Karte festlegen",
+	        mapMainText: "Einstiegspunkt auf Karte wählen",
+	        mapSubText: isMap ? "aktiv" : "Position selbst auf Karte festlegen",
 	        mapClearVisible: false
 	      };
+    }
+
+    // The three "aktiv" lines above the headings and the in-frame address line follow the single activeMode.
+    function syncPaxPickupModeStatus(pickupUi) {
+      const mode = pickupUi.activeMode;
+      for (const [id, on] of [
+        ["paxPickupAddressStatus", mode === "address"],
+        ["paxPickupAddressActiveText", mode === "address"],
+        ["paxPickupMapStatus", mode === "map"],
+        ["paxPickupGpsStatus", mode === "gps"]
+      ]) {
+        const el = document.getElementById(id);
+        if (el) el.dataset.active = String(on);
+      }
     }
 
     function updatePaxUI() {
@@ -5170,7 +5225,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	      if (pickupLocationInput) pickupLocationInput.disabled = paxSearchActive || onCooldown;
 	      if (targetLocationInput) targetLocationInput.disabled = paxSearchActive || onCooldown;
 	      syncLocationSearchSelectionUi("pickup", {
-	        active: !paxSearchActive && !onCooldown && pickupUi.addressActive,
+	        active: pickupUi.addressActive,
 	        editing: !paxSearchActive && !onCooldown && pickupUi.addressEditing,
 	        label: paxPickupLabel || "Adresse"
 	      });
@@ -5199,14 +5254,17 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	        btnMarker.classList.toggle("map-editing", !!pickupUi.mapEditing);
 	        btnMarker.setAttribute("aria-pressed", String(pickupUi.mapActive));
 	        if (btnMarkerMain) btnMarkerMain.textContent = pickupUi.mapMainText;
-	        if (btnMarkerSub) { btnMarkerSub.textContent = pickupUi.mapSubText.replace("auf Karte", "auf der Karte"); btnMarkerSub.hidden = pickupUi.mapActive; }
+	        if (btnMarkerSub) { btnMarkerSub.textContent = pickupUi.mapSubText.replace("auf Karte", "auf der Karte"); btnMarkerSub.hidden = false; }
 	      }
       const useGpsBtn = document.getElementById("btnPaxUseGps");
       if (useGpsBtn) {
         useGpsBtn.disabled = !canEditPaxGpsSelection() || !getPaxGpsPosition();
         useGpsBtn.classList.toggle("active-pax", pickupUi.gpsActive);
         useGpsBtn.setAttribute("aria-pressed", String(pickupUi.gpsActive));
+        const useGpsSub = useGpsBtn.querySelector(".pax-btn-sub");
+        if (useGpsSub) useGpsSub.hidden = !pickupUi.gpsActive;
       }
+      syncPaxPickupModeStatus(pickupUi);
       const markerHint = document.getElementById("paxMarkerHint");
       if (markerHint) markerHint.hidden = !paxMarkerMode;
       if (pickupResetBtn) {
@@ -8547,7 +8605,7 @@ function paxOwnRideModelBeforeR3(){
     let pickup='Nicht erfasst / nicht verfügbar',target='Nicht erfasst / nicht verfügbar';
     if(r&&[r.pickup_lat,r.pickup_lng].every(n=>(typeof n==='number'||typeof n==='string'&&n.trim()!=='')&&Number.isFinite(Number(n)))&&isValidLatLng(Number(r.pickup_lat),Number(r.pickup_lng)))pickup='Gespeicherter Einstiegspunkt der Anfrage';
     if(selection){
-      pickup=selection.pickup;
+      pickup=paxGeneratedPickupDisplay(selection.pickup);
       target=selection.target;
     }
     const details=ride?paxOwnRideDetails(ride):selection?{driver:selection.driver,departure:selection.departure,price:selection.price}:paxOwnRideDetails(null);
