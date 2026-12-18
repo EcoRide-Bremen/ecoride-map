@@ -3186,6 +3186,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       const message = document.createElement('p');
       message.setAttribute('role', 'alert');
       message.textContent = 'Konfiguration fehlt';
+      message.style.cssText = 'position:fixed;inset:0;z-index:2147483647;margin:0;padding:24px;background:#fff;color:#111;display:block';
       (document.body || document.documentElement).prepend(message);
       throw new Error('Konfiguration fehlt');
     }
