@@ -2110,7 +2110,7 @@ body.theme-light #paxOwnRideCard .pax-card-dot{border-color:rgba(255,255,255,.94
 }
 #paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-pickup:has(+.pax-b-walk:not([hidden])){padding-bottom:6px}
 #paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-pickup:has(+.pax-b-walk:not([hidden])) .pax-card-line{bottom:0}
-#paxOwnRideCard #paxOwnRideDetails dt:has(+ :is(#paxOwnPickup,#paxOwnTarget,#paxOwnMeetingTime)){text-transform:none}
+#paxOwnRideCard #paxOwnRideDetails dt:has(+ :is(#paxOwnDeparture,#paxOwnMeetingTime,#paxOwnPickup,#paxOwnTarget,#paxOwnSeats,#paxOwnSeatPrice)){font-family:inherit;font-size:11px;line-height:1.15;font-weight:800;text-transform:none}
 #paxOwnRideCard #tripStatusStrip{margin:8px 0;padding:8px 10px;border:1px solid currentColor;border-left-width:4px;border-radius:8px;font-size:13px;line-height:1.38;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:599.98px){#paxOwnRideCard h2{font-size:1.25rem}}
 /* Mobile typography as in the driver card (GPS): values 13px, 12px up to 390px; stop names 800. */
@@ -8591,7 +8591,7 @@ function paxOwnWishTime(){
 function paxOwnPlanningModel(){
   const pickupUi=getPaxPickupUiState(),targetUi=getPaxTargetUiState();
   const same=(a,b)=>a!==null&&a!==undefined&&b!==null&&b!==undefined&&Number.isFinite(Number(a))&&Number(a)===Number(b);
-  let pickup='Abholung noch wählen / bestätigen',target='Eigenes Ziel noch wählen / bestätigen';
+  let pickup='Einstiegspunkt wählen',target='Ziel wählen';
   const inputMatches=(role,label)=>{const input=document.getElementById(paxLocationSearchConfig[role].inputId);return !!input&&input.value.trim()===String(label||'').trim();};
   if(hasValidPaxPickup()&&isValidLatLng(Number(paxLat),Number(paxLng))&&!hasPendingPaxPickup()){
     if(pickupUi.gpsActive)pickup='Gewählter GPS-Einstiegspunkt';
