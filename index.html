@@ -2170,7 +2170,6 @@ body.theme-light #passengerPanel>#paxAccBlock1{background:rgba(255,255,255,.86);
 #paxAccBlock1 .pax-standort{display:grid;gap:10px}
 #paxStandortGroup .pax-btn-sub[hidden],#paxGpsAcquireBlock .pax-btn-sub[hidden]{display:none}
 #paxAccBlock1 .pax-standort-path{display:grid;gap:8px;margin:0}
-#paxGpsAcquireBlock #btnPaxGps{border-radius:12px}
 
 /* Auftrag03: existing passenger Start block only. */
 #passengerPanel>#paxAccBlock1{display:grid;gap:11px;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
@@ -2195,7 +2194,6 @@ body.theme-light #passengerPanel>#paxAccBlock1{background:rgba(255,255,255,.86);
 /* Einstiegspunkt: four fixed rows; the "aktiv" lines are reserved so selecting never shifts the layout. */
 #paxAccBlock1 .pax-standort{gap:11px}
 #paxAccBlock1 .pax-standort-option{display:grid;gap:8px;min-width:0;width:100%}
-.pax-gps-acquire{display:grid;gap:8px;min-width:0;width:100%}
 #paxAccBlock1 .pax-active-status{margin:0 0 -4px;min-height:18px;color:#4ade80;font-size:14px;font-weight:700;line-height:1.25;text-align:left;visibility:hidden}
 #paxAccBlock1 .pax-active-status[data-active="true"]{visibility:visible}
 #paxAccBlock1 .pax-address-active-text{display:block;visibility:hidden;color:#4ade80;font-size:14px;font-weight:700;line-height:1.25;margin-top:-3px;text-align:center}
@@ -2236,9 +2234,8 @@ body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStand
 #map .pax-pickup-marker{z-index:2}
 #map .pax-own-gps-marker.pax-drop-overlap>svg{filter:drop-shadow(1px 0 0 #2563EB) drop-shadow(-1px 0 0 #2563EB) drop-shadow(0 1px 0 #2563EB) drop-shadow(0 -1px 0 #2563EB)}
 /* Einstiegspunkt controls: one shared outer height, natural growth, content centered in both axes; hidden status takes no space. */
-#paxGpsAcquireBlock,#paxAccBlock1{--pax-ctl-h:64px}
-#paxOwnRideCard:not([hidden])~#paxGpsAcquireBlock{margin-top:12px}
-#paxGpsAcquireBlock #btnPaxGps,#paxAccBlock1 #btnPaxMarker,#paxAccBlock1 #btnPaxUseGps,#paxAccBlock1 #btnPaxPickupReset,#paxAccBlock1 .pax-start-address-field{box-sizing:border-box;min-height:var(--pax-ctl-h);height:auto;padding:10px 18px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#paxAccBlock1{--pax-ctl-h:64px}
+#paxAccBlock1 #btnPaxMarker,#paxAccBlock1 #btnPaxUseGps,#paxAccBlock1 #btnPaxPickupReset,#paxAccBlock1 .pax-start-address-field{box-sizing:border-box;min-height:var(--pax-ctl-h);height:auto;padding:10px 18px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #paxGpsAcquireBlock #btnPaxGps .pax-btn-sub[hidden],#paxStandortGroup #btnPaxUseGps .pax-btn-sub[hidden]{display:none}
 #paxAccBlock1 .pax-start-address-field{padding-block:9px}
 #paxAccBlock1 .pax-address-active-text{display:none;margin-top:0}
@@ -2254,6 +2251,24 @@ body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStand
 #paxAccBlock1 #paxPickupLocationInput:placeholder-shown:not(:focus){position:absolute;inset:0;width:100%;height:100%;opacity:0}
 #paxAccBlock1 #paxPickupLocationInput:placeholder-shown:not(:focus)+.pax-address-placeholder{display:block}
 #paxAccBlock1 #btnPaxUseGps .pax-btn-sub,#paxAccBlock1 #btnPaxMarker .pax-btn-sub{line-height:1.25}
+/* Driver GPS reference. Reserve the upper status line to prevent layout shifts. */
+#paxGpsAcquireBlock{box-sizing:border-box;width:auto;min-width:0;display:block;gap:normal;margin:12px 3px 10px;padding:13px 14px;border-radius:8px;background:rgba(17,24,37,.5);border:1px solid rgba(255,255,255,.08);box-shadow:none;font-family:system-ui,sans-serif;color:#eaf0ff}
+#paxGpsAcquireBlock #paxGpsLocationTitle{font-size:16px;font-weight:700;line-height:1.25;margin:0 0 10px;text-align:center;letter-spacing:normal}
+#paxGpsAcquireBlock #paxGpsActiveStatus{color:#4ade80;font-size:14px;font-weight:700;line-height:1.25;margin:0 0 4px;text-align:left}
+#paxGpsAcquireBlock #paxGpsActiveStatus[aria-hidden="true"]{visibility:hidden}
+#paxGpsAcquireBlock #paxGpsStateText[hidden]{display:none!important}
+#paxGpsAcquireBlock .pax-location-label{font-size:16px;font-weight:700;line-height:1.25;color:#eaf0ff;margin:0 0 8px;text-align:left}
+#paxGpsAcquireBlock #btnPaxGps{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;width:100%;min-width:0;min-height:60px;height:auto;padding:10px 18px;margin:0;border-radius:12px;font-family:Arial;font-size:14px;font-weight:600;gap:5px;color:#eaf0ff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);box-shadow:0 0 0 rgba(255,255,255,0)}
+#paxGpsAcquireBlock #btnPaxGps .pax-btn-main{font-size:14px;font-weight:700;line-height:1.25;color:inherit}
+#paxGpsAcquireBlock #paxGpsStateText{font-size:12px;font-weight:500;line-height:1.35;margin:0;color:rgba(229,231,235,.66)}
+#paxGpsAcquireBlock #btnPaxGps.active-pax{border-color:#4ade80;box-shadow:0 0 0 1px rgba(74,222,128,.14)}
+#paxGpsAcquireBlock #btnPaxGps.active-pax #paxGpsStateText{font-size:14px;font-weight:700;line-height:1.25;margin-top:-3px;color:#4ade80}
+#paxGpsAcquireBlock #btnPaxGps:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(255,255,255,.16)}
+body.theme-light #paxGpsAcquireBlock{color:#111827;background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.10);box-shadow:none}
+body.theme-light #paxGpsAcquireBlock .pax-location-label,body.theme-light #paxGpsAcquireBlock #btnPaxGps{color:#111827}
+body.theme-light #paxGpsAcquireBlock #btnPaxGps{background:rgba(15,23,42,.035);border-color:rgba(15,23,42,.08)}
+body.theme-light #paxGpsAcquireBlock #btnPaxGps.active-pax{border-color:#4ade80}
+body.theme-light #paxGpsAcquireBlock #btnPaxGps:focus-visible{box-shadow:0 0 0 2px rgba(15,23,42,.14)}
 </style>
 
 
@@ -2357,13 +2372,15 @@ body.theme-light #paxStandortGroup .pax-active-status,body.theme-light #paxStand
 <div id="paxRideProtocolArea"><section id="paxCheckinCard" class="pax-board-card" aria-labelledby="paxCheckinTitle"><h2 id="paxCheckinTitle" class="pax-board-title">Zeit und Check-in</h2><p id="paxCardTimeHint" class="pax-card-hint">–</p><div id="paxCardProtectedTime" hidden><div class="trip-time-overview"><p id="tripEta" class="trip-eta" aria-live="off"></p></div><section class="eco-checkin" id="ecoCheckin" aria-label="Eigener Zeit-Check-in"><p id="ecoCheckinStatus" role="status"></p><p id="ecoCheckinReminder"></p><p id="ecoCheckinMessage"></p><button id="ecoCheckinAction" type="button" hidden></button><div id="ecoReminderDraft" hidden><p id="ecoReminderText"></p><button id="ecoReminderSend" type="button">Senden</button><button id="ecoReminderCancel" type="button">Entwurf schließen</button></div><p id="ecoCheckinFeedback" role="status"></p></section></div></section><section id="paxAgreementCard" class="pax-board-card" aria-labelledby="paxAgreementTitle" hidden><h2 id="paxAgreementTitle" class="pax-board-title">Fahrtabsprachen</h2><p id="paxCardChatHint" class="pax-card-hint">–</p><p id="paxAgreementSummary" class="pax-card-hint" hidden></p><div id="paxCardProtectedChat" hidden><section id="tripProtocol" class="trip-protocol" aria-label="Fahrtabsprachen" aria-live="off"><h2 class="pax-card-inner-title">Fahrtabsprachen</h2><p id="tripNotice"></p><p id="tripPhase" role="status"></p><div id="tripRelations"></div></section></div>
 </section></div>
 <!-- ORION_MY_RIDE_MARKUP_END -->
-            <div class="pax-gps-acquire" id="paxGpsAcquireBlock">
+            <section id="paxGpsAcquireBlock" aria-labelledby="paxGpsLocationTitle">
+              <h3 id="paxGpsLocationTitle">GPS-Standort</h3>
+              <p id="paxGpsActiveStatus" aria-hidden="true">aktiv</p>
               <div class="pax-location-label">Aktueller Standort</div>
               <button class="pax-btn pax-choice-btn" id="btnPaxGps" type="button">
-                <span class="pax-btn-main">GPS verwenden</span>
-                <span class="pax-btn-sub" hidden></span>
+                <span class="pax-btn-main">GPS-Standort übernehmen</span>
+                <span class="pax-btn-sub" id="paxGpsStateText" hidden>aktiv</span>
               </button>
-            </div>
+            </section>
       <!-- Accordion Block 1: Abholpunkt – Header immer sichtbar -->
       <div class="pax-acc-block" id="paxAccBlock1">
         <div class="pax-acc-header" id="paxAccHeader1">
@@ -5411,13 +5428,14 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	      if (pickupAddressChoiceRow) pickupAddressChoiceRow.classList.remove("show-clear");
 	      if (targetAddressChoiceRow) targetAddressChoiceRow.classList.remove("show-clear");
       if (btnGps) {
-        const btnGpsMain = btnGps.querySelector(".pax-btn-main");
+        const gpsStatus = document.getElementById("paxGpsActiveStatus");
         const btnGpsSub = btnGps.querySelector(".pax-btn-sub");
         const gpsActive = !!getPaxGpsPosition();
         btnGps.disabled = !canEditPaxGpsSelection();
         if (btnGps.disabled) paxGpsRequestGeneration += 1;
-        if (btnGpsMain) btnGpsMain.textContent = "GPS verwenden";
-        if (btnGpsSub) { btnGpsSub.textContent = gpsActive ? "Standort bestimmt" : ""; btnGpsSub.hidden = !gpsActive; }
+        btnGps.classList.toggle("active-pax", gpsActive);
+        if (gpsStatus && gpsStatus.getAttribute("aria-hidden") !== String(!gpsActive)) gpsStatus.setAttribute("aria-hidden", String(!gpsActive));
+        if (btnGpsSub && btnGpsSub.hidden === gpsActive) btnGpsSub.hidden = !gpsActive;
       }
       if (btnMarker) {
         const btnMarkerMain = btnMarker.querySelector(".pax-btn-main");
