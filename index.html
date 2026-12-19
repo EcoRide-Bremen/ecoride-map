@@ -2322,6 +2322,8 @@ body.theme-light :is(#paxAccBlock2,#paxSeatsBlock) :is(#btnPaxTimeReset,#btnPaxS
 #passengerPanel.tab-focus :is(#btnPaxTimeReset,#btnPaxSeatsReset):focus{text-decoration:underline}
 #paxSeatsTitle{font-size:16px;font-weight:700;line-height:1.25;text-align:center}
 #paxSeatsInput{appearance:textfield}
+#paxSeatsInput:focus::placeholder{opacity:0}
+#paxSeatsTitle:focus{outline:none}
 #paxSeatsInput::-webkit-inner-spin-button,#paxSeatsInput::-webkit-outer-spin-button{appearance:none;margin:0}
 #paxHint:empty,#shortBookingFeedback:empty,.pax-location-message[hidden]{display:none}
 .pax-brand-title.guide-invalid{border-radius:5px;padding-inline:5px}
@@ -2580,7 +2582,7 @@ body .guide-note{
       </section>
 
       <section id="paxSeatsBlock" aria-labelledby="paxSeatsTitle">
-        <div id="paxSeatsTitle" role="heading" aria-level="3">Sitzplätze</div>
+        <div id="paxSeatsTitle" tabindex="-1" role="heading" aria-level="3">Sitzplätze</div>
         <div class="pax-time-field">
           <span id="paxSeatsStatus" hidden>aktiv</span>
           <label class="pax-time-label" for="paxSeatsInput">Sitzplätze</label>
@@ -2751,6 +2753,9 @@ function installPaxSeatDisplay(){
   const m=paxOwnRideModel();
   if(!m?.request)paxOwnSet('paxOwnSeats',paxSeatDisplayText(null,null));
  });
+ input.addEventListener('keydown',e=>{
+  if(!e.isComposing&&(e.key==='Enter'||(e.key==='Escape'&&!input.value)))input.blur();
+ });
  input.parentElement.addEventListener('click',e=>{
   if(input.disabled)return;
   if(e.target!==input)input.focus({preventScroll:true});
@@ -2760,7 +2765,7 @@ function installPaxSeatDisplay(){
   clearPaxSeatChoice();
   refreshPaxSeatRequest();
   paxOwnSet('paxOwnSeats',paxSeatDisplayText(null,null));
-  if(e.detail===0)input.focus({preventScroll:true});
+  if(e.detail===0)document.getElementById('paxSeatsTitle').focus({preventScroll:true});
  });
 }
 function paxFreshBoardRelation(s){
