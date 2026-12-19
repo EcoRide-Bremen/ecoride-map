@@ -4390,7 +4390,31 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       if (btn) btn.classList.remove("active-pax");
     }
 
+    // A card can still receive a valid address while the other card owns the map.
+    function preparePaxMapChoice(kind) {
+      clearPaxPickupCameraFocus();
+      clearPaxTargetCameraFocus();
+      const state = paxLocationSearchState[kind];
+      ++state.revision;
+      clearTimeout(state.timer);
+      state.abort?.abort();
+      clearLocationSearchResults(kind);
+      setLocationSearchMessage(kind, "");
+    }
+
+    function showPaxMapChoice(buttonId) {
+      const panel = document.getElementById("panelShell");
+      if (panel.getBoundingClientRect().height > innerHeight / 2) {
+        document.dispatchEvent(new CustomEvent("ecoride:passenger-panel-state", {
+          detail: { state: "mid", reason: "map-choice" }
+        }));
+      }
+      document.getElementById(buttonId).scrollIntoView({ block: "center", behavior: "instant" });
+    }
+
     function beginPaxTargetMode() {
+      exitPaxMarkerMode();
+      preparePaxMapChoice("target");
       paxPendingTargetLng = null;
       paxPendingTargetLat = null;
       paxTargetMode = true;
@@ -4429,6 +4453,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	      paxTargetOpen = true;
 	      showHint("Ziel auf der Karte wählen.");
 	      updatePaxUI();
+	      showPaxMapChoice("btnPaxTarget");
 	    });
 
     function setPaxMarkerPos(lng, lat, source = "map", label = "") {
@@ -4476,6 +4501,8 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
     }
 
     function beginPaxMarkerMode() {
+      exitPaxTargetMode();
+      preparePaxMapChoice("pickup");
       bumpPaxPickupSelectionGeneration();
       paxPendingPickupLng = null;
       paxPendingPickupLat = null;
@@ -4487,14 +4514,9 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 
     function confirmPaxPendingPickup() {
       if (!hasPendingPaxPickup()) {
-        if (hasValidPaxPickup()) {
-          exitPaxMarkerMode();
-          paxPickupEditOpen = true;
-          hideHint();
-          updatePaxUI();
-          return;
-        }
-        showHint("Einstiegspunkt auf der Karte wählen.");
+        exitPaxMarkerMode();
+        clearPaxPickupCameraFocus();
+        hideHint();
         updatePaxUI();
         return;
       }
@@ -4625,6 +4647,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         if (text) {
           b.value = text;
           input.value = text;
+          renderPaxOwnRideCard();
         } else {
           b.message = "Adresse nicht verfügbar.";
           setPickupLocationMessage(b.message);
@@ -4644,8 +4667,8 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 
     const PAX_LOCATION_SUGGEST_LIMIT = 3;
     const paxLocationSearchState = {
-      pickup: { sessionToken: null, abort: null, timer: null },
-      target: { sessionToken: null, abort: null, timer: null }
+      pickup: { sessionToken: null, abort: null, timer: null, revision: 0 },
+      target: { sessionToken: null, abort: null, timer: null, revision: 0 }
     };
     const paxLocationSearchConfig = {
       pickup: {
@@ -4686,6 +4709,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
     }
 
     function resetLocationSearchSession(kind) {
+      ++paxLocationSearchState[kind].revision;
       paxLocationSearchState[kind].sessionToken = null;
     }
 
@@ -4941,11 +4965,10 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       if (!coords) return false;
       const { lng, lat } = coords;
       const label = getLocationDisplayLabel(result);
-      exitPaxTargetMode();
       exitPaxMarkerMode();
       setPaxMarkerPos(lng, lat, "address", label);
       paxPickupEditOpen = true;
-      focusPaxPickupOnMap(lng, lat);
+      if (!paxTargetMode) focusPaxPickupOnMap(lng, lat);
       setLocationSearchActiveUi("pickup", label);
       updatePaxUI();
       return true;
@@ -4975,11 +4998,10 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         address: result.address || result.label || ""
       };
       const label = getLocationDisplayLabel(paxTargetAddressResult);
-      exitPaxMarkerMode();
       exitPaxTargetMode();
       paxTargetOpen = true;
       setPaxTargetPos(lng, lat, "address");
-      focusPaxTargetOnMap(lng, lat);
+      if (!paxMarkerMode) focusPaxTargetOnMap(lng, lat);
       setLocationSearchActiveUi("target", label);
       updatePaxUI();
       return true;
@@ -5032,8 +5054,12 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       const mapboxId = suggestion?.mapbox_id;
       const config = paxLocationSearchConfig[kind];
       if (!mapboxId) return setLocationSearchMessage(kind, "Vorschlag konnte nicht gelesen werden.");
-      const draftGeneration = paxDraftGeneration;
-      const pickupGeneration = kind === "pickup" ? paxPickupSelectionGeneration : null;
+      const state = paxLocationSearchState[kind];
+      const revision = ++state.revision;
+      const guard = getPassengerOperationGuard();
+      const pickupGeneration = paxPickupSelectionGeneration;
+      const current = () => revision === state.revision && isCurrentPassengerOperationGuard(guard)
+        && (kind !== "pickup" || pickupGeneration === paxPickupSelectionGeneration);
       const input = document.getElementById(config.inputId);
       if (input) {
         input.value = getSuggestionLabel(suggestion);
@@ -5050,8 +5076,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         const res = await fetch(url);
         if (!res.ok) throw new Error("Adresse konnte nicht geladen werden.");
         const data = await res.json();
-        if (draftGeneration !== paxDraftGeneration) return;
-        if (kind === "pickup" && pickupGeneration !== paxPickupSelectionGeneration) return;
+        if (!current()) return;
         const feature = Array.isArray(data?.features) ? data.features[0] : null;
         const location = normalizeLocationResult(feature, suggestion);
         if (!location) throw new Error("Adresse hat keine gültige Position.");
@@ -5061,7 +5086,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
           resetLocationSearchSession(kind);
         }
       } catch (err) {
-        setLocationSearchMessage(kind, err?.message || "Adresse konnte nicht geladen werden.");
+        if (current()) setLocationSearchMessage(kind, err?.message || "Adresse konnte nicht geladen werden.");
       }
     }
 
@@ -5089,6 +5114,9 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       });
 	      input.addEventListener("input", () => {
 	        const query = input.value.trim();
+	        const revision = ++state.revision;
+	        if (kind === "pickup") exitPaxMarkerMode();
+	        else exitPaxTargetMode();
 	        clearLocationSearchActiveUi(kind);
 	        clearTimeout(state.timer);
 	        if (!query) {
@@ -5113,11 +5141,11 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	        state.timer = setTimeout(async () => {
           try {
             const suggestions = await fetchLocationSuggestions(kind, query);
-            if (input.value.trim() !== query) return;
+            if (revision !== state.revision || input.value.trim() !== query) return;
             renderLocationSearchResults(kind, suggestions);
             setLocationSearchMessage(kind, suggestions.length ? "" : "Keine passende Adresse gefunden.");
           } catch (err) {
-            if (err?.name === "AbortError") return;
+            if (revision !== state.revision || err?.name === "AbortError") return;
             clearLocationSearchResults(kind);
             setLocationSearchMessage(kind, err?.message || "Adresssuche braucht Internet.");
           }
@@ -5199,8 +5227,8 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	          headerClassName: "pax-acc-value",
           bodyText: "Ankunft auf Karte wählen",
 	          bodyClassName: "pax-status",
-	          buttonMainText: hasPendingTarget ? "Ziel fixieren" : "Ankunft auf Karte wählen",
-	          buttonSubText: hasPendingTarget ? "Position übernehmen" : "Position selbst auf Karte festlegen",
+	          buttonMainText: hasPendingTarget ? "Ziel fixieren" : "Kartenwahl abbrechen",
+	          buttonSubText: hasPendingTarget ? "Position übernehmen" : "Auf die Karte tippen",
 	          addressActive: false,
 	          addressEditing: false,
 	          mapActive: false,
@@ -5252,8 +5280,8 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	          addressEditing: false,
 	          mapActive: false,
 	          mapEditing: true,
-	          mapMainText: hasPendingPickup ? "Einstiegspunkt fixieren" : "Einstiegspunkt auf Karte wählen",
-	          mapSubText: hasPendingPickup ? "Position übernehmen" : "Position selbst auf Karte festlegen",
+	          mapMainText: hasPendingPickup ? "Einstiegspunkt fixieren" : "Kartenwahl abbrechen",
+	          mapSubText: hasPendingPickup ? "Position übernehmen" : "Auf die Karte tippen",
 	          mapClearVisible: hasConfirmedPaxPickupMap()
 	        };
 	      }
@@ -5579,7 +5607,8 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       }
       // Marker-Modus aktivieren
       beginPaxMarkerMode();
-      updatePaxUI(); // Draggability sofort aktivieren
+      updatePaxUI();
+      showPaxMapChoice("btnPaxMarker");
     });
 
     document.getElementById("btnPaxPickupReset")?.addEventListener("click", (e) => {
@@ -8195,6 +8224,7 @@ async function requestRideFromResult(result,diagBox=null){return shortRequestFro
       const clearPaxPickupFocusForUserMapGesture = (event) => {
         if (event?.ecorideProgrammaticCamera) return;
         clearPaxPickupCameraFocus();
+        clearPaxTargetCameraFocus();
       };
       ["dragstart", "zoomstart", "rotatestart", "pitchstart", "mousedown", "touchstart", "wheel"].forEach((eventName) => {
         map.on(eventName, clearPaxPickupFocusForUserMapGesture);
@@ -8211,7 +8241,7 @@ async function requestRideFromResult(result,diagBox=null){return shortRequestFro
       function getPanelState() {
         return panelState;
       }
-      function setPanelState(nextState) {
+      function setPanelState(nextState, mapChoice = false) {
         const panel = getPanelEl();
         const handle = document.querySelector("#panelTitle .panel-handle");
         const shell = document.getElementById("panelShell");
@@ -8221,8 +8251,8 @@ async function requestRideFromResult(result,diagBox=null){return shortRequestFro
         if (nextState !== "free") {
           panelManualHeight = null;
           if (shell) {
-            shell.style.transition = "";
-            shell.style.height = "";
+            shell.style.transition = mapChoice ? "none" : "";
+            shell.style.height = mapChoice ? "max(var(--sheet-mid-height), 156px)" : "";
           }
         }
         panel.classList.toggle("collapsed", nextState === "collapsed");
@@ -8377,7 +8407,7 @@ async function requestRideFromResult(result,diagBox=null){return shortRequestFro
 	        });
 	        document.addEventListener("ecoride:passenger-panel-state", (event) => {
 	          const nextState = event?.detail?.state;
-	          if (PANEL_STATES.includes(nextState)) setPanelState(nextState);
+	          if (PANEL_STATES.includes(nextState)) setPanelState(nextState, event.detail.reason === "map-choice");
 	        });
 	        const handleViewportResize = () => {
 	          clampManualHeightToAvailableSpace();
@@ -8516,8 +8546,8 @@ async function requestRideFromResult(result,diagBox=null){return shortRequestFro
         m.addLayer({id:LAYER_CLUSTER_CIRCLE,type:"circle",source:DRIVERS_SOURCE,filter:["has","point_count"],paint:{"circle-radius":["step",["get","point_count"],16,25,20,50,26,100,32],"circle-color":"rgba(199,223,58,0.70)","circle-stroke-width":1,"circle-stroke-color":"rgba(17,24,37,0.35)"}});
         m.addLayer({id:LAYER_CLUSTER_COUNT,type:"symbol",source:DRIVERS_SOURCE,filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-font":["DIN Offc Pro Medium","Arial Unicode MS Bold"],"text-size":12},paint:{"text-color":"#0b0f14"}});
         m.addLayer({id:LAYER_POINTS,type:"circle",source:DRIVERS_SOURCE,filter:["all",["!",["has","point_count"]]],paint:{"circle-radius":6.5,"circle-color":["case",["==",["get","stale"],1],"#6B7A8F",DRIVER_PIN_COLOR],"circle-opacity":["case",["==",["get","stale"],1],0.58,0.001],"circle-stroke-width":1,"circle-stroke-color":"rgba(11,15,20,0.18)"}});
-        m.on("click",LAYER_CLUSTER_CIRCLE,(e)=>{const f=e.features?.[0];if(!f)return;clearPaxPickupCameraFocus();m.getSource(DRIVERS_SOURCE).getClusterExpansionZoom(f.properties.cluster_id,(err,zoom)=>{if(!err)m.easeTo({center:f.geometry.coordinates,zoom,duration:550});});});
-        m.on("click",LAYER_POINTS,async(e)=>{const f=e.features?.[0];if(!f || !passengerMapDriverAllowed(f.properties?.driverKey))return;clearPaxPickupCameraFocus();m.easeTo({center:f.geometry.coordinates,zoom:14,duration:650});openMarkerPopupFromFeature(f);await fetchLatest().catch(()=>{});await fetchRouteHistory().catch(()=>{});refreshDriversSource("driver-marker-click");onVisibilityOrPanelChange();});
+        m.on("click",LAYER_CLUSTER_CIRCLE,(e)=>{if(paxMarkerMode||paxTargetMode)return;const f=e.features?.[0];if(!f)return;clearPaxPickupCameraFocus();m.getSource(DRIVERS_SOURCE).getClusterExpansionZoom(f.properties.cluster_id,(err,zoom)=>{if(!err)m.easeTo({center:f.geometry.coordinates,zoom,duration:550});});});
+        m.on("click",LAYER_POINTS,async(e)=>{if(paxMarkerMode||paxTargetMode)return;const f=e.features?.[0];if(!f || !passengerMapDriverAllowed(f.properties?.driverKey))return;clearPaxPickupCameraFocus();m.easeTo({center:f.geometry.coordinates,zoom:14,duration:650});openMarkerPopupFromFeature(f);await fetchLatest().catch(()=>{});await fetchRouteHistory().catch(()=>{});refreshDriversSource("driver-marker-click");onVisibilityOrPanelChange();});
         m.on("mouseenter",LAYER_CLUSTER_CIRCLE,()=>{m.getCanvas().style.cursor="pointer";});
         m.on("mouseleave",LAYER_CLUSTER_CIRCLE,()=>{m.getCanvas().style.cursor="";});
         m.on("mouseenter",LAYER_POINTS,()=>{m.getCanvas().style.cursor="pointer";});
@@ -8556,7 +8586,7 @@ async function requestRideFromResult(result,diagBox=null){return shortRequestFro
       if (!m.getSource(RIDES_SOURCE)) {
         m.addSource(RIDES_SOURCE,{type:"geojson",data:{type:"FeatureCollection",features:[]}});
         m.addLayer({id:LAYER_RIDE_DEST,type:"circle",source:RIDES_SOURCE,paint:{"circle-radius":10,"circle-color":DRIVER_DEST_PIN_COLOR,"circle-opacity":0.001,"circle-stroke-width":2.5,"circle-stroke-color":"rgba(255,255,255,0.80)","circle-stroke-opacity":0}});
-        m.on("click",LAYER_RIDE_DEST,(e)=>{e.originalEvent?.stopPropagation();const f=e.features?.[0];if(!f || !passengerMapRideAllowed(f.properties?.rideId))return;clearPaxPickupCameraFocus();m.easeTo({center:f.geometry.coordinates,zoom:14,duration:550});openRidePopup(f);});
+        m.on("click",LAYER_RIDE_DEST,(e)=>{if(paxMarkerMode||paxTargetMode)return;e.originalEvent?.stopPropagation();const f=e.features?.[0];if(!f || !passengerMapRideAllowed(f.properties?.rideId))return;clearPaxPickupCameraFocus();m.easeTo({center:f.geometry.coordinates,zoom:14,duration:550});openRidePopup(f);});
         m.on("mouseenter",LAYER_RIDE_DEST,()=>{m.getCanvas().style.cursor="pointer";});
         m.on("mouseleave",LAYER_RIDE_DEST,()=>{m.getCanvas().style.cursor="";});
       }
@@ -8600,11 +8630,14 @@ function paxOwnPlanningModel(){
   if(hasValidPaxPickup()&&isValidLatLng(Number(paxLat),Number(paxLng))&&!hasPendingPaxPickup()){
     if(pickupUi.gpsActive)pickup='Gewählter GPS-Einstiegspunkt';
     if(pickupUi.mapActive&&same(paxPickupMapLat,paxLat)&&same(paxPickupMapLng,paxLng))pickup='Auf Karte gewählter Einstiegspunkt';
+    if((pickupUi.gpsActive || pickupUi.mapActive) && ownsPaxPickupPresentationInput() && paxPickupPresentationAddress.value)
+      pickup=paxBoardPlace(paxPickupPresentationAddress.value);
     if(pickupUi.addressActive&&inputMatches('pickup',paxPickupLabel))pickup=paxOwnSafeText(paxPickupLabel,'Gewählte Abholadresse');
   }
   if(hasValidPaxTarget()&&isValidLatLng(Number(paxTargetLat),Number(paxTargetLng))&&!hasPendingPaxTarget()){
     if(targetUi.mapActive&&same(paxTargetMapLat,paxTargetLat)&&same(paxTargetMapLng,paxTargetLng))target='Auf Karte gewähltes eigenes Ziel';
     const label=getLocationDisplayLabel(paxTargetAddressResult);
+    if(targetUi.mapActive&&same(paxTargetAddressResult?.lat,paxTargetLat)&&same(paxTargetAddressResult?.lng,paxTargetLng))target=paxBoardPlace(label);
     if(targetUi.addressActive&&same(paxTargetAddressResult?.lat,paxTargetLat)&&same(paxTargetAddressResult?.lng,paxTargetLng)&&inputMatches('target',label))target=paxOwnSafeText(label,'Gewählte Zieladresse');
   }
   return {planning:true,pickup,target,wishTime:paxOwnWishTime(),driver:'Name nicht verfügbar',departure:'Noch keine Fahrerabfahrt bestätigt',price:'Preis pro Sitz'};
