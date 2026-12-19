@@ -2570,7 +2570,7 @@ body.theme-light :is(#paxAccBlock2,#paxSeatsBlock) :is(#btnPaxTimeReset,#btnPaxS
           <span id="paxSeatsStatus" hidden>aktiv</span>
           <label class="pax-time-label" for="paxSeatsInput">Sitzplätze</label>
           <div class="pax-time-input-wrap">
-            <input id="paxSeatsInput" type="number" min="1" max="8" step="1" value="1" inputmode="numeric" autocomplete="off" aria-describedby="shortBookingFeedback">
+            <input id="paxSeatsInput" type="number" min="1" max="8" step="1" placeholder="0" inputmode="numeric" autocomplete="off" aria-describedby="shortBookingFeedback">
             <span class="pax-time-active-text" aria-hidden="true">aktiv</span>
           </div>
         </div>
@@ -2610,6 +2610,8 @@ body.theme-light :is(#paxAccBlock2,#paxSeatsBlock) :is(#btnPaxTimeReset,#btnPaxS
   <script>const paxSimpleUi={consent:null,queued:false,lastKey:null,timer:null,send:null,chosen:null,choiceGeneration:0,expiryShown:null};
 // Presentation only: a default or an automatic quote is not a seat choice.
 let paxExplicitSeatValue=null;
+// Only an untouched or reset field uses the internal one-seat default.
+let paxSeatDefault=true;
 function paxSeatDisplayText(request,row){
  const value=document.getElementById('paxSeatsInput')?.value;
  const count=request?(row?.request_seats??request.seats):value===paxExplicitSeatValue?Number(value):null;
@@ -2619,13 +2621,14 @@ function syncPaxSeatDisplay(input){
  const active=input.value===paxExplicitSeatValue;
  document.getElementById('paxSeatsStatus').hidden=!active;
  input.parentElement.classList.toggle('time-active',active);
- document.getElementById('btnPaxSeatsReset').disabled=input.disabled||(!active&&input.value==='1');
+ document.getElementById('btnPaxSeatsReset').disabled=input.disabled||paxSeatDefault;
 }
 function clearPaxSeatChoice(){
  const input=document.getElementById('paxSeatsInput');
  paxExplicitSeatValue=null;
- input.value='1';
- input.dataset.qtyLastProcessed='1';
+ paxSeatDefault=true;
+ input.value='';
+ delete input.dataset.qtyLastProcessed;
  syncPaxSeatDisplay(input);
 }
 function refreshPaxSeatRequest(){
@@ -2647,13 +2650,9 @@ function installPaxSeatDisplay(){
  };
  input.addEventListener('input',choose);
  input.addEventListener('keydown',choose);
- input.addEventListener('focus',()=>{
-  if(paxExplicitSeatValue===null&&input.value==='1')input.select();
- });
  input.parentElement.addEventListener('click',e=>{
   if(input.disabled)return;
   if(e.target!==input)input.focus({preventScroll:true});
-  if(paxExplicitSeatValue===null&&input.value==='1')input.select();
  });
  document.getElementById('btnPaxSeatsReset').addEventListener('click',e=>{
   if(e.currentTarget.disabled||input.disabled||!authUser?.id||authV1Checking||paxOwnRideModel()?.request)return;
@@ -2669,7 +2668,12 @@ function paxFreshBoardRelation(s){
 }
 function paxMeetingAtShown(s){if(!s.q)return s.at;return s.canonical&&paxFreshBoardRelation(s)?s.at:null;}
 function paxDepartureShown(ride,s){const at=s.q?paxFreshBoardRelation(s)?.departure_time:ride?.departure_time;return protocolTime(at)!==null?at:null;}
-function paxSeatCount(){const v=document.getElementById('paxSeatsInput')?.value;if(!/^[1-8]$/.test(v||''))throw shortError('Bitte 1 bis 8 benötigte Sitze angeben.');return Number(v);}
+function paxSeatCount(){
+ const input=document.getElementById('paxSeatsInput');
+ if(paxSeatDefault&&input?.value===''&&!input.validity.badInput)return 1;
+ if(!/^[1-8]$/.test(input?.value||''))throw shortError('Bitte 1 bis 8 benötigte Sitze angeben.');
+ return Number(input.value);
+}
 function paxSimpleTerms(s){return s?JSON.stringify([s.key,s.quote?.mode,s.quote?.seats,Number(s.quote?.full_price),s.initial?.p_point,s.initial?.p_meeting,s.initial?.p_details,s.quote?.route_hash,s.quote?.driver_version,s.quote?.mode==='short'?[s.preview?.eligible,s.preview?.walk_s,s.preview?.driver_arrival_estimate]:null]):null;}
 function paxSimpleConsented(s){const c=paxSimpleUi.consent;return !!c&&!!s&&c.client===sb&&protocolCurrent(c.context)&&c.key===s.key&&c.chosen===s.chosen&&c.terms===paxSimpleTerms(s);}
 function paxSimpleClear(){paxSimpleUi.consent=null;paxSimpleUi.lastKey=null;clearTimeout(paxSimpleUi.timer);paxSimpleUi.timer=null;}
@@ -2977,7 +2981,13 @@ function v3InitialSync(){v3InitialSyncBeforeShortR3();shortPaint();}
 function v3InitialInstall(){if(TRIP_ROLE!=='passenger')return;
  installPaxSeatDisplay();
  const inputs=new Set(['paxSeatsInput','paxDateInput','paxTimeInput','paxWishOffset','paxPickupLocationInput','paxTargetLocationInput']);
- for(const type of ['input','change'])document.getElementById('passengerPanel')?.addEventListener(type,e=>{if(inputs.has(e.target?.id)){if(e.target.id==='paxSeatsInput'){if(e.target.dataset.qtyLastProcessed===e.target.value)return;e.target.dataset.qtyLastProcessed=e.target.value;refreshPaxSeatRequest();return;}paxRequestInvalidate();shortPaint();paxSimpleQueue();}},true);
+ for(const type of ['input','change'])document.getElementById('passengerPanel')?.addEventListener(type,e=>{if(inputs.has(e.target?.id)){if(e.target.id==='paxSeatsInput'){
+  if(e.target.dataset.qtyLastProcessed===e.target.value)return;
+  paxSeatDefault=false;
+  e.target.dataset.qtyLastProcessed=e.target.value;
+  refreshPaxSeatRequest();
+  return;
+ }paxRequestInvalidate();shortPaint();paxSimpleQueue();}},true);
  const resets=new Set(['btnPaxPickupReset','btnPaxTargetReset','btnPaxTimeReset','btnPaxResetDraft','btnPaxCancel','btnPaxGps','btnPaxUseGps','btnPaxMarker','btnPaxTarget','authV1Logout']);
  document.getElementById('passengerPanel')?.addEventListener('click',e=>{const b=e.target?.closest('button');if(b&&!b.disabled&&resets.has(b.id)){paxRequestInvalidate();}},true);
  document.getElementById('paxRequestSend')?.addEventListener('click',async e=>{if(e.currentTarget.disabled)return;const r=paxRequestResult();if(!r)return;const a=getPassengerRequestAction(r.rideId,true);try{await requestRideFromResult(r);}catch(error){if(a)setPassengerRequestFailure(r.rideId,a.guard,error);}shortPaint();});
