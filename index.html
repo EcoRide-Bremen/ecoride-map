@@ -1101,14 +1101,6 @@
       opacity: 0.35;
       cursor: not-allowed;
     }
-    .pax-locked-hint {
-      font-size: 12px;
-      opacity: 0.5;
-      text-align: center;
-      padding: 2px 0 0;
-      display: none;
-    }
-    .pax-locked-hint.show { display: block; }
     .passenger-hint {
       font-size: 12px;
       opacity: 0.62;
@@ -2298,6 +2290,36 @@ body.theme-light #paxAccBlock3 .ziel-field{background:rgba(15,23,42,.035);border
 #paxAccBlock3 #btnPaxTarget:is(.map-editing,.target-map-set),
 #paxAccBlock3 #paxTargetLocationSearch.location-active .ziel-field{border-color:rgba(74,222,128,.62);box-shadow:0 0 0 1px rgba(74,222,128,.14)}
 #passengerPanel.tab-focus #paxAccBlock3 .ziel-btn:focus{ text-decoration:underline }
+/* Datum & Uhrzeit – Darstellung der Fahrerkarte, Berliner Wunschzeit bleibt Map-eigen. */
+#paxAccBlock2 {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:11px;box-sizing:border-box;
+  width:auto;margin:12px 3px;padding:13px 14px;border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;background:rgba(17,24,37,.5);box-shadow:0 14px 34px rgba(0,0,0,.18);
+  font:400 16px system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);text-align:start;
+}
+body.theme-light #paxAccBlock2{background:white;border-color:rgba(15,23,42,.1);box-shadow:0 12px 28px rgba(15,23,42,.1)}
+#paxAccBlock2 #paxAccHeader2{padding:0;text-align:center}
+#paxAccBlock2 #paxAccLabel2{display:block;text-align:center;letter-spacing:0}
+#paxAccBlock2 #paxTimeBlock{display:contents}
+#paxAccBlock2 .pax-time-option{display:grid;min-width:0;gap:8px}
+#paxTimeStatus,#paxAccBlock2 .pax-time-active-text{color:#4ade80;font-size:14px;font-weight:700;line-height:1.25}
+#paxAccBlock2 .pax-time-option > .pax-time-label{text-align:start}
+#paxTimeStatus{margin-bottom:-3px;text-align:left}
+#paxTimeStatus[hidden]{display:block;visibility:hidden}
+#paxAccBlock2 .pax-time-active-text{display:none;margin-top:-3px;text-align:center}
+#paxAccBlock2 .time-active .pax-time-active-text{display:block}
+#paxAccBlock2 #btnPaxTimeReset {
+  transition:opacity .15s;
+  appearance:none;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;width:100%;min-width:0;min-height:60px;height:auto;padding:10px 18px;margin:0;
+  border:1px solid rgba(255,255,255,.07);border-radius:12px;color:#d88a8a;background:rgba(255,255,255,.04);
+  font:inherit;font-size:14px;font-weight:600;text-align:center;white-space:normal;overflow-wrap:anywhere;
+  box-shadow:none;outline:none;cursor:pointer;-webkit-tap-highlight-color:transparent
+}
+#btnPaxTimeReset span{font-size:14px;font-weight:700;line-height:1.25}
+body.theme-light #paxAccBlock2 #btnPaxTimeReset{color:#a33f45;background:rgba(15,23,42,.035);border-color:rgba(15,23,42,.08)}
+#paxAccBlock2 #btnPaxTimeReset:disabled{opacity:.35;cursor:not-allowed}
+#passengerPanel.tab-focus #btnPaxTimeReset:focus{text-decoration:underline}
 </style>
 
 
@@ -2504,41 +2526,40 @@ body.theme-light #paxAccBlock3 .ziel-field{background:rgba(15,23,42,.035);border
         </div>
       </section>
 
-      <!-- Accordion Block 2: Datum & Uhrzeit – dauerhaft in der Planung sichtbar -->
-      <div class="pax-acc-block" id="paxAccBlock2">
-        <div class="pax-acc-header" id="paxAccHeader2">
+      <section class="pax-acc-block" id="paxAccBlock2" aria-labelledby="paxAccLabel2">
+        <div id="paxAccHeader2">
           <span class="pax-acc-label" id="paxAccLabel2" role="heading" aria-level="3">Datum &amp; Uhrzeit</span>
-          <span class="pax-acc-value" id="paxAccVal2"></span>
         </div>
-        <div class="pax-acc-body" id="paxTimeBlock">
-          <div class="pax-acc-inner">
-            <div class="pax-time-inner">
-              <div class="pax-datetime-fields">
-                <div class="pax-date-field">
-                  <label class="pax-time-label" for="paxDateInput">Datum</label>
-                  <div class="pax-time-input-wrap">
-                    <input id="paxDateInput" type="date" autocomplete="off" />
-                  </div>
-                </div>
-                <div class="pax-time-field">
-                  <label class="pax-time-label" for="paxTimeInput">Gewünschte Abfahrtszeit</label>
-                  <div class="pax-time-input-wrap">
-                    <input id="paxTimeInput" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" />
-                  </div>
+        <div id="paxTimeBlock">
+          <div class="pax-time-option">
+            <div class="pax-datetime-fields">
+              <div class="pax-date-field">
+                <span id="paxTimeStatus" hidden>aktiv</span>
+                <label class="pax-time-label" for="paxDateInput">Datum</label>
+                <div class="pax-time-input-wrap">
+                  <input id="paxDateInput" type="date" autocomplete="off" />
+                  <span class="pax-time-active-text" aria-hidden="true">aktiv</span>
                 </div>
               </div>
-              <div id="paxWishOffsetWrap" hidden><label for="paxWishOffset">Doppelte Berliner Wunschzeit</label><select id="paxWishOffset" style="max-width:100%;min-height:44px"><option value="">Sommer-/Winterzeit wählen</option><option value="+02:00">Erstes Auftreten – Sommerzeit (+02:00)</option><option value="+01:00">Zweites Auftreten – Winterzeit (+01:00)</option></select></div><div class="pax-time-note">Wunschzeit Europe/Berlin; keine vereinbarte Abholzeit</div>
+              <div class="pax-time-field">
+                <label class="pax-time-label" for="paxTimeInput">Abfahrtszeit</label>
+                <div class="pax-time-input-wrap">
+                  <input id="paxTimeInput" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" />
+                  <span class="pax-time-active-text" aria-hidden="true">aktiv</span>
+                </div>
+              </div>
             </div>
-            <div class="pax-locked-hint" id="paxLockedHint">Suche abbrechen zum Ändern</div>
-            <div class="pax-pickup-options">
-              <div class="pax-location-label">Auswahl zurücksetzen</div>
-              <button class="pax-btn pax-choice-btn pax-reset-btn pax-pickup-reset-btn pax-time-reset-btn" id="btnPaxTimeReset" type="button" aria-label="Datum &amp; Uhrzeit zurücksetzen">
-                <span class="pax-btn-main">Datum &amp; Uhrzeit zurücksetzen</span>
-              </button>
-            </div>
+              <div id="paxWishOffsetWrap" hidden><label for="paxWishOffset">Doppelte Berliner Wunschzeit</label><select id="paxWishOffset" style="max-width:100%;min-height:44px"><option value="">Sommer-/Winterzeit wählen</option><option value="+02:00">Erstes Auftreten – Sommerzeit (+02:00)</option><option value="+01:00">Zweites Auftreten – Winterzeit (+01:00)</option></select></div>
+          </div>
+          <div hidden id="paxLockedHint">Suche abbrechen zum Ändern</div>
+          <div class="pax-time-option">
+            <div class="pax-time-label">Auswahl</div>
+            <button id="btnPaxTimeReset" type="button" aria-label="Datum &amp; Uhrzeit löschen" disabled>
+              <span>Löschen</span>
+            </button>
           </div>
         </div>
-      </div>
+      </section>
 
       <div class="pax-seat-choice"><label for="paxSeatsInput">Benötigte Sitzplätze</label><input id="paxSeatsInput" type="number" min="1" max="8" step="1" value="1" inputmode="numeric" aria-describedby="shortBookingFeedback"></div>
       <div class="pax-global-actions" id="paxGlobalActions">
@@ -4152,6 +4173,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
     let paxPendingPickupLat = null;
     let paxPendingPickupLng = null;
     let paxTimeMin     = 0;     // gewaehlter Suchzeitpunkt als Minutenabstand zu jetzt
+    let paxChosenDate = ""; // UI only: a planning default is not an explicit date choice.
     let paxDesiredDate = null;  // stabiles sichtbares Datum im Format YYYY-MM-DD
 	    let paxDesiredTime = null;  // stabile sichtbare Wunschzeit im Format HH:MM
 	    let paxTimeUserSet = false; // true erst nach bewusst gueltiger Nutzereingabe
@@ -5341,7 +5363,6 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
     function updatePaxUI() {
       syncPaxPickupPresentationGuard();
       const timeBlock    = document.getElementById("paxTimeBlock");
-      const lockedHint   = document.getElementById("paxLockedHint");
       const hintEl       = document.getElementById("paxHint");
       const targetBlock  = document.getElementById("paxTargetBlock");
       const targetStatus = document.getElementById("paxTargetStatus");
@@ -5355,7 +5376,6 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       const cancelBtn   = document.getElementById("btnPaxCancel");
       const resetBtn    = document.getElementById("btnPaxResetDraft");
       const resetHint   = document.getElementById("paxResetBlockHint");
-      const timeResetBtn = document.getElementById("btnPaxTimeReset");
       const onCooldown = isPaxInputLocked();
       // Modi beenden sobald Suche aktiv oder Cooldown, bevor Texte/Klassen berechnet werden
       if (paxSearchActive || onCooldown) {
@@ -5433,7 +5453,9 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 
       // Zeitfeld synchronisieren
       syncPaxTimeInputUI();
-      lockedHint.classList.toggle("show", paxSearchActive);
+      // Keep the search lock explanation without adding a row above the reset button.
+      if (paxSearchActive) timeBlock.parentElement.setAttribute("aria-describedby", "paxLockedHint");
+      else timeBlock.parentElement.removeAttribute("aria-describedby");
 
       // GPS + Marker-Buttons während Cooldown sperren
       const btnGps    = document.getElementById("btnPaxGps");
@@ -5498,11 +5520,6 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         targetResetBtn.setAttribute("aria-disabled", String(targetResetBtn.disabled));
         targetResetBtn.title = resetBlockReason || "Ziel löschen";
       }
-      if (timeResetBtn) {
-        timeResetBtn.setAttribute("aria-disabled", resetBlockReason ? "true" : "false");
-        timeResetBtn.title = resetBlockReason || "Datum & Uhrzeit zurücksetzen";
-      }
-
       // Such-Button folgt der Produktregel: Abholpunkt + Ziel + gueltige Startzeit
       const searchReady = isPaxSearchReady();
       const timeValid = isPaxDesiredTimeUsable();
@@ -5556,14 +5573,9 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 
       // --- Block 2: Datum & Uhrzeit ---
       const b2block = document.getElementById("paxAccBlock2");
-      const b2val   = document.getElementById("paxAccVal2");
       const b2body  = document.getElementById("paxTimeBlock");
       const b2hdr   = document.getElementById("paxAccHeader2");
       if (b2block) b2block.style.display = "";
-      if (b2val) {
-        b2val.textContent = "";
-        b2val.className = timeValid ? "pax-acc-value set" : "pax-acc-value";
-      }
       if (b2body) {
         b2body.classList.remove("pax-closed");
       }
@@ -5780,31 +5792,53 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       return min !== null && min >= PAX_STEP_MIN;
     }
 
+    function syncPaxTimeMarks() {
+      const date = document.getElementById("paxDateInput");
+      const time = document.getElementById("paxTimeInput");
+      const dateActive = !!paxChosenDate && date.value === paxChosenDate
+        && paxChosenDate === paxDesiredDate && paxChosenDate >= paxInitialBerlinDate();
+      const timeActive = !!time.value && time.value === paxDesiredTime && isPaxDesiredTimeUsable();
+      date.closest(".pax-time-input-wrap").classList.toggle("time-active", dateActive);
+      time.closest(".pax-time-input-wrap").classList.toggle("time-active", timeActive);
+      const status = document.getElementById("paxTimeStatus");
+      const pairActive = dateActive && timeActive;
+      if (status.hidden === pairActive) status.hidden = !pairActive;
+
+      // A stale default becomes resettable at Berlin midnight, without changing planning values.
+      const reset = document.getElementById("btnPaxTimeReset");
+      const reason = getPaxResetBlockReason();
+      const hasDraft = paxChosenDate || (paxDesiredDate && paxDesiredDate !== paxInitialBerlinDate()) || time.value;
+      const disabled = !!reason || !hasDraft;
+      if (reset.disabled !== disabled) reset.disabled = disabled;
+      if (reset.getAttribute("aria-disabled") !== String(disabled)) reset.setAttribute("aria-disabled", String(disabled));
+      const title = reason || "Datum & Uhrzeit löschen";
+      if (reset.title !== title) reset.title = title;
+    }
+
     function syncPaxTimeInputUI() {
       const dateInput = document.getElementById("paxDateInput");
       const input = document.getElementById("paxTimeInput");
       const locked = paxSearchActive || isPaxInputLocked();
       const dateValue = ensurePaxDateInputDefault();
-      const timePairActive = isPaxDesiredTimeUsable();
       if (dateInput) {
         dateInput.disabled = locked;
-        dateInput.value = dateValue;
-        dateInput.closest(".pax-time-input-wrap")?.classList.toggle("time-active", timePairActive);
+        if (dateInput.value !== dateValue) dateInput.value = dateValue;
       }
       if (!input) return;
       input.disabled = locked;
       if (document.activeElement !== input) {
         input.value = paxTimeUserSet && paxDesiredTime ? paxDesiredTime : "";
       }
-      input.closest(".pax-time-input-wrap")?.classList.toggle("time-active", timePairActive);
       paxInitialSyncTime();
+      syncPaxTimeMarks();
 }
 
-    function commitPaxTimeInput(showMessage = true) {
+    function commitPaxTimeInput(showMessage = true, dateEdited = false) {
       const dateInput = document.getElementById("paxDateInput");
       const input = document.getElementById("paxTimeInput");
       const now = new Date();
       const today = paxInitialBerlinDate(now);
+      const enteredDate = dateEdited && dateInput?.value;
       const previousDate = paxDesiredDate;
       const previousTime = paxDesiredTime;
       const previousTimeUserSet = paxTimeUserSet;
@@ -5821,6 +5855,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         if (showMessage) showHint("Bitte gültiges Datum und eine zukünftige Startzeit wählen.");
         return false;
       }
+      if (enteredDate) paxChosenDate = rawDate;
       paxDesiredDate = rawDate;
 
       const rawValue = (input ? input.value : (paxDesiredTime || "")).trim();
@@ -5870,6 +5905,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       const today = paxInitialBerlinDate(new Date());
       const dateInput = document.getElementById("paxDateInput");
       const timeInput = document.getElementById("paxTimeInput");
+      paxChosenDate = "";
       paxDesiredDate = today;
       paxDesiredTime = null;
       paxTimeUserSet = false;
@@ -5912,16 +5948,29 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
     if (paxDateInput) {
       bindPaxTimeInputWrap(paxDateInput);
       ensurePaxDateInputDefault();
+      // change can repeat a default restored by input; don't turn it into a choice.
+      let handledDateInput = false;
       paxDateInput.addEventListener("input", () => {
+        handledDateInput = true;
         paxTimeTouched = true;
-        commitPaxTimeInput(false);
+        commitPaxTimeInput(false, true);
       });
       paxDateInput.addEventListener("change", () => {
         paxTimeTouched = true;
+        commitPaxTimeInput(true, !handledDateInput);
+        handledDateInput = false;
+      });
+      paxDateInput.addEventListener("blur", () => {
+        handledDateInput = false;
         commitPaxTimeInput(true);
       });
-      paxDateInput.addEventListener("blur", () => commitPaxTimeInput(true));
     }
+
+    document.getElementById("paxWishOffset").addEventListener("change", syncPaxTimeMarks);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncPaxTimeMarks();
+    });
+    setInterval(syncPaxTimeMarks, 15000);
 
     const paxTimeInput = document.getElementById("paxTimeInput");
     if (paxTimeInput) {
@@ -6896,6 +6945,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       if (paxTargetMarker) { paxTargetMarker.remove(); paxTargetMarker = null; }
 
 	      paxTimeMin = 0;
+      paxChosenDate = "";
       paxDesiredDate = null;
       paxDesiredTime = null;
       paxTimeUserSet = false;
