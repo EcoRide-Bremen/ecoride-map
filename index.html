@@ -1440,194 +1440,9 @@
       background: rgba(15,23,42,0.025);
       color: rgba(17,24,39,0.55);
     }
-    .pax-reset-block-hint {
-      display: none;
-      margin: -2px 0 0;
-      padding: 0 2px;
-      font-size: 12px;
-      line-height: 1.35;
-      color: #fca5a5;
-    }
-    .pax-reset-block-hint.show { display: block; }
-    body.theme-light .pax-reset-block-hint { color: #991b1b; }
 
-    /* ── Mitfahrer: Matching-Sektor ── */
-    .pax-matching-sector {
-      display: none;
-      margin: 10px 16px 0;
-      padding: 12px 0 0;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .pax-matching-sector.show {
-      display: block;
-    }
-    .pax-matching-title {
-      padding: 0 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-    body.theme-light .pax-matching-sector {
-      border-top-color: rgba(15,23,42,0.10);
-    }
 
-    /* ── Mitfahrer: Trefferzähler ── */
-    .pax-match-status {
-      font-size: 12px;
-      text-align: center;
-      padding: 2px 0 8px;
-      min-height: 20px;
-      color: rgba(234,240,255,0.68);
-      display: none;
-    }
-    .pax-match-status.show { display: block; }
-    .pax-match-status.found    { color: #111827; font-weight: 500; }
-    .pax-match-status.none     { color: rgba(234,240,255,0.45); }
-    .pax-match-status.cooldown { color: #fbbf24; }
-    .pax-match-status.expired  { color: #fecaca; font-weight: 700; }
-    body.theme-light .pax-match-status.found { color: #111827; }
 
-    /* ── Trefferliste V1 ── */
-    .pax-result-list {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 0 0 2px;
-      box-sizing: border-box;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .pax-result-list::-webkit-scrollbar { width: 3px; }
-    .pax-result-list::-webkit-scrollbar-thumb { background: rgba(199,223,58,0.25); border-radius: 999px; }
-    .pax-result-item {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding: 10px 11px 9px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(49,46,129,0.88), rgba(30,41,111,0.82));
-      border: 1px solid rgba(129,140,248,0.32);
-      box-shadow: 0 8px 22px rgba(30,41,111,0.22);
-      cursor: pointer;
-      transition: background .15s, border-color .15s, transform .15s;
-      font-size: 12px;
-      color: #eaf0ff;
-    }
-    .pax-result-item.open {
-      border-color: rgba(129,140,248,0.72);
-      background: linear-gradient(135deg, rgba(55,48,163,0.96), rgba(37,56,139,0.92));
-    }
-    .pax-result-item:hover, .pax-result-item:active {
-      background: linear-gradient(135deg, rgba(55,48,163,0.94), rgba(37,56,139,0.88));
-      border-color: rgba(129,140,248,0.60);
-      transform: translateY(-1px);
-    }
-    .pax-result-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "name chevron";
-      column-gap: 8px;
-      align-items: center;
-      min-width: 0;
-    }
-    .pax-result-name {
-      grid-area: name;
-      font-weight: 800;
-      font-size: 13px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
-    }
-    .pax-result-chevron {
-      grid-area: chevron;
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      background: #4F46E5;
-      font-size: 13px;
-      font-weight: 900;
-      line-height: 1;
-      transition: transform .15s ease, background .15s ease;
-    }
-    .pax-result-item.open .pax-result-chevron {
-      transform: rotate(180deg);
-      background: #6366F1;
-    }
-    .pax-result-meta {
-      grid-area: meta;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      min-width: 0;
-    }
-    .pax-result-pill {
-      font-size: 11px;
-      line-height: 1;
-      color: rgba(234,240,255,0.86);
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 999px;
-      padding: 5px 7px;
-      white-space: nowrap;
-    }
-    .pax-result-details {
-      display: none;
-      border-top: 1px solid rgba(199,210,254,0.18);
-      padding-top: 8px;
-      gap: 5px;
-      color: rgba(234,240,255,0.82);
-      font-size: 11px;
-      line-height: 1.35;
-    }
-    .pax-result-item.open .pax-result-details {
-      display: grid;
-    }
-    .pax-result-detail-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      min-width: 0;
-    }
-    .pax-result-detail-label {
-      opacity: .68;
-      flex: 0 0 auto;
-    }
-    .pax-result-detail-value {
-      font-weight: 700;
-      text-align: right;
-      min-width: 0;
-    }
-    .pax-request-status {
-      margin-top: 4px;
-      padding: 7px 8px;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.10);
-      font-size: 11px;
-      font-weight: 800;
-      text-align: center;
-    }
-    .pax-request-action {
-      width: 100%;
-      margin-top: 3px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(199,223,58,0.55);
-      background: #c7df3a;
-      color: #111827;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .pax-request-action:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-    }
     .pax-request-diag {
       display: none;
       margin-top: 6px;
@@ -1647,30 +1462,7 @@
     .pax-request-diag.visible {
       display: block;
     }
-    body.theme-light .pax-result-item {
-      background: linear-gradient(135deg, rgba(238,242,255,0.96), rgba(224,231,255,0.92));
-      border-color: rgba(79,70,229,0.24);
-      box-shadow: 0 8px 22px rgba(79,70,229,0.10);
-      color: #111827;
-    }
-    body.theme-light .pax-result-item.open {
-      border-color: rgba(79,70,229,0.42);
-      background: linear-gradient(135deg, rgba(238,242,255,0.98), rgba(199,210,254,0.90));
-    }
-    body.theme-light .pax-result-item:hover,
-    body.theme-light .pax-result-item:active {
-      background: linear-gradient(135deg, rgba(224,231,255,0.98), rgba(199,210,254,0.92));
-      border-color: rgba(79,70,229,0.46);
-    }
-    body.theme-light .pax-result-details {
-      border-top-color: rgba(79,70,229,0.16);
-      color: rgba(17,24,39,0.78);
-    }
-    body.theme-light .pax-request-status {
-      background: rgba(79,70,229,0.08);
-      border-color: rgba(79,70,229,0.16);
-      color: #111827;
-    }
+
     body.theme-light .pax-request-diag {
       background: rgba(17,24,39,0.88);
       border-color: rgba(79,70,229,0.24);
@@ -1704,12 +1496,7 @@
       color: #111827;
     }
 
-    @media (max-width: 360px) {
-      .pax-result-item { padding: 9px 10px 8px; }
-      .pax-result-main { column-gap: 7px; }
-      .pax-result-chevron { width: 26px; height: 26px; }
-      .pax-result-detail-row { gap: 8px; }
-    }
+
 
     .input-button-group {
       width:100%;
@@ -1992,29 +1779,9 @@
       .mapboxgl-ctrl-attrib { display: none !important; }
     }
   
-/* ORION_MY_RIDE_STYLE_BEGIN */
-#paxOwnRideCard{padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.035);color:var(--fg);min-width:0;overflow-wrap:anywhere;text-align:left}
-#paxOwnRideCard[hidden],#paxOwnRideCard [hidden]{display:none!important}
-#paxOwnRideCard h2{margin:0 0 10px;font-size:17px}
-#paxOwnRideCard #btnPaxMyRide{font:inherit;font-weight:800;color:inherit;background:transparent;border:1px solid transparent;padding:4px 0;min-height:44px;text-align:left}
-#paxOwnRideCard button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-#paxOwnRideCard p{margin:7px 0;font-size:13px;line-height:1.4}
-#paxOwnRequestStatus{font-weight:800}#paxOwnRideCard dl{display:grid;gap:9px;margin:12px 0}
-#paxOwnRideCard dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px}
-#paxOwnRideCard dt{font-size:12px;opacity:.8}#paxOwnRideCard dd{margin:0;font-size:13px;font-weight:650;min-width:0}
-#paxOwnNextAction{padding:9px;border-radius:9px;background:rgba(255,255,255,.05)}#paxOwnFreshness:empty{display:none}#paxOwnFreshness{color:#fcd34d}
-#paxOwnRetry{min-height:44px;max-width:100%;white-space:normal}
-body.theme-light #paxOwnRideCard{background:rgba(15,23,42,.025);border-color:rgba(15,23,42,.12)}body.theme-light #paxOwnNextAction{background:rgba(15,23,42,.04)}body.theme-light #paxOwnFreshness{color:#854d0e}
-#paxOwnRideCard .pax-own-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:380px){#paxOwnRideCard dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
-/* ORION_MY_RIDE_STYLE_END */
+
 .eco-checked{color:#16a34a;font-weight:800}.eco-checkin button{min-height:44px;margin:4px}.eco-checkin{padding:10px;border:1px solid currentColor;border-radius:8px}
-/* Local single-input request review; no business rules in CSS. */
-@media(max-width:600px){#paxOwnRideCard .trip-own-grid{grid-template-columns:1fr!important}}
-#paxRequestReview {border-top:1px solid #64748b;margin-top:12px;padding-top:12px;overflow-wrap:anywhere}
-#paxRequestReview[hidden] {display:none!important}
-#paxRequestReview button {min-height:44px;max-width:100%;white-space:normal;margin:6px 4px 6px 0}
-#paxRequestReview label {display:block;line-height:1.5}
+
 
 /* ORION_TRIP_STYLE */
 #personalRideCard>.driver-ride-card-head{order:0}#personalRideCard>.driver-ride-secondary{order:1}#personalRideCard>.trip-time-overview{order:2}#personalRideCard>#tripProtocol{order:3}.trip-eta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trip-eta>span{display:block;padding:8px;border-top:3px solid #2563EB}.trip-eta>span+span{border-color:#F97316}.trip-protocol{margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:12px;overflow-wrap:anywhere}.trip-relation{border-top:1px solid #64748B;padding:8px 0}.trip-relation h3{font-size:1rem}.trip-relation button,.trip-relation input{min-height:44px;max-width:100%;margin:4px}.trip-relation input{width:100%;box-sizing:border-box}.trip-protocol p{margin:6px 0}.trip-protocol ol{padding-left:20px}.trip-protocol button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}.trip-own-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}.trip-own-grid>div{min-width:0!important;padding:4px 0}.trip-own-grid dt{font-size:.8rem;opacity:.8}.trip-own-grid dd{margin:0;overflow-wrap:anywhere}.trip-own-grid>.trip-own-stop{grid-column:1/-1;border-left:3px solid #2563EB;padding-left:10px}.trip-own-grid>.trip-target{border-color:#F97316}.trip-relation details>summary{min-height:40px;cursor:pointer}.trip-protocol h2{font-size:1rem}@media(max-width:340px){.trip-own-grid{grid-template-columns:1fr}}
@@ -2025,125 +1792,15 @@ body.theme-light #paxOwnRideCard{background:rgba(15,23,42,.025);border-color:rgb
 
 .short-proof{padding:10px;border-radius:8px}.short-proof label{display:block;margin:8px 0}.short-proof p{overflow-wrap:anywhere}
 
-/* Compact own ride; existing protocol controls and handlers unchanged. */
-#paxOwnRideDetails[hidden],#paxRideProtocolArea[hidden],#paxOwnRideDetails>div[hidden]{display:none!important}
-#paxOwnRideCard .trip-own-grid{grid-template-columns:minmax(0,1fr);gap:.65rem}
-#paxOwnRideCard .trip-own-grid>div{grid-template-columns:minmax(6.4em,.8fr) minmax(0,1.6fr);align-items:start;gap:.65rem}
-#paxOwnRideCard dt,#paxOwnRideCard dd{overflow-wrap:anywhere;line-height:1.4}#paxOwnRideCard dt{font-size:.8rem}#paxOwnRideCard dd,#paxOwnRideCard p{font-size:.875rem}
-#paxRequestReview{margin-top:.8rem}
-#paxRequestSend{min-height:44px;width:100%;white-space:normal}
-@media(max-width:450px){#paxOwnRideCard .trip-own-grid>div{grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr)}}
+
 .trip-relation{overflow-wrap:anywhere}
 
 #personalRideCard>.driver-ride-card-head{order:0}#personalRideCard>.driver-ride-secondary{order:1}#personalRideCard>.trip-time-overview{order:2}#personalRideCard>#ecoCheckin{order:3}#personalRideCard>#tripProtocol{order:4}
-#paxOwnRideDetails{grid-template-columns:minmax(0,1fr)!important;gap:3px!important}#paxOwnRideDetails>.pax-main-time{font-size:1.05rem;font-weight:800;border:0;padding:2px 0 9px}#paxOwnRideDetails>.pax-main-time dt{display:inline;margin-right:10px}#paxOwnRideDetails>.pax-main-time dd{display:inline}#paxOwnRideDetails>.pax-route-stop{border-left:3px solid #64748b;padding:3px 0 3px 10px}#paxOwnRideDetails>.trip-pickup{border-color:#2563eb}#paxOwnRideDetails>.trip-target{border-color:#f97316}#paxOwnRideDetails>.pax-terms-row{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid #64748b;margin-top:8px;padding-top:9px}.pax-terms-row>div[hidden]{display:none!important}.pax-terms-row dd{font-weight:800}.current-messages{list-style:none;padding:0!important;margin:8px 0}.current-messages li{padding:7px;border-radius:7px;background:rgba(128,128,128,.12);overflow-wrap:anywhere}.compact-relation-status{font-size:.85em}.trip-relation>.request-card{margin:6px 0}.trip-relation [hidden]{display:none!important}
+
 
 [data-own-countdown]{font-weight:700}.meeting-summary{font-size:.88em}.trip-protocol #tripPhase[hidden],#personalRideRequests[hidden]{display:none!important}
 
-/* Auftrag01: scoped card presentation; no planning or action styles. */
-#paxOwnRideCard .pax-card-section-title{font-size:1rem;margin:16px 0 9px;padding-top:12px;border-top:1px solid rgba(148,163,184,.3);font-weight:750}
-#paxOwnRideCard .pax-card-hint{font-size:.85rem;line-height:1.5;color:#b8c4d6;margin:6px 0 10px}
-#paxOwnRideCard .pax-card-inner-title{display:none}
-#paxOwnRideCard #paxOwnRideDetails{gap:7px!important;margin:0 0 12px}
-#paxOwnRideCard #paxOwnRideDetails>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;min-width:0}
-#paxOwnRideCard #paxOwnRideDetails dt,#paxOwnRideCard #paxOwnRideDetails dd{font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
-#paxOwnRideCard #paxOwnRideDetails>.pax-main-time{font-size:inherit;padding:3px 0;font-weight:650}
-#paxOwnRideCard #paxOwnRideDetails>.pax-terms-row{display:flex;gap:8px 18px;flex-wrap:wrap}
-#paxOwnRideCard .pax-driver-start{border-color:#3b82f6}
-#paxOwnRideCard #paxRideProtocolArea{display:block}
-#paxOwnRideCard #paxCardProtectedTime[hidden],#paxOwnRideCard #paxCardProtectedChat[hidden]{display:none!important}
-#paxOwnRideCard #tripProtocol{margin-top:0;padding-top:0;border-top:0}
-#paxOwnRideCard #tripProtocol button:disabled{opacity:.45;cursor:not-allowed}
 
-#paxOwnRideCard #paxOwnRequestStatus.is-confirmed{color:#77d990;font-weight:800}
-#paxOwnRideCard #paxGpsRequestStatus{font-size:.85rem;color:#e7d4a5}
-
-/* Auftrag01 UI finish: driver-reference frame/type/axis; passenger card only. */
-#paxOwnRideCard{--status-bg:rgba(17,24,37,.5);--status-border:rgba(255,255,255,.08);--text-muted:rgba(234,240,255,.78);background:var(--status-bg);border:1px solid var(--status-border);border-radius:8px;padding:14px 14px 13px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
-body.theme-light #paxOwnRideCard{--status-bg:rgba(255,255,255,.86);--status-border:rgba(15,23,42,.10);--text-muted:rgba(17,24,39,.72);background:rgba(255,255,255,.94);border-color:rgba(15,23,42,.10);box-shadow:0 12px 28px rgba(15,23,42,.10)}
-#paxOwnRideCard h2{font-size:1.5rem;font-weight:700;line-height:normal;margin:calc(.83em - 8px) 0}
-#paxOwnRideCard #btnPaxMyRide{font-weight:inherit;line-height:inherit;padding:0}#paxOwnRideCard .pax-card-section-title{font-size:.8125rem;margin:12px 0 8px;padding-top:10px}
-#paxOwnRideCard #paxOwnRideDetails{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important;gap:0!important;margin:0 0 10px}
-#paxOwnRideCard #paxOwnRideDetails>div{grid-column:1/-1;border:0;padding:4px 0;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:8px}
-#paxOwnRideCard #paxOwnRideDetails dt{font-size:.6875rem;line-height:1.2;font-weight:800;color:var(--text-muted);opacity:1}
-#paxOwnRideCard #paxOwnRideDetails dd{font-size:.8125rem;line-height:1.3;font-weight:800}
-#paxOwnRideCard #paxOwnRideDetails>.pax-card-route-node{position:relative;display:block;border:0;padding:0 0 14px 30px}
-#paxOwnRideCard #paxOwnRideDetails>.pax-card-route-node dt{text-transform:uppercase;letter-spacing:.05em;margin:0 0 3px}
-#paxOwnRideCard #paxOwnRideDetails>.pax-card-route-node dd{font-size:.875rem;line-height:1.35}
-#paxOwnRideCard .pax-card-axis{position:absolute;left:0;top:0;bottom:0;width:20px;display:grid;justify-items:center;padding-top:3px}
-#paxOwnRideCard .pax-card-dot{box-sizing:border-box;width:9px;height:9px;border-radius:999px;background:var(--fg);opacity:.72;border:2px solid var(--status-bg);box-shadow:0 0 0 1px var(--status-border);z-index:1}
-body.theme-light #paxOwnRideCard .pax-card-dot{border-color:rgba(255,255,255,.94)}
-#paxOwnRideCard .pax-card-line{position:absolute;top:9px;bottom:-9px;width:1px;background:var(--status-border)}
-#paxOwnRideCard #paxOwnRideDetails>.pax-terms-row{display:flex;border-top:1px solid var(--status-border);padding-top:8px;margin-top:6px;gap:8px 18px}
-#paxOwnRideCard .pax-terms-row:not(:has(>div:not([hidden]))){display:none!important}
-#paxOwnRideCard #paxOwnRequestStatus{font-size:.8125rem;margin:8px 0}
-#paxOwnRideCard .pax-card-hint{font-size:.8125rem;margin:2px 0}
-#paxOwnRideCard{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
-/* Meine Mitfahrt: driver-card layout (date/time | linked stop dots | seats and price per seat); passenger components only. */
-#paxOwnRideCard #paxOwnRideDetails.pax-board{display:grid!important;grid-template-columns:minmax(5.25rem,max-content) minmax(0,1fr) 5rem!important;column-gap:10px!important;row-gap:0!important;align-items:start;margin:0 0 10px}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-when{grid-column:1;grid-row:1/span 3;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0;border:0;min-width:0}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-pickup{grid-column:2;grid-row:1;padding-bottom:12px}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-walk{grid-column:2;grid-row:2;position:relative;display:block;border:0;padding:0 0 12px 30px;min-width:0}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-target{grid-column:2;grid-row:3;padding-bottom:0}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-fare{grid-column:3;grid-row:1/span 3;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0;border:0;justify-items:end;text-align:right;min-width:0}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-more{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:0;border:0;min-width:0}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-more:not(:has(>div:not([hidden]))){display:none!important}
-#paxOwnRideCard #paxOwnRideDetails .pax-b-time,#paxOwnRideCard #paxOwnRideDetails .pax-b-seats,#paxOwnRideCard #paxOwnRideDetails .pax-b-seatprice{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:0;border:0;min-width:0}
-#paxOwnRideCard #paxOwnRideDetails .pax-b-time dt,#paxOwnRideCard #paxOwnRideDetails .pax-b-seats dt,#paxOwnRideCard #paxOwnRideDetails .pax-b-seatprice dt,#paxOwnRideCard #paxOwnRideDetails .pax-b-walk dt{font-size:.6875rem;line-height:1.15;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);opacity:1}
-#paxOwnRideCard #paxOwnRideDetails.pax-board .pax-b-time dd,#paxOwnRideCard #paxOwnRideDetails.pax-board .pax-b-seats dd,#paxOwnRideCard #paxOwnRideDetails.pax-board .pax-b-seatprice dd{font-size:13px;line-height:1.25;font-weight:800;white-space:pre-line;overflow-wrap:normal;word-break:keep-all;hyphens:none}
-#paxOwnRideCard #paxOwnRideDetails.pax-board :is(dt,dd){overflow-wrap:break-word;word-break:normal;hyphens:none}
-#paxOwnRideCard #paxOwnRideDetails .pax-b-walk dd{font-size:.8125rem;line-height:1.3;font-weight:650}
-#paxOwnRideCard #paxOwnRideDetails .pax-b-walk dt{margin:0 0 3px}
-#paxOwnRideCard .pax-walk-icon{position:absolute;left:15px;top:2px}
-#paxOwnRideCard .pax-b-walk:has(#paxOwnWalkText[data-airline]) .pax-walk-icon{display:none}
-#paxOwnRideCard #paxOwnRideDetails .pax-b-walk .pax-card-line{top:0;bottom:-9px}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>:is(.trip-pickup,.pax-b-walk){align-self:stretch}
-@media(min-width:360px){
-#paxOwnRideCard #paxOwnRideDetails.pax-board:has(>.pax-b-walk[hidden])>:is(.pax-b-when,.pax-b-fare){grid-row:1/span 2}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-walk[hidden]+.trip-target{grid-row:2}
-}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-pickup:has(+.pax-b-walk:not([hidden])){padding-bottom:6px}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-pickup:has(+.pax-b-walk:not([hidden])) .pax-card-line{bottom:0}
-#paxOwnRideCard #paxOwnRideDetails dt:has(+ :is(#paxOwnDeparture,#paxOwnMeetingTime,#paxOwnPickup,#paxOwnTarget,#paxOwnSeats,#paxOwnSeatPrice)){font-family:inherit;font-size:13px;line-height:1.15;font-weight:800;text-transform:none;color:var(--fg)}
-#paxOwnRideCard #paxOwnRideDetails.pax-board :is(#paxOwnDeparture,#paxOwnMeetingTime,#paxOwnPickup,#paxOwnTarget,#paxOwnSeats,#paxOwnSeatPrice){font-size:12px;font-weight:600;color:var(--text-muted)}
-#paxOwnRideCard #paxOwnRequestStatus:empty{display:none}
-#paxOwnRideCard #tripStatusStrip{margin:8px 0;padding:8px 10px;border:1px solid currentColor;border-left-width:4px;border-radius:8px;font-size:13px;line-height:1.38;font-weight:700;overflow-wrap:anywhere}
-@media(max-width:599.98px){#paxOwnRideCard h2{font-size:1.25rem}}
-/* Mobile typography as in the driver card (GPS): values 13px, 12px up to 390px; stop names 800. */
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-card-route-node dd{font-weight:800}
-@media(max-width:390px){#paxOwnRideCard #paxOwnRideDetails.pax-board :is(.pax-b-time,.pax-b-seats,.pax-b-seatprice) dd{font-size:12px}}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-when:not(:has(>div:not([hidden]))),#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-fare:not(:has(>div:not([hidden]))){display:none!important}
-#paxOwnRideCard[data-card-empty="true"] #paxOwnRideDetails .pax-b-more{display:none!important}
-@media(max-width:359px){
-#paxOwnRideCard #paxOwnRideDetails.pax-board{grid-template-columns:minmax(0,1fr)!important}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-when{grid-column:1;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:10px}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-pickup{grid-column:1;grid-row:2}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-walk{grid-column:1;grid-row:3}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.trip-target{grid-column:1;grid-row:4}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-fare{grid-column:1;grid-row:5;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start;text-align:left;padding-top:10px}
-#paxOwnRideCard #paxOwnRideDetails.pax-board>.pax-b-more{grid-row:6}
-}
-/* Driver-card action typography/border/spacing: centered, multiline. */
-#paxOwnRideCard #paxOwnNextAction,#paxOwnRideCard :is(#paxRequestSend,#paxOwnRetry),#paxCheckinCard #ecoCheckinAction{box-sizing:border-box;width:100%;min-height:44px;margin:8px 0 0;padding:9px 10px;font:inherit;font-size:13px;line-height:1.38;font-weight:800;text-align:center;white-space:normal;overflow-wrap:anywhere;color:#E2E8F0;background:#253140;border:1px solid var(--status-border,rgba(255,255,255,.08));border-radius:8px}
-#paxOwnRideCard :is(#paxRequestSend,#paxOwnRetry),#paxCheckinCard #ecoCheckinAction{display:flex;align-items:center;justify-content:center;cursor:pointer}
-#paxOwnRideCard :is(#paxRequestSend,#paxOwnRetry):disabled,#paxCheckinCard #ecoCheckinAction:disabled{opacity:.6;cursor:not-allowed}
-#paxOwnRideCard #paxOwnNextAction{min-height:0;font-weight:400}
-body.theme-light #paxOwnRideCard #paxOwnNextAction,body.theme-light #paxOwnRideCard :is(#paxRequestSend,#paxOwnRetry),body.theme-light #paxCheckinCard #ecoCheckinAction{color:#334155;background:#EEF3F7;border-color:rgba(15,23,42,.08)}
-#paxOwnRideCard #paxOwnNextAction:empty{display:none}
-/* Check-in and Fahrtabsprachen: own components below the ride card. */
-#paxRideProtocolArea{display:grid;gap:12px;margin-top:12px}
-#paxRideProtocolArea[hidden],#paxRideProtocolArea [hidden]{display:none!important}
-.pax-board-card{--status-bg:rgba(17,24,37,.5);--status-border:rgba(255,255,255,.08);--text-muted:rgba(234,240,255,.78);box-sizing:border-box;min-width:0;overflow-wrap:anywhere;text-align:left;background:var(--status-bg);border:1px solid var(--status-border);border-radius:8px;padding:14px 14px 13px;box-shadow:0 14px 34px rgba(0,0,0,.18);color:var(--fg)}
-body.theme-light .pax-board-card{--status-bg:rgba(255,255,255,.86);--status-border:rgba(15,23,42,.10);--text-muted:rgba(17,24,39,.72);background:rgba(255,255,255,.94);box-shadow:0 12px 28px rgba(15,23,42,.10)}
-.pax-board-card .pax-board-title{margin:0 0 8px;font-size:1.0625rem}
-.pax-board-card p{margin:7px 0;font-size:.8125rem;line-height:1.4}
-.pax-board-card .pax-card-hint{margin:2px 0}
-.pax-board-card button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.pax-board-card .pax-card-inner-title{display:none}
-.pax-board-card #tripProtocol{margin:0;padding:0;border:0}
-.pax-board-card #tripProtocol button:disabled{opacity:.45;cursor:not-allowed}
-/* Hide the check-in box unless it shows an actual status, deadline, message, feedback or action. */
-#paxCheckinCard:not(:has(#paxCardProtectedTime:not([hidden]) :is(#ecoCheckinStatus,#ecoCheckinReminder,#ecoCheckinMessage,#ecoCheckinFeedback):not(:empty),#paxCardProtectedTime:not([hidden]) :is(#ecoCheckinAction,#ecoReminderDraft):not([hidden]))){display:none!important}
 
 /* Auftrag02 scoped header and existing origin block only. */
 #passengerPanel>.pax-sheet-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:0 0 10px}
@@ -2346,15 +2003,62 @@ body .guide-note{
 <meta name="ecoride-ui-release" content="auftrag05-treffpunktadresse-20261115-local-r1">
 <style>
 #passengerPanel [hidden]{display:none!important}
-#passengerPanel #paxOwnRideCard #btnPaxMyRide{font-size:1.28rem;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
-#passengerPanel #paxResultList .pax-result-item{display:grid;grid-template-columns:1fr;gap:8px;cursor:default;border:1px solid #8794a266;border-radius:14px;padding:14px;background:transparent;color:inherit}
-#paxResultList p,#p1Terms,#p1CancelText,#p1Error,#shortBookingFeedback{white-space:pre-line;overflow-wrap:anywhere;line-height:1.5;margin:4px 0}
-#p1Countdown{font-size:1.25rem;font-weight:800}
-#p1Cancel:not([hidden]){padding:10px;border:1px solid currentColor;border-radius:12px}
-#passengerPanel :is(#p1Retry,#p1ReviewStatus,#p1Other,#p1Recheck,#p1GPSConsent,#p1Ack,#p1Again,#p1Edit,#p1Accept,#paxRequestSend,#paxResultList button){display:block;width:100%;font:inherit;font-weight:700;min-height:48px;padding:10px;border:0;border-radius:12px;background:#c7df3a;color:#142017}
-#passengerPanel #paxRequestSend:disabled{opacity:.55}
-#passengerPanel :is(#p1Countdown,#p1Error,#p1SearchSummary,#paxOwnFreshness):empty{display:none}
-#paxMatchingTitle{display:none}
+/* Eine Tafel. Die Rolle, nicht die ID, bestimmt das Gewicht der Aktion. */
+#paxOwnRideCard,#paxRideProtocolArea{
+ --edge:#465363;--quiet:#c4cdda;--tile:#1c2633;
+ box-sizing:border-box;min-width:0;color:#f5f7fb;font:1rem/1.35 system-ui,sans-serif;
+ text-align:left;overflow-wrap:break-word;word-break:normal;hyphens:auto;
+}
+body.theme-light :is(#paxOwnRideCard,#paxRideProtocolArea){--edge:#d7dde3;--quiet:#455363;--tile:#f6f8fa;color:#162232;background:#fff}
+#paxOwnRideCard{background:var(--sheet-bg);border-radius:16px;border:1px solid var(--edge);padding:clamp(10px,4vw,20px)}
+#paxOwnRideCard h2{margin:0;font:700 1.25rem/1.2 system-ui}
+#passengerPanel #btnPaxMyRide{font:inherit;height:auto;display:block;text-align:left;background:none;border:0;color:inherit;padding:0;white-space:normal;min-height:44px;max-width:100%}
+#paxOwnRideCard p,#paxRideProtocolArea p{margin:6px 0;font-size:.9375rem;line-height:1.35}
+#passengerPanel #paxOwnRideCard p:empty,#paxRideProtocolArea p:empty,#paxResultList:empty,#paxRideProtocolArea:not(:has(.trip-relation:not([hidden]),#tripNotice:not(:empty))){display:none}
+#paxOwnRideCard .pax-own-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#paxOwnRideCard .p1Tile,#passengerPanel #paxResultList .pax-result-item{
+ display:block;margin:8px 0;padding:clamp(8px,3vw,14px);border:1px solid var(--edge);border-radius:12px;
+ background:var(--tile);color:inherit;min-width:0;max-width:100%;text-align:left;box-sizing:border-box;cursor:auto
+}
+#paxOwnRideCard :is(small,.p1Small,#shortBookingRemaining){display:block;font-size:.8125rem;line-height:1.35;color:var(--quiet)}
+#paxOwnRideCard :is(#paxOwnMeetingTime,.p1Time){display:block;font-weight:750;font-size:1.45rem;letter-spacing:-.02em;line-height:1.25}
+#paxOwnRideCard .p1Stop{position:relative;padding-left:19px;margin-top:8px;font-size:1rem;font-weight:600}
+.p1Stop::before{content:"";position:absolute;left:1px;top:.36em;width:10px;height:10px;border-radius:50%;background:#2563eb;box-shadow:0 0 0 1px #e3efff}
+.p1Stop.p1Target::before{background:#ea580c}
+#paxOwnRideCard .p1Fare{border-top:1px solid var(--edge);margin-top:9px;padding-top:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
+#paxOwnRideCard .p1Fare strong,#paxOwnRideCard #p1Countdown{font-size:1.15rem;font-weight:750}
+#paxOwnRideCard #paxResultList{margin:0;max-height:none;overflow:visible}
+#passengerPanel :is(#paxOwnRideCard,#paxRideProtocolArea) button:not(#btnPaxMyRide),#passengerPanel #btnPaxCancel{
+ display:block;box-sizing:border-box;min-height:44px;width:100%;max-width:100%;height:auto;
+ background:none;color:inherit;white-space:normal;line-height:1.25;font-size:1rem;font-weight:550;
+ text-align:center;border:0;border-radius:12px;padding:9px 6px;cursor:pointer;box-shadow:none;
+}
+#passengerPanel #paxOwnRideCard button[data-priority="main"]:not(#btnPaxMyRide){background:var(--accent,#c7df3a);color:#15200f;font-weight:750;margin-top:8px;min-height:48px}
+#passengerPanel :is(#paxOwnRideCard,#paxRideProtocolArea) button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#passengerPanel :is(#paxOwnRideCard,#paxRideProtocolArea) button:disabled{opacity:.62;cursor:default}
+#paxRideProtocolArea #tripProtocol,#paxRideProtocolArea .trip-relation{border:0;background:none;margin:0;padding:0;color:inherit}
+#paxRideProtocolArea summary{padding:10px 0;min-height:44px;box-sizing:border-box}
+#paxOwnRideCard #p1CancelText:not(:empty){border-top:1px solid var(--edge);padding-top:8px}
+#paxOwnRideCard #p1Error:not(:empty){font-weight:600}
+#paxOwnRideCard #p1Replacement{color:var(--quiet);font-size:.875rem}
+#paxOwnRideCard #p1Terms{min-width:0}
+#paxOwnRideCard #p1Sentence{margin:0}
+#paxOwnRideCard #paxResultList{flex-direction:column}#paxOwnRideCard #paxResultList .pax-result-item{width:100%}
+body.theme-light #passengerPanel .pax-sheet-header #p1PlanSubtitle{color:#48571c}
+#paxOwnRideCard #shortBookingRemaining{white-space:pre-line}
+#paxOwnRideCard #paxRequestReview,#paxOwnRideCard #ecoCheckin{display:contents}
+#paxOwnRideCard .p1Read{box-sizing:border-box;min-width:0;overflow:auto;scrollbar-width:thin}
+#paxOwnRideCard .p1Read[tabindex]{border-bottom:1px solid var(--edge);scroll-padding:4px}
+#paxOwnRideCard .p1Read[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+
+#paxOwnRideCard :is(.p1Fare,.p1Stop,#shortBookingRemaining){scroll-margin-bottom:5rem}
+#paxRideProtocolArea textarea{margin-top:10px;font:inherit;width:100%;border-radius:8px}
+#paxRideProtocolArea button,#paxOwnRideCard button{hyphens:auto}
+#paxOwnRideCard :is(h2,.p1Stop,p,button,.p1Time){overflow-wrap:break-word}
+#paxOwnRideCard .p1Time,#paxOwnRideCard #paxOwnMeetingTime{font-size:clamp(1rem,10vw,1.55rem);text-wrap:balance}
+#paxOwnRideCard #p1PickupDistance{font-weight:400}
+#paxOwnRideCard #p1Terms small:empty{display:none}
+
 </style></head>
 
 	<body>
@@ -2401,59 +2105,58 @@ body .guide-note{
           <header class="pax-sheet-header">
             <div class="pax-header-brand">
               <div class="pax-brand-title">EcoRide</div>
-              <div class="pax-header-subtitle">Mitfahrt planen</div>
+              <div id="p1PlanSubtitle" class="pax-header-subtitle">Mitfahrt planen</div>
             </div>
             <div class="pax-session-bar"><button class="pax-logout-btn" id="authV1Logout" type="button">Logout</button></div>
           </header>
 
 
-	      <!-- ORION_PASSENGER_DATA_FRESHNESS_BEGIN -->
-<p id="paxDataFreshness" role="status" hidden></p>
-<!-- ORION_PASSENGER_DATA_FRESHNESS_END -->
+
 
 
 <!-- ORION_MY_RIDE_MARKUP_BEGIN -->
 <section id="paxOwnRideCard" data-card-empty="true" aria-labelledby="btnPaxMyRide" aria-live="off">
- <h2><button id="btnPaxMyRide" type="button" aria-controls="paxOwnRideDetails">Meine Mitfahrt</button></h2>
-<button type="button" id="p1Retry" hidden>Erneut prüfen</button>
-<button type="button" id="p1ReviewStatus" hidden>Anfragestatus prüfen</button>
-<p id="p1Countdown"></p>
-<aside id="p1Cancel" role="status" hidden><p id="p1CancelText"></p><button id="p1Ack" type="button">Verstanden</button></aside>
-<button id="p1Again" type="button" hidden>Neuen Fahrer suchen</button>
-<p id="p1Error" role="status"></p>
-<div id="p1Proposal" hidden><p id="p1ProposalText"></p><button type="button" id="p1Accept">Diesen Zustiegspunkt übernehmen</button></div>
- <dl id="paxOwnRideDetails" class="pax-board">
-  <div class="pax-b-when">
-   <div class="pax-b-time"><dt>Abfahrt</dt><dd id="paxOwnDeparture">—</dd></div>
-   <div class="pax-b-time"><dt>Zustiegspunkt</dt><dd id="paxOwnMeetingTime">—</dd></div>
-   <div class="pax-b-time" hidden><dt>Wunschzeit</dt><dd id="paxOwnPlanTime"></dd></div>
+ <div class="p1Read" id="p1Read"> <h2><button id="btnPaxMyRide" type="button" aria-controls="paxOwnRideDetails">Meine Mitfahrt</button></h2>
+ <p id="paxOwnRequestStatus"></p><p id="p1Replacement"></p>
+ <div id="paxOwnRideDetails" class="p1Tile" hidden>
+  <div id="p1Terms">
+   <small id="p1TimeLabel"></small><strong id="paxOwnMeetingTime"></strong>
+   <div class="p1Stop"><small>Zustiegspunkt</small><span id="paxOwnPickup"></span><small id="p1PickupDistance"></small></div>
+   <div class="p1Stop p1Target"><small>Ziel</small><span id="paxOwnTarget"></span></div>
+   <p id="shortBookingRemaining"></p>
+   <div class="p1Fare" id="p1Fare"><span id="paxOwnSeats"></span><strong id="paxOwnPrice"></strong></div>
+   <small id="paxOwnBookingMode"></small>
   </div>
-  <div class="trip-own-stop pax-route-stop trip-pickup pax-card-route-node"><span class="pax-card-axis" aria-hidden="true"><span class="pax-card-dot"></span><span class="pax-card-line"></span></span><dt>Einstiegspunkt</dt><dd id="paxOwnPickup">Einstiegspunkt wählen</dd></div>
-  <div class="pax-b-walk" hidden><span class="pax-card-axis" aria-hidden="true"><span class="pax-card-line"></span></span><dt hidden>Fußweg zum Einstiegspunkt</dt><dd id="paxOwnWalk"><svg class="pax-walk-icon" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="2.5" r="1.25"/><path d="m3 8 3-2 2-1 2 3 3 1M8 5 7 9l-3 5m3-5 4 2 1 4"/></svg> <span id="paxOwnWalkText"></span></dd></div>
-  <div class="trip-own-stop pax-route-stop trip-target pax-card-route-node"><span class="pax-card-axis" aria-hidden="true"><span class="pax-card-dot"></span></span><dt>Ziel</dt><dd id="paxOwnTarget">Ziel wählen</dd></div>
-  <div class="pax-b-fare">
-   <div class="pax-b-seats"><dt>Plätze</dt><dd id="paxOwnSeats">–</dd></div>
-   <div class="pax-b-seatprice"><dt>Preis pro Sitz</dt><dd id="paxOwnSeatPrice">—</dd></div>
-  </div>
-  <div class="pax-b-more">
-  <div class="pax-route-stop pax-driver-start"><dt>Startpunkt des Fahrers</dt><dd id="paxOwnDriverStart">Noch keine Fahrt ausgewählt</dd></div>
-  <div class="pax-route-stop"><dt>Dein Ausgangspunkt</dt><dd id="paxOwnOrigin"></dd></div>
-  <div><dt>Dein Fahrer</dt><dd id="paxOwnDriver"></dd></div>
-  <div hidden><dt>Ankunftszeit</dt><dd id="paxOwnEta"></dd></div>
-  <div><dt>Deine Wunschzeit</dt><dd id="paxOwnWishTime"></dd></div>
-  <div class="pax-terms-row"><div><dt>Gesamtpreis</dt><dd id="paxOwnPrice"></dd></div><div><dt>Buchung</dt><dd id="paxOwnBookingMode"></dd></div></div>
-  <div><dt>Vereinbarte Treffzeit</dt><dd id="paxOwnPickupTime">Nicht vereinbart</dd></div>
-  </div>
- </dl>
- <p id="tripStatusStrip" class="trip-status-strip" role="status" hidden></p>
- <p id="paxOwnRequestStatus" aria-label="Eigener Anfragestatus">Anmeldung wird geprüft</p><p id="paxOwnRideStatus" aria-label="Fahrtstatus"></p>
+ </div>
 
- <p id="paxOwnNextAction"></p><p id="paxOwnFreshness"></p>
+ <div id="p1Proposal" hidden><div class="p1Tile"><small>Vorgeschlagener Zustiegspunkt</small><strong id="p1Place"></strong><p id="p1ProposalText"></p><p id="p1Walk"></p></div>
+  <p id="p1Caution"></p></div>
+ <p id="p1Countdown"></p><p id="paxOwnEta"></p><p id="p1Sentence"></p>
+ <p id="paxOwnFreshness"></p><p id="p1Error" role="status"></p>
+ <p id="shortBookingFeedback" role="status"></p>
+ </div>
+ <div id="paxResultList" class="pax-result-list"></div>
+ <button id="p1Accept" type="button" hidden>Zustiegspunkt übernehmen</button>
+ <button type="button" id="p1Retry" hidden>Erneut prüfen</button>
+ <button type="button" id="p1ReviewStatus" hidden>Anfragestatus prüfen</button>
+ <button id="p1Edit" type="button" hidden>Angaben ändern</button>
+ <button class="pax-cancel-btn" id="btnPaxCancel" type="button" hidden>Suche beenden</button>
+ <div id="paxRequestReview" hidden aria-label="Anfrage prüfen und bestätigen">
 
+  <button type="button" id="p1Recheck" hidden>Angaben erneut prüfen</button>
+  <button type="button" id="p1GPSConsent" hidden>Standort einmalig zur Kurzfristprüfung senden</button>
+  <button type="button" id="paxRequestSend" disabled>Mitfahrt anfragen</button>
+ </div>
+ <button id="p1Other" type="button" hidden>Anderen Fahrer wählen</button>
+ <button id="p1Again" type="button" hidden>Neuen Fahrer suchen</button>
+ <aside id="p1Cancel" hidden><p id="p1CancelText" role="status"></p><button id="p1Ack" type="button">Verstanden</button></aside>
+ <section id="ecoCheckin" aria-label="Teilnahme" hidden>
+  <button id="ecoCheckinAction" type="button" hidden>Ich bin dabei</button>
+  <p id="ecoCheckinFeedback" role="status"></p>
+ </section>
  <span id="paxOwnAnnouncement" class="pax-own-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
 </section>
-<div id="paxRideProtocolArea"><section id="paxCheckinCard" class="pax-board-card" aria-labelledby="paxCheckinTitle"><h2 id="paxCheckinTitle" class="pax-board-title">Zeit und Check-in</h2><p id="paxCardTimeHint" class="pax-card-hint">–</p><div id="paxCardProtectedTime" hidden><div class="trip-time-overview"><p id="tripEta" class="trip-eta" aria-live="off"></p></div><section class="eco-checkin" id="ecoCheckin" aria-label="Eigener Zeit-Check-in"><p id="ecoCheckinStatus" role="status"></p><p id="ecoCheckinReminder"></p><p id="ecoCheckinMessage"></p><button id="ecoCheckinAction" type="button" hidden></button><div id="ecoReminderDraft" hidden><p id="ecoReminderText"></p><button id="ecoReminderSend" type="button">Senden</button><button id="ecoReminderCancel" type="button">Entwurf schließen</button></div><p id="ecoCheckinFeedback" role="status"></p></section></div></section><section id="paxAgreementCard" class="pax-board-card" aria-labelledby="paxAgreementTitle" hidden><h2 id="paxAgreementTitle" class="pax-board-title">Fahrtabsprachen</h2><p id="paxCardChatHint" class="pax-card-hint">–</p><p id="paxAgreementSummary" class="pax-card-hint" hidden></p><div id="paxCardProtectedChat" hidden><section id="tripProtocol" class="trip-protocol" aria-label="Fahrtabsprachen" aria-live="off"><h2 class="pax-card-inner-title">Fahrtabsprachen</h2><p id="tripNotice"></p><p id="tripPhase" role="status"></p><div id="tripRelations"></div></section></div>
-</section></div>
+<div id="paxRideProtocolArea" hidden><section id="tripProtocol" class="trip-protocol" aria-label="Fahrtabsprachen" aria-live="off"><p id="tripNotice" role="status"></p><div id="tripRelations"></div></section></div>
 <!-- ORION_MY_RIDE_MARKUP_END -->
             <section id="paxGpsAcquireBlock" aria-labelledby="paxGpsLocationTitle">
               <h3 id="paxGpsLocationTitle">GPS-Standort</h3>
@@ -2608,36 +2311,20 @@ body .guide-note{
           <button id="btnPaxSeatsReset" type="button" aria-label="Sitzplätze löschen" disabled><span>Löschen</span></button>
         </div>
       </section>
-<p id="p1SearchSummary" hidden></p><button id="p1Edit" type="button" hidden>Ändern</button>
+
       <div class="pax-global-actions" id="paxGlobalActions">
         <div class="pax-search-actions" id="paxSearchActions">
           <button class="pax-search-btn" id="btnPaxSearch">Fahrer finden</button>
           <button class="pax-cancel-btn pax-reset-btn" id="btnPaxResetDraft" type="button">Eingaben zurücksetzen</button>
-          <button class="pax-cancel-btn" id="btnPaxCancel">Suche beenden</button>
-          <div class="pax-reset-block-hint" id="paxResetBlockHint" aria-live="polite"></div>
+
+
         </div>
         <p class="passenger-hint" id="paxHint" role="status"></p>
       </div>
 
-      <!-- Block 4: Matching – sichtbar nach Suchstatus/Treffern -->
-      <div id="paxSearchBlock" style="display:none">
-        <section class="pax-matching-sector" id="paxMatchingSector" aria-labelledby="paxMatchingTitle">
-          <div class="pax-matching-title" id="paxMatchingTitle" hidden>Fahrer</div>
-          <div class="pax-match-status" id="paxMatchStatus"></div>
-          <div class="pax-result-list" id="paxResultList"></div>
-        </section>
-      </div>
 
-<div id="paxRequestReview" hidden aria-label="Anfrage prüfen und bestätigen">
- <p id="shortBookingRemaining" hidden></p>
- <p id="paxGpsRequestStatus" role="status" hidden></p>
 
- <p id="shortBookingFeedback" role="status"></p>
- <button id="p1Other" type="button">Anderen Fahrer wählen</button>
-<button type="button" id="p1Recheck" hidden>Angaben erneut prüfen</button>
-<button type="button" id="p1GPSConsent" hidden>Standort einmalig zur Kurzfristprüfung senden</button>
-<p id="p1Terms"></p><button id="paxRequestSend" type="button" disabled>Mitfahrt anfragen</button>
-</div>
+
         </div><!-- /passengerPanel -->
       </div><!-- /panelBody -->
 
@@ -2745,7 +2432,7 @@ function paxValidSeats(){
 function paxSeatDisplayText(request,row){
  const value=document.getElementById('paxSeatsInput')?.value;
  const count=request?(row?.request_seats??request.seats):value===paxExplicitSeatValue?Number(value):null;
- return Number.isInteger(count)&&count>0?count+(count===1?' Sitz':' Sitze'):'–';
+ return Number.isInteger(count)&&count>0?count+(count===1?' Sitzplatz':' Sitzplätze'):'–';
 }
 function syncPaxSeatDisplay(input){
  const active=input.value===paxExplicitSeatValue;
@@ -2835,7 +2522,7 @@ function paxScope(){
     paxPanelState.account=account;
     paxPanelState.search=null;paxPanelState.past.clear(); paxPanelState.dismissed.clear();
     paxPanelState.readError='';paxPanelState.receiptError='';
-    paxPanelState.gpsFailed=false;paxPanelState.editing=false;paxPanelState.display=null;
+    paxPanelState.gpsFailed=false;paxPanelState.editing=false;paxPanelState.searchNotice='';paxPanelState.replacement=null;paxPanelState.feedback=null;paxPanelState.display=null;
     paxPanelState.pending?.abort();paxPanelState.pending=null;paxPanelState.road=null;
   }
 }
@@ -3096,15 +2783,15 @@ function paxTitle(x){
   if(x.end==='abgelaufen')return 'Diese Fahrt ist nicht mehr verfügbar';
   if(x.request==='abgelehnt')return 'Der Fahrer kann dich nicht mitnehmen';
   if(x.request==='abgelaufen')return 'Deine Anfrage ist abgelaufen';
-  if(x.end==='abgebrochen')return 'Der Fahrer hat diese Fahrt storniert';
+  if(x.end==='abgebrochen')return 'Der Fahrer hat die Fahrt storniert';
   if(x.end==='abgeschlossen')return 'Deine Mitfahrt ist beendet';
-  if(x.request==='offen')return 'Anfrage gesendet – warte auf Bestätigung';
+  if(x.request==='offen')return 'Anfrage gesendet';
   if(x.request==='angenommen'){
     if(x.active)return x.both?'Gute Fahrt!':'Dein Fahrer ist unterwegs';
-    if(x.checked)return 'Du bist eingecheckt';
-    if(x.checkin)return 'Bitte bestätige deine Teilnahme';
+    if(x.checked)return 'Du bist dabei';
     return 'Mitfahrt bestätigt';
   }
+  if(x.proposal)return 'Vorschlag für deinen Zustieg';
   if(x.chosen)return 'Deine ausgewählte Mitfahrt';
   if(x.search)return x.loading?'Wir suchen passende Fahrer …':x.hits===0?'Kein passender Fahrer gefunden':x.hits+' Fahrer gefunden';
   return x.gpsMissing?'Bitte Standortzugriff ermöglichen':'Wohin möchtest du?';
@@ -3132,116 +2819,170 @@ function paxPanelModel(){
     state.mode==='regular'&&!row?.meeting?.reason&&['regular','grace'].includes(protocolCheckinPhase(state.at)),
     chosen:!!r,search:paxSearchActive,hits:paxRideResults.filter(x=>!x.request&&!getRequestForRide(x.rideId)).length,loading:!!paxPanelState.search,
     gpsMissing:!getPaxGpsPosition()&&paxPanelState.gpsFailed};
+  const road=paxPanelState.road;
+  x.proposal=!!road?.proposal&&!own&&x.search;
+  const short=paxShortState(m);
+  if(short)x.checked=short.agreed&&short.fresh;
   const title=paxTitle(x),last=paxTitle({...x,checking:false,offline:false});
-  return {state,own,note,cancel,r,s,done,title,last,x,stale,uncertain};
+  const data=note||row,planned=paxOwnPlanningModel(),v=state.v;
+  const [from,to]=paxPlaces(data),quote=s?.quote;
+  const pickup=data?from:state.valid?v.meetingLabel:m?.pickup||planned.pickup;
+  const target=data?to:state.valid?v.target:m?.target||planned.target;
+  const meeting=data?.meeting?.meeting_at||data?.agreement?.pickup_at||(!note&&(s?.initial.p_meeting||state.at));
+  const when=meeting||data?.departure_time,kind=data?.booking_mode||quote?.mode;
+  const amount=quote?.full_price??data?.request_price??q?.preis;
+  const results=x.search&&!own&&!r&&!x.proposal&&!x.loading;
+  const collapsed=own||x.search||!!m?.ambiguous||done;
+  const again=done&&!own&&!m?.ambiguous&&!x.search;
+  const check=own&&row&&checkinRow()===row&&state.agreed&&!x.arrived&&!x.both&&
+    !row.short&&!row.request_terminal_proof&&!row.driver?.reason&&!row.meeting?.reason&&
+    row.own_checked!==true&&['regular','grace'].includes(protocolCheckinPhase(row.meeting.meeting_at));
+  const consent=!!(!own&&r&&s&&paxCardGpsReady(r.rideId)&&quote.mode==='short'&&!shortPreviewCurrent(s)&&!shortUi.pending&&!uncertain);
+  const retry=!!(r&&!own&&!uncertain&&!shortUi.pending&&!paxSimpleUi.send&&!x.offline&&shortUi.error&&paxCardGpsReady(r.rideId)&&!consent&&paxProofCurrent(r.rideId));
+  const primary=again?'p1Again':check?'ecoCheckinAction':x.proposal?'p1Accept':r&&!own?consent?'p1GPSConsent':retry?'p1Recheck':'paxRequestSend':
+    results?x.hits?'result':'p1Edit':!collapsed?'btnPaxSearch':null;
+  const sentence=x.request==='offen'&&own?'Warte auf die Bestätigung des Fahrers.':
+    short&&!x.arrived&&short.text|| (check?'Bitte bis '+paxClock(protocolTime(row.meeting.meeting_at)-PAX_CHECKIN_CLOSE)+' bestätigen, dass du dabei bist.':
+    own&&state.agreed&&!x.arrived&&!x.checked&&!row.short&&protocolCheckinPhase(state.at)==='closed'?'Die Frist für den Check-in ist abgelaufen.':'');
+  const eta=own&&!x.arrived&&row&&tripProtocol.eta.get(row.request_id);
+  const targetTime=eta&&protocolEtaValid(eta,row)&&protocolTime(eta.target_at);
+  const remaining=own&&!x.arrived&&!x.both&&state.agreed&&paxFreshBoardRelation(state)?Math.ceil((protocolTime(state.at)-protocolServerNow())/60000):null;
+  const times={eta:targetTime?'Ankunft etwa '+paxClock(targetTime):'',
+    countdown:remaining===null?'':remaining<=0?'Vereinbarte Zustiegszeit erreicht':
+      ('Noch '+(remaining>=60?Math.floor(remaining/60)+' Std. ':'')+(remaining%60?remaining%60+' Min.':'')).trim()};
+  const hints=[uncertain?'Die Anfrage ist noch nicht bestätigt. Wir gleichen den Stand ab. Bitte nicht erneut senden.':'',    stale?'Der letzte Stand ist noch nicht bestätigt.':'',paxPanelState.readError,!own&&!note&&paxPanelState.searchNotice,...new Set([passengerRequestsFetchError,passengerRequestRideFetchError,passengerDataSync.rides.error].filter(v=>typeof v==='string')),paxPanelState.receiptError,    m?.action?.state==='error'?m.action.message:'',m?.ambiguous?'Es gibt mehrere Zuordnungen. Bitte den Abgleich abwarten.':''].filter(Boolean).join(' ');
+  const notice=cancel&&!x.signedOut&&!m?.authChecking?cancel:null;
+  const actions={again,notice,check,consent,retry,primary,results,collapsed,
+    other:!!(x.proposal||r)&&!own&&!paxSimpleUi.send,stop:x.search&&x.loading&&!own&&!paxSimpleUi.send};
+  return {state,own,note,cancel,r,s,done,title,last,x,stale,uncertain,road,actions,sentence,times,hints,
+    details:{data,meeting,when,pickup,target,kind,amount,quote,seats:note?paxSeatPhrase(note.request_seats):paxSeatDisplayText(q,row)}};
 }
+function paxSeatPhrase(n){return n>0?n+(Number(n)===1?' Sitzplatz':' Sitzplätze'):'';}
+function paxClock(ms){return new Date(ms).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' Uhr';}
 function paxWhen(iso){
-  return protocolTime(iso)===null?'Zeit nicht verfügbar':new Date(iso).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'});
+  const t=protocolTime(iso);
+  if(t===null)return 'Zeit nicht verfügbar';
+  const date=new Date(t),day=paxInitialBerlinDate(date)===paxInitialBerlinDate()?'Heute':date.toLocaleDateString('de-DE',{timeZone:'Europe/Berlin',dateStyle:'short'});
+  return day+', '+paxClock(t);
+}
+function paxCleanPickup(raw,near=false){
+  const place=paxBoardPlace(String(raw||'').replace(/Einstiegspunkt/g,'Zustiegspunkt').replace(/\s*[·,]?\s*\d+(?:[.,]\d+)?\s*m vom (?:gewählten|gewünschten) Punkt\.?/gi,'').trim().replace(/^(?:nahe\s+)+/i,'Nahe '));
+  if(!place||/^(?:.*Zustiegspunkt$|Zustiegspunkt wählen|Zustieg nicht verfügbar|Punkt auf der Karte|Auf Karte gewählter Treffpunkt|Gewählter Treffpunkt auf der angebotenen Route)$/i.test(place))return place||PAX_BOARD_MAP_TEXT;
+  return near&&!/^Nahe /i.test(place)?'Nahe '+place:place;
 }
 function paxPlaces(row){
   const details=row?.agreement||{},short=row?.short?.snapshot?.details||{};
-  return [paxBoardPlace(paxOwnSafeText(details.pickup_label||short.pickup_label,'Zustieg nicht verfügbar')),
+  return [paxCleanPickup(paxOwnSafeText(details.pickup_label||short.pickup_label,'Zustieg nicht verfügbar')),
     paxBoardPlace(paxOwnSafeText(details.target_label||short.target_label,'Ziel nicht verfügbar'))];
 }
 function paxPrice(n){return n!=null&&Number.isFinite(+n)?Number(n).toLocaleString('de-DE',{style:'currency',currency:'EUR'}):'–';}
 function paxGpsHow(){
   if(paxSearchActive){
-    const hits=paxRideResults.some(x=>!x.request&&!getRequestForRide(x.rideId));
-    return 'Bitte zuerst „'+(hits?'Ändern':'Angaben ändern')+'“, dann „GPS-Standort übernehmen“ wählen.';
+    return 'Bitte zuerst „'+(paxSimpleResult()||paxPanelState.road?.proposal?'Anderen Fahrer wählen“, dann „Angaben ändern':'Angaben ändern')+'“, dann „GPS-Standort übernehmen“ wählen.';
   }
   return canEditPaxGpsSelection()?'Standort im Browser erlauben und „GPS-Standort übernehmen“ wählen.':'Bitte den Abgleich deiner Mitfahrt abwarten.';
 }
 function paxDraw(view){
-  const {state,own,note,cancel,r,s,done,title,last,x,stale,uncertain}=view;
-  const {m,row,q,v}=state, id=k=>document.getElementById(k);
+  paxPanelState.tick=paxTickKey(view);
+  const {state,own,note,r,s,done,title,last,x,stale,uncertain}=view;
+  const {m,row}=state, id=k=>document.getElementById(k);
   const put=(key,text)=>protocolText(id(key),text||'');
   const show=(key,on)=>{const e=id(key);if(e&&e.hidden===!!on)e.hidden=!on;};
-  const field=(key,text)=>{put(key,text);id(key).parentElement.hidden=!text;};
-  const bound=own&&!!row,planned=paxOwnPlanningModel(), data=note||row;
-  const [from,to]=paxPlaces(data), ride=m?.rideId&&activeRides.get(m.rideId);
-  const at=data?.meeting?.meeting_at||data?.agreement?.pickup_at||(note?null:state.at);
-  const pickup=data?from:state.valid?v.meetingLabel:m?.pickup||planned.pickup;
-  const target=data?to:state.valid?v.target:m?.target||planned.target;
-  const quote=s?.quote,amount=quote?.full_price??data?.request_price??q?.preis;
-  const seatPrice=quote?.price_per_seat??data?.seat_price??q?.seat_price??ride?.preis;
-  id('btnPaxMyRide').disabled=!!x.signedOut||!!m?.authChecking;
-  put('btnPaxMyRide',title);put('paxOwnAnnouncement',title);
-  put('paxOwnRequestStatus',title!==last?'Letzter Stand: '+last:'');
-  put('paxOwnFreshness',[uncertain?'Die Anfrage ist noch nicht bestätigt. Wir gleichen den Stand ab. Bitte nicht erneut senden.':'',
-    stale?'Der letzte Stand ist noch nicht bestätigt.':'',paxPanelState.readError,paxPanelState.receiptError,
-    m?.action?.state==='error'?m.action.message:'',m?.ambiguous?'Es gibt mehrere Zuordnungen. Bitte den Abgleich abwarten.':''].filter(Boolean).join(' '));
-  show('paxOwnRideDetails',!x.signedOut&&!m?.authChecking&&!m?.ambiguous);
-  id('paxOwnRideCard').dataset.cardEmpty=String(!data&&!r&&!own);
-  field('paxOwnDeparture',paxWhen(data?.departure_time||ride?.departure_time));
-  field('paxOwnMeetingTime',at?paxWhen(at):data?'Zeit nicht verfügbar':planned.wishTime);
-  field('paxOwnPickup',pickup);field('paxOwnTarget',target);
-  field('paxOwnSeats',note?note.request_seats?note.request_seats+' Sitzplätze':'–':paxSeatDisplayText(q,row));
-  field('paxOwnSeatPrice',paxPrice(seatPrice));field('paxOwnPrice',amount!=null?paxPrice(amount):'');
-  const kind=data?.booking_mode||quote?.mode;
-  field('paxOwnBookingMode',kind==='short'?'Kurzfristig':kind==='regular'?'Regulär':'');
-  for(const k of ['paxOwnDriverStart','paxOwnOrigin','paxOwnPickupTime','paxOwnWishTime','paxOwnDriver'])field(k,'');
-  const eta=!x.arrived&&row&&tripProtocol.eta.get(row.request_id);
-  field('paxOwnEta',eta&&protocolEtaValid(eta,row)&&eta.target_at?'Ankunft etwa '+paxWhen(eta.target_at):'');
-  const remaining=!x.arrived&&state.agreed&&paxFreshBoardRelation(state)&&!x.both?protocolTime(state.at)-protocolServerNow():null;
-  put('p1Countdown',remaining===null?'':remaining>0?'Zustieg in '+Math.ceil(remaining/60000)+' Min.':'Vereinbarte Zustiegszeit erreicht');
-  const banner=cancel&&!x.signedOut&&!m?.authChecking;
-  if(!banner){put('p1CancelText','');id('p1Ack')._seen=null;}
-  show('p1Cancel',banner);
-  if(banner){
-    const labels=paxPlaces(cancel);
-    put('p1CancelText',[note===cancel&&title===last?'':'Der Fahrer hat diese Fahrt storniert',protocolTime(cancel.meeting?.meeting_at||cancel.agreement?.pickup_at)!==null?'Zustieg: '+paxWhen(cancel.meeting?.meeting_at||cancel.agreement?.pickup_at):protocolTime(cancel.departure_time)!==null?'Abfahrt: '+paxWhen(cancel.departure_time):'Zeit nicht verfügbar',...labels].filter(Boolean).join(' · '));
-    id('p1Ack')._seen=cancel;
+  const {actions:a,details:d,road}=view;
+  const {data,meeting,when,pickup,target,kind,amount,quote,seats}=d;
+  for(const key of ['p1Again','p1Accept','p1Edit','p1Recheck','p1GPSConsent','ecoCheckinAction','paxRequestSend']){
+    const priority=a.primary===key?'main':'secondary';
+    if(id(key).dataset.priority!==priority)id(key).dataset.priority=priority;
   }
+  id('btnPaxMyRide').disabled=!!x.signedOut||!!m?.authChecking;
+  put('panelStatusText',own?'Meine Mitfahrt':x.search?'Fahrersuche':'EcoRide');put('btnPaxMyRide',title);put('paxOwnAnnouncement',title);
+  put('paxOwnRequestStatus',title!==last?'Letzter Stand: '+last:'');
+  put('paxOwnFreshness',view.hints);
 
+  const visible=!!(data||r||own)&&!x.signedOut&&!m?.authChecking&&!m?.ambiguous&&!x.proposal;
+  show('paxOwnRideDetails',visible);
+  show('p1PlanSubtitle',!a.collapsed);
+  put('p1TimeLabel',visible?(meeting?'Zustiegszeit':'Abfahrt'):'');
+  put('paxOwnMeetingTime',visible?paxWhen(when):'');
+  put('paxOwnPickup',visible?pickup:'');put('paxOwnTarget',visible?target:'');
+  const fare=visible&&!note&&!done;
+  put('paxOwnSeats',fare?seats:'');put('paxOwnPrice',fare&&amount!=null?paxPrice(amount)+' gesamt':'');
+  show('p1Fare',fare);put('paxOwnBookingMode',fare&&kind==='short'?'Kurzfristig':'');
+  put('p1Sentence',view.sentence);
+  put('p1Replacement',!own&&!note&&!r&&paxPanelState.replacement||'');
+  paxDrawTimes(view);
+  show('p1Cancel',a.notice);
+  put('p1CancelText',a.notice&&note!==a.notice?'Der Fahrer hat die Fahrt storniert · '+paxNoteLine(a.notice):'');
+  paxBindNotice(id('p1Ack'),a.notice);
+  paxBindNotice(id('p1Again'),a.again?note||state.row||state.q||state.m?.terminal:null);
   put('p1Again',x.end==='abgeschlossen'?'Neue Mitfahrt planen':'Neuen Fahrer suchen');
-  const dialog=own||!!(v3View.error||tripProtocol.error||passengerDataSync.dialog.error);
-  show('paxRideProtocolArea',dialog);
-  show('paxCheckinCard',bound&&state.agreed&&!x.both&&!x.arrived);
-  show('paxCardProtectedTime',bound&&state.agreed);
-  show('paxAgreementCard',dialog);
-  show('paxCardProtectedChat',true);show('paxCardChatHint',false);show('paxCardTimeHint',false);
-  for(const node of tripProtocol.nodes.values())node.root.hidden=!bound||node.row.request_id!==row.request_id;
+  paxDrawProtocol(view);
   const seat=id('paxSeatsInput');
   seat.disabled=own||!paxAccount()||authV1Checking||!!paxSimpleUi.send;syncPaxSeatDisplay(seat);
-  const collapsed=own||x.search||!!m?.ambiguous||done;
-  show('btnPaxCancel',x.search&&!own&&!paxSimpleUi.send);
+  const {collapsed,again}=a;
+  show('btnPaxCancel',a.stop);
   show('btnPaxGps',!collapsed);
   put('p1Retry','Erneut prüfen');show('p1Retry',!collapsed&&x.gpsMissing&&canEditPaxGpsSelection()&&!id('btnPaxGps').disabled);
-  show('p1Other',!!r&&!own&&!paxSimpleUi.send);
-  const again=done&&!own&&!m?.ambiguous&&!x.search;
+  show('p1Other',a.other);
   show('p1Again',again);
   id('p1Again').disabled=!!(uncertain||paxSimpleUi.send||getPaxResetBlockReason());
   if(again&&id('p1Again').disabled&&!id('paxOwnFreshness').textContent)
     put('paxOwnFreshness','Bitte den Abgleich deiner Mitfahrt abwarten.');
-  show('p1GPSConsent',!own&&!!r&&!!s&&paxCardGpsReady(r.rideId)&&s.quote.mode==='short'&&!shortPreviewCurrent(s)&&!shortUi.pending&&!uncertain);
+  show('p1GPSConsent',a.consent);
   show('p1ReviewStatus',uncertain&&!own);
-  show('paxOwnRideStatus',false);
   for(const k of ['paxGpsAcquireBlock','paxAccBlock1','paxAccBlock2','paxAccBlock3','paxSeatsBlock','btnPaxResetDraft','btnPaxSearch'])show(k,!collapsed);
-  show('p1Edit',x.search&&!own&&!paxSimpleUi.send);put('p1Edit',x.hits?'Ändern':'Angaben ändern');
-  show('p1SearchSummary',x.search&&!own);
-  put('p1SearchSummary',x.search?[planned.pickup,planned.target,planned.wishTime,paxSeatDisplayText(null,null)].join(' · '):'');
-  show('paxResultList',x.search&&!own&&!r);
-  show('paxRequestReview',!!r&&!own);
+  show('p1Edit',a.results&&!paxSimpleUi.send);
+  show('paxResultList',a.results&&x.hits);
+  if(paxPanelState.results){paxDrawResults(paxPanelState.results);paxPanelState.results=null;}
+  show('paxRequestReview',!!r&&!own);show('paxRequestSend',!a.consent&&!a.retry);
   const valid=!!s&&!m?.ambiguous&&!own&&paxCardGpsReady(s.ride)&&!uncertain&&!stale&&!x.offline&&!shortUi.error&&
     (quote.mode==='regular'||shortPreviewCurrent(s))&&paxCapacity(r)?.allowed!==false&&paxProofCurrent(s.ride);
   const button=id('paxRequestSend');
-  const summary=s?[paxBoardPlace(pickup),paxWhen(s.initial.p_meeting),quote.mode==='short'?'Kurzfristig':'Regulär',paxPrice(amount)+' gesamt'].join(' · '):'';
-  put('p1Terms',summary);
+
   const reason=uncertain?'Anfragestatus wird geprüft.':paxSimpleUi.send?'Anfrage wird gesendet …':shortUi.pending?'Angaben werden geprüft …':
     shortUi.error||(!r?'':!paxLockAvailable()?'Dieser Browser kann die Anfrage nicht sicher senden. Bitte Browser und Speicherzugriff prüfen.':!paxCardGpsReady(r.rideId)?paxGpsHow():paxCapacity(r)?.allowed===false?paxCapacity(r).text:
     tripProtocol.commandSlot?'Bitte laufende Prüfung abwarten.':!valid?'Angaben nicht aktuell. Bitte erneut prüfen.':'');
-  show('p1Recheck',!!r&&!own&&!uncertain&&!shortUi.pending&&!paxSimpleUi.send&&!x.offline&&!!shortUi.error&&paxCardGpsReady(r.rideId)&&id('p1GPSConsent').hidden&&paxProofCurrent(r.rideId));
-  put('shortBookingFeedback',reason||paxPanelState.readError);button.disabled=!valid||!!reason||!!tripProtocol.commandSlot||!!m?.action?.pending;
+  show('p1Recheck',a.retry);
+  put('shortBookingFeedback',r&&!own?reason:'');button.disabled=!valid||!!reason||!!tripProtocol.commandSlot||!!m?.action?.pending;
   const mode=s?.quote.mode==='short'?(shortPreviewCurrent(s)?'Etwa '+Math.ceil(s.preview.walk_s/60)+' Min. zu Fuß von deinem Standort':'Gehzeit aktuell nicht bestätigt.'):paxWalkLine();
-  const walking=[mode,r&&!own&&paxPanelState.road?.accepted?paxPanelState.road.note:''].filter(Boolean).join(' ');
-  show('shortBookingRemaining',!!walking);put('shortBookingRemaining',walking);
-  show('paxOwnNextAction',false);
-  paxWalkRowSync();
-  put('p1Error',(!own&&paxPanelState.road?.error)||(!r?shortUi.error:'')||(!own&&!done&&x.gpsMissing?paxGpsHow():''));
-  show('p1Proposal',!!paxPanelState.road?.proposal&&!own&&x.search);
-  put('p1ProposalText',paxPanelState.road?.proposal||'');
+  put('p1PickupDistance',visible&&r&&!own&&road?.shifted?Math.round(road.distance)+' m vom gewünschten Punkt':'');
+  put('shortBookingRemaining',r&&!own?[mode,road?.note&&!road.shifted?'Bitte prüfe die Stelle auf der Karte.':''].filter(Boolean).join('\n'):'');
+  put('p1Error',(!own&&road?.error)||(!r?shortUi.error:'')||(!own&&!done&&x.gpsMissing?paxGpsHow():''));
+  show('p1Proposal',x.proposal);show('p1Accept',x.proposal);
+  put('p1Place',x.proposal?road.label:'');
+  put('p1ProposalText',x.proposal?Math.round(road.distance)+' m vom gewünschten Punkt':'');
+  put('p1Caution',x.proposal&&road.note?'Bitte prüfe die Stelle auf der Karte.':'');
+  put('p1Walk',x.proposal?road.proposal:'');
   paxPanelState.display=button.disabled?null:paxSimpleTerms(s);
+  const stage=paxNoticeKey(note)+'|'+title+'|'+(r?.rideId||'')+'|'+a.primary;
+  if(stage!==paxPanelState.stage){paxPanelState.stage=stage;id('p1Read').scrollTop=0;}
+  paxSizeCard();
+
 }
+// Leave a real action row, even with large text. Never overlay the terms.
+function paxSizeCard(){
+ if(paxSizeCard.frame)return;
+ paxSizeCard.frame=requestAnimationFrame(()=>{
+   paxSizeCard.frame=0;
+   const sheet=document.getElementById('panelBody'),box=document.getElementById('paxOwnRideCard');
+   if(!sheet.clientHeight)return;
+   const first=[...box.querySelectorAll('button[data-priority="main"]')].find(b=>b.offsetHeight);
+   const outer=box.querySelector('#p1Read');
+   const port=first?.closest('article')?.querySelector('.p1Read')||outer;
+   const nodes=box.querySelectorAll('.p1Read');
+   for(const node of nodes)if(node!==port||!first?.offsetHeight){
+     node.style.removeProperty('max-height');node.removeAttribute('tabindex');
+   }
+   if(!first?.offsetHeight)return;
+   const top=port.getBoundingClientRect().top-sheet.getBoundingClientRect().top+sheet.scrollTop;
+   const room=Math.max(80,Math.floor(sheet.clientHeight-top-first.offsetHeight-28));
+   const next=room+'px';
+   if(port.style.maxHeight!==next)port.style.maxHeight=next;
+   if(port.scrollHeight>port.clientHeight+1)port.tabIndex=0;
+   else port.removeAttribute('tabindex');
+ });
+}
+
 function renderPaxOwnRideCard(){
   if(!document.getElementById('paxOwnRideCard'))return;
   paxScope();
@@ -3277,60 +3018,107 @@ function paxResumeDraft(row){
     clearPaxGuide('paxSeatsInput');syncPaxSeatDisplay(seat);
   }
 }
+function paxNoteAt(r){return r?.meeting?.meeting_at||r?.agreement?.pickup_at||r?.departure_time;}
+function paxNoteLine(r){return paxWhen(paxNoteAt(r))+' · '+paxPlaces(r).join(' → ');}
+function paxNoticeKey(row){
+  if(!row)return '';
+  // In-memory gesture binding only. A late detail read can change the draft even with identical labels.
+  const source=row.ride_status==='abgebrochen'?[row.meeting?.point,row.agreement?.pickup,row.pickup_lng,row.pickup_lat,
+    row.agreement?.target,row.short?.snapshot?.target,row.request_seats]:null;
+  return JSON.stringify([paxPanelState.account,row.ride_id,row.request_id||row.id,row.request_status,row.ride_status,paxNoteAt(row),paxPlaces(row),source]);
+}
+function paxBindNotice(button,row){
+  const key=paxNoticeKey(row);
+  if(button._bound?.key!==key)button._bound={key};
+}
+function paxDismiss(row){
+  const key=paxReceipt(row);
+  try{localStorage.setItem(key,'seen');paxPanelState.receiptError='';}
+  catch{paxPanelState.receiptError='Nur bis zum Neuladen als gelesen markiert.';}
+  paxPanelState.dismissed.add(key);
+  if(paxOwnRideView.ended?.requestId===row.request_id)paxOwnRideView.planningAfterEnd=paxOwnRideView.ended;
+}
+function paxFramePoints(a,b,replacement=false){
+  if(!map||!protocolPoint(a)||!protocolPoint(b))return;
+  const h=map.getContainer().clientHeight,top=document.getElementById(replacement?'panelShell':'panelBody').getBoundingClientRect().top;
+  const bottom=Math.max(16,Math.min(h-90,Math.round(h-top+(replacement?18:54))));
+  map.fitBounds([a,b],{padding:{left:32,right:32,top:replacement?50:32,bottom},duration:0,maxZoom:16,retainPadding:false});
+}
+function paxReplacement(row,cancelled){
+  paxPanelState.editing=true;
+  paxPanelState.replacement=cancelled?'Ersatz für: '+paxNoteLine(row):'';
+  paxOwnRideView.planningAfterEnd=paxOwnRideView.ended;
+  paxOwnRideView.planningAfterExclusion=paxOwnRideView.excluded;
+  paxRequestInvalidate();paxSimpleUi.chosen=null;paxOwnRideView.choice=null;
+  resetPaxTimeOnly();
+  const id=k=>document.getElementById(k),t=protocolTime(paxNoteAt(row));
+  if(t!==null){
+    const date=paxInitialBerlinDate(new Date(t));
+    if(date>=paxInitialBerlinDate())id('paxDateInput').value=paxDesiredDate=paxChosenDate=date;
+  }
+  id('paxWishOffset').value='';
+  if(cancelled){
+    // Explicit, guarded replacement only: never combine two unrelated drafts.
+    clearPaxGuide('paxAccBlock1','paxAccBlock3');
+    clearPaxPickupDraftOnly('cancel-replacement');
+    clearPaxTargetDraftOnly('cancel-replacement');
+    clearPaxSeatChoice();
+  }
+  paxResumeDraft(row);
+  updatePaxUI();renderPaxOwnRideCard();
+  if(cancelled){
+    const incomplete=paxMissingSearchFields().some(key=>key!=='paxTimeInput');
+    paxGuideField('paxTimeInput','Bitte eine neue Uhrzeit wählen.',!incomplete);
+    if(incomplete)syncPaxGuide(true);
+    const points=[[paxLng,paxLat],[paxTargetLng,paxTargetLat]].filter(protocolPoint);
+    if(points.length)paxFramePoints(points[0],points.at(-1),true);
+  }
+}
 function p1Install(){
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(paxSizeCard);
+    for(const k of ['panelBody','paxOwnRideCard'])observer.observe(document.getElementById(k));
+  }
   const id=k=>document.getElementById(k);
-  let ackKey=null,ackUntil=0,heldKey=null;
-  const ack=id('p1Ack');
-  const armAck=e=>{
-    const row=ack._seen;
-    ackKey=e.isTrusted&&row&&performance.now()>=ackUntil?paxReceipt(row):null;
-  };
-  ack.onpointerdown=e=>{if(e.isPrimary&&e.button===0)armAck(e);};
-  ack.onpointercancel=()=>{ackKey=null;};
-  ack.onkeydown=e=>{
-    if(!['Enter',' '].includes(e.key))return;
-    if(e.repeat||heldKey!==null||!e.isTrusted){e.preventDefault();return;}
-    heldKey=e.key;armAck(e);
-    if(!ackKey)e.preventDefault();
-  };
-  ack.onkeyup=e=>{
-    if(e.key!==heldKey)return;
-    heldKey=null;
-    // Space activates natively on keyup; Enter on keydown.
-    const token=ackKey;
-    setTimeout(()=>{if(!heldKey&&ackKey===token)ackKey=null;},0);
-  };
-  ack.onblur=()=>{heldKey=null;ackKey=null;};
-  ack.onclick=e=>{
-    paxScope();
-    const row=e.currentTarget._seen;
-    const held=ackKey;ackKey=null;
-    if(!e.isTrusted||!row||paxPanelModel().cancel!==row||performance.now()<ackUntil||
-       ((held||heldKey||e.detail)&&held!==paxReceipt(row)))return;
-    ackUntil=performance.now()+650;
-    const k=paxReceipt(row);
-    try{localStorage.setItem(k,'seen');paxPanelState.receiptError='';}
-    catch{paxPanelState.receiptError='Nur bis zum Neuladen als gelesen markiert.';}
-    paxPanelState.dismissed.add(k);
-    if(paxOwnRideView.ended?.requestId===row.request_id)paxOwnRideView.planningAfterEnd=paxOwnRideView.ended;
-    renderPaxOwnRideCard();
-  };
+  let hold=null,noticeUntil=0;
+  for(const button of [id('p1Ack'),id('p1Again')]){
+    const again=button.id==='p1Again';
+    const arm=(e,key)=>{
+      hold={button,client:sb,stamp:button._bound,key,valid:e.isTrusted&&performance.now()>=noticeUntil};
+    };
+    button.onpointerdown=e=>{arm(e,e.pointerId);hold.valid&&=e.isPrimary&&e.button===0;};
+    button.onpointercancel=button.onpointerleave=()=>{if(typeof hold?.key==='number'&&!hold.released)hold.valid=false;};
+    button.onpointerup=e=>{
+      if(!hold||hold.key!==e.pointerId)return;
+      hold.released=true;hold.valid&&=button.contains(document.elementFromPoint(e.clientX,e.clientY));
+      const prev=hold;setTimeout(()=>{if(hold===prev)hold=null;},650);
+    };
+    button.onkeydown=e=>{
+      if(!['Enter',' '].includes(e.key))return;
+      if(e.repeat||!e.isTrusted){e.preventDefault();return;}
+      arm(e,e.key);
+    };
+    button.onkeyup=e=>{
+      if(hold?.key!==e.key)return;
+      const prev=hold;setTimeout(()=>{if(hold===prev)hold=null;},0);
+    };
+    button.onblur=()=>{if(hold?.button===button){hold.valid=false;noticeUntil=performance.now()+650;hold=null;}};
+    button.onclick=e=>{
+      const press=hold;hold=null;
+      if(!e.isTrusted||button.hidden||!button.getClientRects().length||button.disabled||performance.now()<noticeUntil||
+         (press?(!press.valid||typeof press.key==='number'&&!press.released||press.button!==button||press.stamp!==button._bound||press.client!==sb):e.detail!==0))return;
+      paxScope();
+      const {actions,note,state,own}=paxPanelModel();
+      const row=again?note||state.row||state.q||state.m?.terminal:actions.notice;
+      if(!paxAccount()||authV1Checking||!row||paxNoticeKey(row)!==button._bound?.key)return;
+      if(again&&(!actions.again||own||paxSearchActive||paxUncertain()||paxSimpleUi.send||getPaxResetBlockReason()))return;
+      noticeUntil=performance.now()+650;
+      const cancelled=row===actions.notice;
+      if(cancelled)paxDismiss(row);
+      if(again)paxReplacement(row,cancelled);else renderPaxOwnRideCard();
+    };
+  }
   id('p1Edit').onclick=()=>{if(!hasOwnPassengerRequest()&&!paxSimpleUi.send)cancelPaxSearch();};
-  id('p1Again').onclick=e=>{
-    if(!e.isTrusted||e.currentTarget.disabled||e.currentTarget.hidden||!paxAccount()||authV1Checking||
-       paxSearchActive||paxUncertain()||paxSimpleUi.send||getPaxResetBlockReason())return;
-    const {own,done,note,state}=paxPanelModel();
-    if(own||!done||state.m?.ambiguous)return;
-    const previous=note||state.row;
-    paxPanelState.editing=true;
-    paxOwnRideView.planningAfterEnd=paxOwnRideView.ended;
-    paxOwnRideView.planningAfterExclusion=paxOwnRideView.excluded;
-    paxRequestInvalidate();paxSimpleUi.chosen=null;paxOwnRideView.choice=null;
-    resetPaxTimeOnly();
-    id('paxWishOffset').value='';
-    paxResumeDraft(previous);
-    updatePaxUI();renderPaxOwnRideCard();
-  };
   id('p1Accept').onclick=e=>{if(e.isTrusted)paxAcceptPoint(paxPanelState.road);};
   id('p1Other').onclick=()=>{
     if(paxSimpleUi.send||hasOwnPassengerRequest())return;
@@ -3387,11 +3175,14 @@ function paxResultItem(result,owner){
   const ride=activeRides.get(String(result.rideId)),capacity=paxCapacity(result);
   const title=document.createElement('strong');
   title.textContent=/nicht verfügbar|unbekannt/i.test(result.driverName||'')?'Fahrer':paxOwnSafeText(result.driverName,'Fahrer');
-  const facts=document.createElement('p');
-  facts.textContent=['Abfahrt: '+paxWhen(ride?.departure_time),'Gewünschter Zustieg: '+paxOwnPlanningModel().pickup,
-    capacity?.text||'Freie Plätze noch nicht bestätigt',paxPrice(ride?.preis)+' pro Sitz'].join('\n');
+  const facts=document.createElement('div');
+  const line=(tag,text,cls='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=text;facts.appendChild(el);};
+  line('small','Abfahrt');line('strong',paxWhen(ride?.departure_time),'p1Time');
+  line('div',paxCleanPickup(paxOwnPlanningModel().pickup),'p1Stop');
+  line('div',capacity?.text||'Freie Plätze noch nicht bestätigt','p1Fare');
+  line('strong',paxPrice(ride?.preis)+' pro Sitzplatz');
   const choose=document.createElement('button');
-  choose.type='button';choose.textContent='Auswählen';
+  choose.dataset.priority='main';choose.type='button';choose.textContent='Auswählen';
   choose.onclick=e=>{
     if(!e.isTrusted||!currentPaxResultDisclosureEvent(owner,String(result.rideId),card))return;
     if(!paxRequestAllowed(result.rideId)||paxUncertain()||paxCapacity(result)?.allowed!==true){
@@ -3400,8 +3191,9 @@ function paxResultItem(result,owner){
     void paxInspect(result);
   };
   const hint=document.createElement('small');
-  hint.textContent='Mit „Auswählen“ prüft Mapbox den Fußweg von deinem Standort und bei Verschiebung auch vom gewählten Punkt.';
-  card.append(title,facts,hint,choose);
+  hint.textContent='Beim Auswählen wird dein Fußweg über den Kartendienst Mapbox berechnet. Dabei wird dein Standort übermittelt.';
+  const read=document.createElement('div');read.className='p1Read';read.append(title,facts,hint);
+  card.append(read,choose);
   return card;
 }
 
@@ -3409,12 +3201,12 @@ function paxSimpleChosen(o){const c=paxSimpleUi.chosen,v=paxOwnRideView.choice;r
 function paxSimpleReselectAvailable(ride){const s=shortSelection(ride);return !!s&&s.quote.mode==='short'&&!shortPreviewCurrent(s)&&!shortUi.pending&&!paxSimpleUi.send&&!getRequestForRide(ride);}
 function paxSimpleShowReselect(){const c=paxSimpleUi.chosen;if(!c||!paxSimpleReselectAvailable(c.ride)||paxSimpleUi.expiryShown===c)return;paxSimpleUi.expiryShown=c;Promise.resolve().then(()=>{if(paxSimpleUi.chosen===c&&paxSimpleReselectAvailable(c.ride))renderPaxResults(paxRideResults);});}
 function protocolPresentation(){
+ if(TRIP_ROLE!=='driver')return;
  const box=document.getElementById('ecoCheckin');if(!box)return;
  for(const e of box.querySelectorAll('[data-eta-pickup]'))protocolText(e,e.textContent.replace(/^Bis Abholung:/,'Bis Einstiegspunkt:'));const fare=document.getElementById('personalRideSeats');if(fare?.textContent==='1 freie Plätze')protocolText(fare,'1 freier Platz');
- const rows=protocolRows(),own=TRIP_ROLE==='passenger'?rows.find(r=>r.role==='passenger'&&r.request_id===paxOwnRideModel()?.request?.id):null;
- const global=document.getElementById('tripCountdown'),n=own&&tripProtocol.nodes.get(own.request_id),countdown=TRIP_ROLE==='driver'?global:n?.countdown;
+ const rows=protocolRows(),countdown=document.getElementById('tripCountdown');
  for(const e of box.querySelectorAll('[data-own-countdown]'))if(e!==countdown)e.remove();
- if(countdown){countdown.dataset.ownCountdown='true';box.insertBefore(countdown,document.getElementById('ecoCheckinAction'));const iso=TRIP_ROLE==='driver'?getCardConfirmedRide()?.departure_time:own?.agreement?.pickup_at,suffix=' · '+protocolBerlin(iso);let text=countdown.textContent;if(protocolTime(iso)!==null&&text.endsWith(suffix))text=text.slice(0,-suffix.length);protocolText(countdown,text.replace('Vereinbarte Abholung','Treffen').replace('Abholzeit','Treffzeit'));countdown.hidden=TRIP_ROLE==='passenger';}
+ if(countdown){countdown.dataset.ownCountdown='true';box.insertBefore(countdown,document.getElementById('ecoCheckinAction'));const iso=getCardConfirmedRide()?.departure_time,suffix=' · '+protocolBerlin(iso);let text=countdown.textContent;if(protocolTime(iso)!==null&&text.endsWith(suffix))text=text.slice(0,-suffix.length);protocolText(countdown,text.replace('Vereinbarte Abholung','Treffen').replace('Abholzeit','Treffzeit'));countdown.hidden=TRIP_ROLE==='passenger';}
  const reminder=document.getElementById('ecoCheckinReminder');if(reminder&&/^(Eigene Treffzeit|Fahrerabfahrt): /.test(reminder.textContent)){const i=reminder.textContent.indexOf(' · ');if(i>=0)protocolText(reminder,reminder.textContent.slice(i+3));}
  const phase=document.getElementById('tripPhase');if(phase)phase.hidden=/^In etwa (einer Stunde|30 Minuten) ist (die vereinbarte Abholung|die Fahrerabfahrt)\.$/.test(phase.textContent);
  for(const node of tripProtocol.nodes.values()){
@@ -3433,6 +3225,7 @@ function protocolPresentation(){
 }
 
 function protocolCompact(){
+ if(TRIP_ROLE!=='driver')return;
  for(const n of tripProtocol.nodes.values()){
   if(!v3Bound(n))continue;const row=n.row,pending=row.proposals?.some(p=>p.state==='pending');
   if(!n.compactStatus){n.compactStatus=document.createElement('p');n.compactStatus.className='compact-relation-status';n.latest=document.createElement('ol');n.latest.className='current-messages';n.latest.setAttribute('aria-label','Aktuelle Nachrichten');n.contextDetails=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Zeit- und Teilnahmedetails';n.contextDetails.append(summary);n.root.append(n.contextDetails);n.root.insertBefore(n.compactStatus,n.message);n.root.insertBefore(n.latest,n.message);}
@@ -3448,7 +3241,7 @@ function protocolCompact(){
   }
  }
  if(TRIP_ROLE==='driver'&&rideRequests.length&&!rideRequestsFetchError)for(const id of ['rideRequestsBlock','rideRequestsBlockTracking','rideRequestsBlockRide']){const b=document.getElementById(id);if(b&&!b.querySelector('.request-card'))b.hidden=true;}
- if(TRIP_ROLE==='passenger'){const d=document.getElementById('paxOwnDriver'),m=paxOwnRideModel();if(d&&m?.request&&tripProtocol.nodes.get(m.request.id)?.root.isConnected)d.parentElement.hidden=true;}
+
  const note=document.getElementById('tripNotice');if(note?.textContent==='Nachrichten verändern keine Treffzeit.')note.textContent='';
 }
 function paxCapacity(result){const r=activeRides.get(String(result.rideId));if(result.request||getRequestForRide(result.rideId))return null;const value=r?.freie_plaetze;if(value===null||value===undefined||!Number.isInteger(Number(value)))return null;let wanted;try{wanted=paxSeatCount();}catch(_){return {allowed:false,text:'Benötigte Sitze angeben'};}return {allowed:Number(value)>=wanted,text:Number(value)+(Number(value)===1?' freier Platz · ':' freie Plätze · ')+wanted+' benötigt'+(Number(value)<wanted?' – zu wenige Plätze':'')};}
@@ -3456,7 +3249,9 @@ function paxCapacity(result){const r=activeRides.get(String(result.rideId));if(r
 const TRIP_ROLE="passenger";
 const shortRequestCodeMap=Object.freeze({WALK_UNREACHABLE:'WALK_UNREACHABLE',DRIVER_UNREACHABLE:'DRIVER_UNREACHABLE',SHORT_TIME_EXPIRED:'SHORT_TIME_EXPIRED',TIME_EXPIRED:'SHORT_TIME_EXPIRED',CONTRACT_CHANGED:'CONTRACT_CHANGED',MODE_CHANGED:'MODE_CHANGED',REGULAR_MODE_EXPIRED:'REGULAR_MODE_EXPIRED',PRICE_CHANGED:'CONTRACT_CHANGED',SOURCE_UNKNOWN:'SOURCE_UNKNOWN',SOURCE_STALE:'SOURCE_UNKNOWN',STALE:'SOURCE_UNKNOWN',SOURCE_UNUSABLE:'SOURCE_UNKNOWN',POSITION_CHANGED:'SOURCE_UNKNOWN'});
 function shortOwnFieldRelation(m){if(TRIP_ROLE!=='passenger'||!m?.request||m.signedOut||m.authChecking||m.ambiguous||!protocolCurrent(v3View.key)||tripProtocol.key!==v3View.key)return null;const q=getRequestForRide(m.rideId);if(!q||q.id!==m.request.id||q.ride_id!==m.rideId||q.mitfahrer_id!==authUser?.id)return null;const rows=protocolRows().filter(r=>r.role==='passenger'&&r.request_id===q.id&&r.ride_id===q.ride_id&&r.request_status===q.status);if(rows.length!==1)return null;const r=rows[0],b=r.short,meeting=r.meeting;if(b?.mode!=='short'||!b.intent||!b.version||!meeting?.version||meeting.request_id!==q.id||meeting.ride_id!==q.ride_id)return null;const n=Number(r.read_revision),current=r.read_revision!==null&&r.read_revision!==undefined&&Number.isSafeInteger(n)&&(!b.snapshot||b.snapshot.mode===undefined||b.snapshot.mode==='short')&&n>=(v3View.floors.get(q.ride_id)||0);return {row:r,request:q,current};}
-function shortOwnCheckinFields(){if(TRIP_ROLE!=='passenger')return;const own=shortOwnFieldRelation(paxOwnRideModel());if(!own)return;const r=own.row,b=r.short,m=r.meeting,d=r.driver,reason=b.reason||m.reason||d?.reason;const fresh=own.current&&navigator.onLine!==false&&!v3View.error&&!tripProtocol.error&&!passengerDataSync.dialog.error&&!passengerRequestsFetchError&&!passengerRequestRideFetchError&&!passengerDataSync.requests.error&&!passengerDataSync.rides.error;const agreed=r.request_status==='angenommen'&&protocolTime(b.accepted_at)!==null&&r.own_checked===true&&m.agreed===true&&!!m.checked_at&&m.confirmed_version===m.version&&!!d?.checked_at&&d.confirmed_version===d.version&&!reason;let text=reason?shortReason(reason):r.request_status==='offen'?'Kurzfristbuchung: Anfrage offen – noch keine beidseitige Bestätigung/kein Check-in.':agreed?'Kurzfristbuchung – beidseitig bestätigt/eingecheckt':'Kurzfristbuchung – Check-in-Stand ungeklärt';if(!fresh)text='Kurzfristbuchung – Check-in-Stand derzeit nicht aktuell geprüft.';checkinText('ecoCheckinStatus',text);document.getElementById('ecoCheckinStatus')?.classList.toggle('eco-checked',fresh&&agreed);const action=document.getElementById('ecoCheckinAction');if(action){action.hidden=true;action.disabled=true;action.onclick=null;}checkinText('ecoCheckinReminder','Eigene Treffzeit: '+protocolBerlin(m.meeting_at)+' · '+(r.request_status==='offen'?'Die Anfrage ist noch keine gegenseitige Bestätigung.':'Kein zusätzlicher Check-in. Nicht automatisch gestartet oder eingestiegen.'));}
+function paxShortState(mdl){if(TRIP_ROLE!=='passenger')return;const own=shortOwnFieldRelation(mdl);if(!own)return;const r=own.row,b=r.short,m=r.meeting,d=r.driver,reason=b.reason||m.reason||d?.reason;const fresh=own.current&&navigator.onLine!==false&&!v3View.error&&!tripProtocol.error&&!passengerDataSync.dialog.error&&!passengerRequestsFetchError&&!passengerRequestRideFetchError&&!passengerDataSync.requests.error&&!passengerDataSync.rides.error;const agreed=r.request_status==='angenommen'&&protocolTime(b.accepted_at)!==null&&r.own_checked===true&&m.agreed===true&&!!m.checked_at&&m.confirmed_version===m.version&&!!d?.checked_at&&d.confirmed_version===d.version&&!reason;
+ return {agreed,fresh,text:!fresh?'Der Check-in ist derzeit nicht aktuell geprüft.':reason?shortReason(reason):agreed?'':'Check-in noch nicht bestätigt.'};
+}
 function shortKnownRequestCode(error){const message=typeof error?.message==='string'?error.message.trim():'';return Object.hasOwn(shortRequestCodeMap,message)?shortRequestCodeMap[message]:null;}
 
 const shortPreviewReceipts=new WeakMap();
@@ -3522,7 +3317,7 @@ async function shortCheck(result,gpsPermit=false){
  finally{if(shortUi.pending===owner)shortUi.pending=null;if(shortScopeCurrent(owner)){shortPaint();paxSimpleArm();}else paxSimpleQueue();}
 }
 function shortPreviewCurrent(s){const p=s?.preview,q=s?.quote;return navigator.onLine!==false&&!!q&&shortPreviewUsable(p)&&shortPreviewMatches(p,{point:s.initial.p_point,target:s.initial.p_details.target,kind:s.quote.kind,meeting:s.initial.p_meeting,price:q.price_per_seat,seats:q.seats,route_hash:q.route_hash,driver_version:q.driver_version},s.intent);}
-function shortPaint(){if(TRIP_ROLE==='passenger'){v3InitialSyncBeforeShortR3();renderPaxOwnRideCard();}}
+function shortPaint(){if(TRIP_ROLE==='passenger'){paxInvalidateExpired();renderPaxOwnRideCard();}}
 function shortPaintActionBeforeShortR4(action){if(TRIP_ROLE!=='passenger'||!action||!isCurrentPassengerOperationGuard(action.guard,action.guard.rideId))return;const s=shortSelection(action.guard.rideId),q=getRequestForRide(action.guard.rideId);for(const v of action.views){if(!v.button||!v.root.isConnected||q)continue;v.button.textContent=shortUi.pending?.ride===action.guard.rideId?'Prüfung läuft…':!s?'Anfrage vorbereiten':s.quote.mode==='short'?'Kurzfristige Mitfahrt anfragen':'Mitfahrt anfragen';v.button.classList.toggle('short-mode',s?.quote.mode==='short');v.button.disabled=!!action.pending||!!shortUi.pending;}}
 function shortPaintAction(action){shortPaintActionBeforeShortR4(action);if(TRIP_ROLE!=='passenger'||!action)return;const s=shortSelection(action.guard.rideId);if(s?.quote.mode!=='short')return;for(const v of action.views)if(v.button&&v.root.isConnected&&!getRequestForRide(action.guard.rideId))v.button.disabled=!!action.pending||!!shortUi.pending||!!tripProtocol.commandSlot||!shortPreviewCurrent(s)||!s.confirmed;}
 function paxRequestReviewFocus(){document.getElementById('paxRequestSend')?.focus({preventScroll:true});}
@@ -3535,7 +3330,7 @@ async function shortRequestFromResult(result,diagBox=null){
  finally{if(paxSimpleUi.send===owner)paxSimpleUi.send=null;if(shortScopeCurrent(owner)){shortPaint();paxSimpleArm();}else paxSimpleQueue();}
 }
 async function shortRefreshOwn(row,key){if(TRIP_ROLE!=='passenger'||!row.short?.intent||!protocolCurrent(key)||shortUi.pending||tripProtocol.commandSlot)return;const owner={context:key,client:sb};shortUi.pending=owner;try{const origin=await shortOrigin(owner);if(!shortScopeCurrent(owner))return;await shortRpc('ecoride_short_origin_v1',{p_intent:row.short.intent,p_nonce:crypto.randomUUID(),p_origin:origin.point,p_observed:origin.observed,p_accuracy:origin.accuracy},key);if(!shortScopeCurrent(owner))return;const p=await shortWorker(row.short.intent,key);if(shortScopeCurrent(owner))protocolText(document.getElementById('tripNotice'),p.eligible?'Erreichbarkeit aktuell geprüft; die Fahrerannahme bleibt ausdrücklich erforderlich.':shortMessage(p.state));}catch(e){if(protocolCurrent(key))protocolText(document.getElementById('tripNotice'),shortMessage(e));}finally{if(shortUi.pending===owner)shortUi.pending=null;if(protocolCurrent(key))protocolRequestRead();}}
-function shortRowUi(){for(const n of tripProtocol.nodes.values()){const row=n.row;if(!n.shortSummary){n.shortSummary=document.createElement('p');n.shortSummary.className='short-summary';n.root.insertBefore(n.shortSummary,n.message);n.refreshShort=document.createElement('button');n.refreshShort.type='button';n.refreshShort.textContent='Standort einmalig und Erreichbarkeit aktualisieren';n.refreshShort.onclick=()=>{if(v3Bound(n))void shortRefreshOwn(n.row,n.key);};n.root.appendChild(n.refreshShort);n.withdrawShort=document.createElement('button');n.withdrawShort.type='button';n.withdrawShort.textContent='Anfrage zurücknehmen';n.withdrawShort.onclick=()=>{if(v3Bound(n))void shortWithdraw(n.row,n.key);};n.root.appendChild(n.withdrawShort);}const short=!!row.short?.intent;protocolText(n.shortSummary,short?'Kurzfristbuchung: Nach gegenseitiger Bestätigung erfolgt der Check-in automatisch. · '+row.short.snapshot.seats+' Sitze · Gesamtpreis '+(row.short.snapshot?.price!=null?(Number(row.short.snapshot.price)*row.short.snapshot.seats).toFixed(2)+' €':'nicht verfügbar')+(row.request_status==='offen'?' · Anfrage offen, noch kein Check-in.':''):row.request_terminal_proof?'Anfrage beendet – '+shortReason(row.request_terminal_proof.reason):'');if(row.request_terminal_proof){protocolText(n.status,shortReason(row.request_terminal_proof.reason));n.message.hidden=true;n.message.disabled=true;n.actionDetails.hidden=true;}if(short&&TRIP_ROLE==='driver')protocolText(n.shortSummary,n.shortSummary.textContent+' · Einstiegspunkt: '+protocolSafe(row.short.snapshot?.details?.pickup_label,'Auf Karte gewählter Einstiegspunkt')+' · eigenes Mitfahrerziel: '+protocolSafe(row.short.snapshot?.details?.target_label,'Gespeichertes eigenes Mitfahrerziel (Kartenpunkt)'));n.shortSummary.hidden=!short&&!row.request_terminal_proof;n.refreshShort.hidden=!(short&&TRIP_ROLE==='passenger'&&row.request_status==='offen');n.withdrawShort.hidden=n.refreshShort.hidden;n.refreshShort.disabled=n.withdrawShort.disabled=!!shortUi.pending||!!tripProtocol.commandSlot;}}
+function shortRowUi(){if(TRIP_ROLE!=='driver')return;for(const n of tripProtocol.nodes.values()){const row=n.row;if(!n.shortSummary){n.shortSummary=document.createElement('p');n.shortSummary.className='short-summary';n.root.insertBefore(n.shortSummary,n.message);n.refreshShort=document.createElement('button');n.refreshShort.type='button';n.refreshShort.textContent='Standort einmalig und Erreichbarkeit aktualisieren';n.refreshShort.onclick=()=>{if(v3Bound(n))void shortRefreshOwn(n.row,n.key);};n.root.appendChild(n.refreshShort);n.withdrawShort=document.createElement('button');n.withdrawShort.type='button';n.withdrawShort.textContent='Anfrage zurücknehmen';n.withdrawShort.onclick=()=>{if(v3Bound(n))void shortWithdraw(n.row,n.key);};n.root.appendChild(n.withdrawShort);}const short=!!row.short?.intent;protocolText(n.shortSummary,short?'Kurzfristbuchung: Nach gegenseitiger Bestätigung erfolgt der Check-in automatisch. · '+row.short.snapshot.seats+' Sitze · Gesamtpreis '+(row.short.snapshot?.price!=null?(Number(row.short.snapshot.price)*row.short.snapshot.seats).toFixed(2)+' €':'nicht verfügbar')+(row.request_status==='offen'?' · Anfrage offen, noch kein Check-in.':''):row.request_terminal_proof?'Anfrage beendet – '+shortReason(row.request_terminal_proof.reason):'');if(row.request_terminal_proof){protocolText(n.status,shortReason(row.request_terminal_proof.reason));n.message.hidden=true;n.message.disabled=true;n.actionDetails.hidden=true;}if(short&&TRIP_ROLE==='driver')protocolText(n.shortSummary,n.shortSummary.textContent+' · Einstiegspunkt: '+protocolSafe(row.short.snapshot?.details?.pickup_label,'Auf Karte gewählter Einstiegspunkt')+' · eigenes Mitfahrerziel: '+protocolSafe(row.short.snapshot?.details?.target_label,'Gespeichertes eigenes Mitfahrerziel (Kartenpunkt)'));n.shortSummary.hidden=!short&&!row.request_terminal_proof;n.refreshShort.hidden=!(short&&TRIP_ROLE==='passenger'&&row.request_status==='offen');n.withdrawShort.hidden=n.refreshShort.hidden;n.refreshShort.disabled=n.withdrawShort.disabled=!!shortUi.pending||!!tripProtocol.commandSlot;}}
 async function shortWithdraw(row,key){if(shortUi.pending||tripProtocol.commandSlot||!protocolCurrent(key)||row.request_status!=='offen'||!row.short?.version)return;const o={context:key};shortUi.pending=o;try{const ack=await shortRpc('ecoride_short_withdraw_v1',{p_request:row.request_id,p_version:row.short.version,p_nonce:crypto.randomUUID()},key);if(!protocolCurrent(key))return;if(ack?.saved!==true)throw shortError('UNCONFIRMED');shortFloor(row.ride_id,ack.read_revision);protocolRequestRead();}catch(e){if(protocolCurrent(key))protocolText(document.getElementById('tripNotice'),shortMessage(e));}finally{if(shortUi.pending===o)shortUi.pending=null;}}
 function shortFloor(ride,revision){const n=Number(revision);if(Number.isSafeInteger(n))v3View.floors.set(ride,Math.max(n,v3View.floors.get(ride)||0));}
 async function shortDecision(requestId,nextStatus){const row=protocolRows().find(r=>r.request_id===requestId&&r.ride_id===activeRideId);if(!row?.short?.intent)return updateRequestDecisionBeforeShortR3(requestId,nextStatus);const n=tripProtocol.nodes.get(requestId);if(TRIP_ROLE!=='driver'||!v3Bound(n)||shortUi.pending||v3View.pending||tripProtocol.commandSlot)return;requireAuthReady();const accepting=nextStatus===REQUEST_STATUS_CONFIRMED;if(accepting&&(!shortDriverReady(n)||!n.shortConfirm?.checked||n.shortConfirm.dataset.proof!==n.shortDisplay?.signature)){if(n.shortPreviewStatus)protocolText(n.shortPreviewStatus,'Zuerst aktuelle Erreichbarkeit anzeigen lassen und diese Angaben ausdrücklich bestätigen.');shortDriverRequestUi();return;}const key=protocolContext(),terms=shortDriverTerms(row),owner={key};shortUi.pending=owner;shortDriverRequestUi();try{
@@ -3569,8 +3364,8 @@ function paxRequestInvalidate(){paxStopRoad();paxSimpleClear();paxMeetingMarkerC
 function paxRequestOfferKey(ride){const r=activeRides.get(String(ride));return JSON.stringify(r?[r.id,r.driver_id,r.status,r.ride_status,r.departure_time,r.preis,r.plaetze,r.start_lng,r.start_lat,r.ziel_lng,r.ziel_lat,r.route_punkte,r.revision,r.version,r.ownStatusUnclear,r.ownStatusOnly]:null);}
 function paxRequestAllowed(ride){const r=activeRides.get(String(ride));return protocolCurrent(protocolContext())&&mitfahrerId===authUser?.id&&navigator.onLine!==false&&passengerMapSearchCurrent()&&!passengerRequestsLoading&&!hasOwnPassengerRequest()&&!v3View.error&&!tripProtocol.error&&!passengerDataSync.dialog.error&&!passengerDataSync.paused&&!passengerDataSync.rides.error&&!passengerDataSync.requests.error&&!passengerRequestsFetchError&&!passengerRequestRideFetchError&&!getRequestForRide(ride)&&!passengerRideEndProof(ride)&&!!r&&!r.ownStatusUnclear&&!r.ownStatusOnly&&['angeboten','aktiv'].includes(r.status||r.ride_status);}
 function paxRequestResult(){const v=paxOwnRideView.choice;return currentPaxOwnView(v)&&isCurrentPassengerOperationGuard(v.action?.guard,v.rideId)&&paxRequestAllowed(v.rideId)?paxRideResults.find(r=>String(r.rideId)===v.rideId&&!r.request&&['angeboten','aktiv'].includes(r.status)):null;}
-function v3InitialSyncBeforeShortR3(){if(TRIP_ROLE!=='passenger')return;const s=shortUi.selection;if(s&&!shortSelection(s.ride)){s.confirmed=false;shortUi.selection=null;}}
-function v3InitialSync(){v3InitialSyncBeforeShortR3();shortPaint();}
+function paxInvalidateExpired(){if(TRIP_ROLE!=='passenger')return;const s=shortUi.selection;if(s&&!shortSelection(s.ride)){s.confirmed=false;shortUi.selection=null;}}
+function v3InitialSync(){shortPaint();}
 function v3InitialInstall(){if(TRIP_ROLE!=='passenger')return;
  installPaxSeatDisplay();
  const inputs=new Set(['paxSeatsInput','paxDateInput','paxTimeInput','paxWishOffset','paxPickupLocationInput','paxTargetLocationInput']);
@@ -3630,7 +3425,8 @@ function protocolClockAccept(data,key){const server=protocolTime(data?.server_at
 function protocolServerNow(){const c=protocolServerClock,mono=protocolMono(),age=mono-c.mono;
  return c.client===sb&&c.key===protocolContext()&&protocolCurrent(c.key)&&protocolReadHealthy()&&Number.isFinite(c.server)&&Number.isFinite(mono)&&Number.isFinite(age)&&age>=0&&age<protocolClockMaxAgeMs?c.server+age:null;
 }
-function protocolCheckinPhase(iso){const at=protocolTime(iso),now=protocolServerNow();return at===null||now===null?'unknown':now<at-1800000?'regular':now<at-900000?'grace':'closed';}
+const PAX_CHECKIN_CLOSE=900000;
+function protocolCheckinPhase(iso){const at=protocolTime(iso),now=protocolServerNow();return at===null||now===null?'unknown':now<at-1800000?'regular':now<at-PAX_CHECKIN_CLOSE?'grace':'closed';}
 
 function protocolCountdown(iso,now=protocolServerNow(),pickup=false){const t=protocolTime(iso);if(now===null||!Number.isFinite(now))return 'Zeitstand ungeklärt – Serverabgleich erforderlich';if(t===null)return 'Keine '+(pickup?'Abholzeit vereinbart':'Abfahrtszeit festgelegt');const minutes=Math.ceil((t-now)/60000);return minutes<=0?(pickup?'Abholzeit erreicht':'Abfahrtszeit erreicht'):(pickup?'Vereinbarte Abholung':'Abfahrt')+' in '+(minutes>=60?Math.floor(minutes/60)+' Std. '+minutes%60+' Min.':minutes+' Min.');}
 function protocolPhase(iso,now=protocolServerNow()){const t=protocolTime(iso);if(t===null||now===null||!Number.isFinite(now))return '';const d=t-now;return d<=0?'reached':d<=1800000?'30':d<=3600000?'60':'';}
@@ -3702,9 +3498,9 @@ function protocolDriverFallback(){return TRIP_ROLE==='driver'&&!!activeRideId&&!
 async function protocolCommand(node,kind,value={}){if(!v3Bound(node)||tripProtocol.commandSlot||tripProtocol.pending||v3View.pending)return;const row=node.row,key=node.key,owner={key,request:row.request_id,nonce:crypto.randomUUID()};if(kind==='message'&&!row.can_message||['meeting','departure','common_start'].includes(kind)&&!row.can_change)return;tripProtocol.pending=owner;v3View.pending=owner;protocolText(node.feedback,'Wird gespeichert…');protocolRender();try{const ack=await protocolTransport(s=>sb.rpc('ecoride_command_v3',{p_request:row.request_id,p_nonce:owner.nonce,p_command:kind,p_value:value}).abortSignal(s),key,'commandSlot');if(!protocolCurrent(key))return;if(ack?.saved!==true||!Number.isSafeInteger(Number(ack.read_revision)))throw Error('UNCONFIRMED');v3View.floors.set(row.ride_id,Math.max(v3View.floors.get(row.ride_id)||0,Number(ack.read_revision)));if(kind==='message')node.message.value='';protocolText(node.feedback,'Gespeichert. Aktueller Abgleich folgt.');protocolRequestRead();}catch(_){if(protocolCurrent(key)){protocolText(node.feedback,'Nicht bestätigt. Abgleich abwarten; keine automatische Wiederholung.');protocolRequestRead();}}finally{if(tripProtocol.pending===owner)tripProtocol.pending=null;if(v3View.pending===owner)v3View.pending=null;if(protocolCurrent(key))protocolRender();}}
 function protocolChosenPoint(kind){if(TRIP_ROLE==='passenger'){if(kind!=='pickup'||!hasValidPaxPickup()||hasPendingPaxPickup()||isLocationSearchEditing('pickup'))return null;return [Number(paxLng),Number(paxLat)];}const p=readPlannedStartCoordinates();return p?[Number(p.lng),Number(p.lat)]:null;}
 function protocolOwnDetails(node){if(TRIP_ROLE!=='passenger')return null;const v=paxOwnRideView.choice;if(!currentPaxOwnView(v)||!v.requestId)return null;const q=getRequestForRide(v.rideId);if(q?.id!==v.requestId||Number(q.pickup_lat)!==v.meetingPoint?.[1]||Number(q.pickup_lng)!==v.meetingPoint?.[0])return null;
- const value={pickup_lat:v.meetingPoint[1],pickup_lng:v.meetingPoint[0],pickup_label:v.pickup};if(v.protocolTarget)value.target=v.protocolTarget;if(v.protocolTarget)value.target_label=v.target;if(v.protocolWish)value.wish_at=v.protocolWish;else if(v.protocolWishLocal){const wish=protocolBerlinInput(v.protocolWishLocal.date,v.protocolWishLocal.time,node?.wishOffset?.value);if(!wish){protocolText(node?.feedback,'Wunschzeit in Berlin ist doppelt oder ungültig. Sommer-/Winterzeit bewusst wählen.');return null;}value.wish_at=wish;}return value;}
+ const value={pickup_lat:v.meetingPoint[1],pickup_lng:v.meetingPoint[0],pickup_label:paxCleanPickup(v.meetingLabel||v.pickup)};if(v.protocolTarget)value.target=v.protocolTarget;if(v.protocolTarget)value.target_label=v.target;if(v.protocolWish)value.wish_at=v.protocolWish;else if(v.protocolWishLocal){const wish=protocolBerlinInput(v.protocolWishLocal.date,v.protocolWishLocal.time,node?.wishOffset?.value);if(!wish){protocolText(node?.feedback,'Wunschzeit in Berlin ist doppelt oder ungültig. Sommer-/Winterzeit bewusst wählen.');return null;}value.wish_at=wish;}return value;}
 function protocolCancel(){if(TRIP_ROLE==='driver'){if(hasConfirmedRideStatus('angeboten'))document.getElementById('btnRideOffer')?.click();else protocolText(document.getElementById('tripNotice'),'Für eine aktive Fahrt den vorhandenen bewussten Fahrtabschluss verwenden.');}else protocolText(document.getElementById('tripNotice'),'Eine Nachricht storniert keine Mitfahrt. Ein zulässiger Mitfahrer-Storno ist im bestehenden Client nicht vorhanden; bitte mit dem Fahrer abstimmen.');}
-function protocolNode(row,key){const root=document.createElement('section');root.className='trip-relation';const n={root,row,key,buttons:[],point:null,previewMarker:null,choiceSequence:0};for(const id of ['head','status','agreement','preview','countdown','eta','feedback']){n[id]=document.createElement(id==='head'?'h3':'p');root.appendChild(n[id]);}n.feedback.setAttribute('role','status');n.countdown.setAttribute('aria-live','off');n.response=document.createElement('div');root.appendChild(n.response);n.message=document.createElement('textarea');n.message.maxLength=1000;n.message.setAttribute('aria-label','Nachricht an die zugeordnete Gegenseite');root.appendChild(n.message);
+function protocolNode(row,key){const root=document.createElement('section');root.className='trip-relation';const n={root,row,key,buttons:[],point:null,previewMarker:null,choiceSequence:0};for(const id of (TRIP_ROLE==='driver'?['head','status','agreement','preview','countdown','eta','feedback']:['preview','feedback'])){n[id]=document.createElement(id==='head'?'h3':'p');root.appendChild(n[id]);}n.feedback.setAttribute('role','status');n.countdown?.setAttribute('aria-live','off');n.response=document.createElement('div');root.appendChild(n.response);n.message=document.createElement('textarea');n.message.maxLength=1000;n.message.setAttribute('aria-label','Nachricht an die zugeordnete Gegenseite');root.appendChild(n.message);
  const button=(label,kind,get,host=root)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{if(!v3Bound(n)||b.disabled)return;const value=get();if(value!==null)void protocolCommand(n,kind,value);});host.appendChild(b);n.buttons.push([b,kind]);return b;};button('Nachricht senden','message',()=>n.message.value.trim()?{text:n.message.value.trim()}:null);
  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Änderung vorschlagen und Bereitschaft bestätigen';details.appendChild(summary);root.appendChild(details);n.actionDetails=details;n.actions=document.createElement('div');details.appendChild(n.actions);
  n.date=document.createElement('input');n.date.type='date';n.date.setAttribute('aria-label','Neues Treffdatum Berlin');n.time=document.createElement('input');n.time.type='time';n.time.setAttribute('aria-label','Neue Treffzeit Berlin');n.offset=v3Offset();n.kind=document.createElement('select');for(const[v,t]of [['route_meeting','Einstiegspunkt entlang der Route'],['common_start','Gemeinsamer Startpunkt']]){const o=document.createElement('option');o.value=v;o.textContent=t;n.kind.appendChild(o);}n.kind.setAttribute('aria-label','Art des Einstiegspunkts');n.actions.append(n.kind,n.date,n.time,n.offset);
@@ -3713,20 +3509,54 @@ function protocolNode(row,key){const root=document.createElement('section');root
  for(const[k,label]of [['accept','Änderung annehmen und Bereitschaft bestätigen'],['reject','Änderung ablehnen'],['withdraw','Eigenen Vorschlag zurücknehmen']])button(label,k,()=>{const p=n.row.proposals?.find(p=>p.state==='pending');return p?{proposal:p.id}:null;},n.response);
  n.details=document.createElement('details');const hs=document.createElement('summary');hs.textContent='Gespeicherter Verlauf';n.history=document.createElement('ol');n.details.append(hs,n.history);root.appendChild(n.details);return n;}
 function protocolEventText(e){const v=e.command?.value||{},type={ready:'Bereitschaft gespeichert',delay:'Verspätung '+Number(v.minutes)+' Min. gemeldet',pickup_time:'Abholzeit vorgeschlagen: '+protocolBerlin(v.at),pickup:'Einstiegspunkt vorgeschlagen (Kartenpunkt)',driver_start:'Startpunkt für diese Anfrage vorgeschlagen',accept:'Zugestimmt zu Vorschlag #'+Number(v.proposal),reject:'Abgelehnt: Vorschlag #'+Number(v.proposal),details:'Eigene Ziel-/Wunschzeitangaben gespeichert',order:'Haltereihenfolge festgelegt',boarded:'Eigene Abholbestätigung gespeichert',arrived:'Eigene Zielankunft gespeichert'}[e.kind]||'Ereignis';return '#'+Number(e.revision)+' · '+protocolSafe(e.sender)+' · '+protocolBerlin(e.created_at)+' · '+type+(e.reference?.previous_pickup_at?' · bisher vereinbart: '+protocolBerlin(e.reference.previous_pickup_at):'');}
-function protocolRenderBeforeShortR3(){const host=document.getElementById('tripRelations');if(!host)return;protocolResetView();v3Reset();const rows=protocolRows(),keep=new Set();protocolText(document.getElementById('tripNotice'),v3View.error||tripProtocol.error||(TRIP_ROLE==='passenger'?passengerDataSync.dialog.error:'')||(!authUser?.id?'Bitte anmelden.':!rows.length?'':'Nachrichten verändern keine Treffzeit.'));for(const row of rows){keep.add(row.request_id);let n=tripProtocol.nodes.get(row.request_id);if(!n){n=protocolNode(row,tripProtocol.key);tripProtocol.nodes.set(row.request_id,n);host.appendChild(n.root);}if(n.row?.meeting?.version!==row.meeting?.version||n.row?.driver?.version!==row.driver?.version){n.previewMarker?.remove();n.previewMarker=null;n.point=null;++n.choiceSequence;}n.row=row;n.key=tripProtocol.key;const m=row.meeting,reason=m?.reason||row.driver?.reason;protocolText(n.head,(TRIP_ROLE==='driver'?'Mitfahrer: ':'Dein Fahrer: ')+protocolSafe(row.peer_name));protocolText(n.status,reason?'Teilnahme ausgeschlossen – '+(reason==='DRIVER_CHECKIN_MISSING'?'Fahrer-Check-in fehlte.':'Eigener Check-in fehlte.'):v3PartyReadiness(row)+(row.proposals?.some(p=>p.state==='pending')?' · Änderung offen':''));protocolText(n.agreement,m?(m.kind==='common_start'?'Gemeinsamer Startpunkt':m.kind==='route_meeting'?'Einstiegspunkt entlang der Route':'Gewählter Einstiegspunkt')+' · '+protocolBerlin(m.meeting_at)+(m.agreed?' · beidseitig vereinbart':' · initialer Vorschlag, Fahrerannahme offen'):'Treffzeit ungeklärt – kein Ausschluss daraus abgeleitet.');const pending=row.proposals?.find(p=>p.state==='pending');protocolText(n.preview,pending?'Vorschlag: '+protocolBerlin(pending.value?.at)+' · '+Number(pending.approved)+'/'+Number(pending.required)+' Zustimmungen. Bisherige Vereinbarung bleibt.':'Kein offener Vorschlag.');n.message.disabled=!row.can_message;n.message.hidden=!row.can_message;n.actionDetails.hidden=!row.can_change;for(const[b,kind]of n.buttons){if(['accept','reject','withdraw'].includes(kind))b.hidden=!pending||(kind==='withdraw'?!pending.mine:!!pending.mine||!!pending.own_approval)||!row.can_change;b.disabled=!!tripProtocol.commandSlot||!!tripProtocol.pending||!!v3View.pending||(['meeting','departure','common_start'].includes(kind)?!row.can_change:kind==='message'?!row.can_message:!pending||!row.can_change||(kind==='withdraw'?!pending.mine:!!pending.mine||!!pending.own_approval));}const history=JSON.stringify([row.messages,row.readiness_history]);if(n.historySig!==history){n.history.replaceChildren();for(const e of [...(row.messages||[]),...(row.readiness_history||[])]){const li=document.createElement('li');li.textContent=protocolSafe(e.sender)+' · '+protocolBerlin(e.created_at)+' · '+protocolSafe(e.body||({accept:'Änderung angenommen und Bereitschaft bestätigt',meeting:'Individuelle Änderung vorgeschlagen',departure:'Fahrerabfahrt vorgeschlagen',common_start:'Gemeinsamer Start vorgeschlagen',reject:'Änderung abgelehnt',withdraw:'Vorschlag zurückgenommen'}[e.command]||'Gespeichert'));n.history.appendChild(li);}n.historySig=history;}}
- for(const[id,n]of tripProtocol.nodes)if(!keep.has(id)){n.previewMarker?.remove();n.root.remove();tripProtocol.nodes.delete(id);}protocolMainCard();protocolSyncMarker();if(TRIP_ROLE==='passenger')paxCommonSyncMap();checkinRender();protocolTick();}
-function protocolRender(){protocolRenderBeforeShortR3();shortRowUi();shortDriverRequestUi();if(TRIP_ROLE==='passenger')shortPaint();boardingPaint();protocolCompact();protocolPresentation();}
+function drawRelation(n,passenger){
+ const row=n.row;
+ if(!passenger){const m=row.meeting,reason=m?.reason||row.driver?.reason;protocolText(n.head,(TRIP_ROLE==='driver'?'Mitfahrer: ':'Dein Fahrer: ')+protocolSafe(row.peer_name));protocolText(n.status,reason?'Teilnahme ausgeschlossen – '+(reason==='DRIVER_CHECKIN_MISSING'?'Fahrer-Check-in fehlte.':'Eigener Check-in fehlte.'):v3PartyReadiness(row)+(row.proposals?.some(p=>p.state==='pending')?' · Änderung offen':''));protocolText(n.agreement,m?(m.kind==='common_start'?'Gemeinsamer Startpunkt':m.kind==='route_meeting'?'Einstiegspunkt entlang der Route':'Gewählter Einstiegspunkt')+' · '+protocolBerlin(m.meeting_at)+(m.agreed?' · beidseitig vereinbart':' · initialer Vorschlag, Fahrerannahme offen'):'Treffzeit ungeklärt – kein Ausschluss daraus abgeleitet.');}
+ const pending=row.proposals?.find(p=>p.state==='pending');protocolText(n.preview,pending?'Vorschlag: '+(passenger?paxWhen(pending.value?.at):protocolBerlin(pending.value?.at))+' · '+Number(pending.approved)+'/'+Number(pending.required)+' Zustimmungen. Bisherige Vereinbarung bleibt.':'Kein offener Vorschlag.');
+ n.message.disabled=!row.can_message;n.message.hidden=!row.can_message;n.actionDetails.hidden=!row.can_change||!!row.request_terminal_proof;
+ for(const[b,kind]of n.buttons){if(['accept','reject','withdraw'].includes(kind))b.hidden=!pending||(kind==='withdraw'?!pending.mine:!!pending.mine||!!pending.own_approval)||!row.can_change;b.disabled=!!tripProtocol.commandSlot||!!tripProtocol.pending||!!v3View.pending||(['meeting','departure','common_start'].includes(kind)?!row.can_change:kind==='message'?!row.can_message:!pending||!row.can_change||(kind==='withdraw'?!pending.mine:!!pending.mine||!!pending.own_approval));}
+ const history=JSON.stringify([row.messages,row.readiness_history]);if(n.historySig!==history){n.history.replaceChildren();for(const e of [...(row.messages||[]),...(row.readiness_history||[])]){const li=document.createElement('li');li.textContent=protocolSafe(e.sender)+' · '+(passenger?paxWhen(e.created_at):protocolBerlin(e.created_at))+' · '+protocolSafe(e.body||({accept:'Änderung angenommen und Bereitschaft bestätigt',meeting:'Individuelle Änderung vorgeschlagen',departure:'Fahrerabfahrt vorgeschlagen',common_start:'Gemeinsamer Start vorgeschlagen',reject:'Änderung abgelehnt',withdraw:'Vorschlag zurückgenommen'}[e.command]||'Gespeichert'));n.history.appendChild(li);}n.historySig=history;}
+ if(!passenger)return;
+ const accepted=row.request_status==='angenommen'&&!row.request_terminal_proof;
+ n.preview.hidden=!pending;
+ n.details.hidden=!n.history.children.length;
+ n.message.hidden=!accepted||!row.can_message;
+ n.message.disabled=n.message.hidden;
+ for(const [b,kind] of n.buttons)if(kind==='message')b.hidden=n.message.hidden;
+ if(!n.refreshShort){n.refreshShort=document.createElement('button');n.refreshShort.type='button';n.refreshShort.textContent='Standort einmalig und Erreichbarkeit aktualisieren';n.refreshShort.onclick=()=>{if(v3Bound(n))void shortRefreshOwn(n.row,n.key);};n.root.appendChild(n.refreshShort);n.withdrawShort=document.createElement('button');n.withdrawShort.type='button';n.withdrawShort.textContent='Anfrage zurücknehmen';n.withdrawShort.onclick=()=>{if(v3Bound(n))void shortWithdraw(n.row,n.key);};n.root.appendChild(n.withdrawShort);}
+ n.refreshShort.hidden=n.withdrawShort.hidden=!(row.short?.intent&&row.request_status==='offen');
+ n.refreshShort.disabled=n.withdrawShort.disabled=!!shortUi.pending||!!tripProtocol.commandSlot;
+}
+function protocolRender(){
+ const host=document.getElementById('tripRelations');if(!host)return;protocolResetView();v3Reset();const rows=protocolRows(),keep=new Set();
+ if(TRIP_ROLE==='driver'){protocolText(document.getElementById('tripNotice'),v3View.error||tripProtocol.error||(TRIP_ROLE==='passenger'?passengerDataSync.dialog.error:'')||(!authUser?.id?'Bitte anmelden.':!rows.length?'':'Nachrichten verändern keine Treffzeit.'));}
+ for(const row of rows){keep.add(row.request_id);let n=tripProtocol.nodes.get(row.request_id);if(!n){n=protocolNode(row,tripProtocol.key);tripProtocol.nodes.set(row.request_id,n);host.appendChild(n.root);}if(n.row?.meeting?.version!==row.meeting?.version||n.row?.driver?.version!==row.driver?.version){n.previewMarker?.remove();n.previewMarker=null;n.point=null;++n.choiceSequence;}n.row=row;n.key=tripProtocol.key;
+   if(TRIP_ROLE==='driver')drawRelation(n,false);
+ }
+  for(const[id,n]of tripProtocol.nodes)if(!keep.has(id)){n.previewMarker?.remove();n.root.remove();tripProtocol.nodes.delete(id);}
+ protocolSyncMarker();
+ if(TRIP_ROLE==='passenger'){paxCommonSyncMap();shortPaint();return;}
+ protocolMainCard();checkinRender();protocolTick();shortRowUi();shortDriverRequestUi();boardingPaint();protocolCompact();protocolPresentation();
+}
 
 // Paket 1: persisted bilateral boarding; existing coordinator/physical command slot, no new poller.
 function boardingFresh(n){const b=n?.row?.boarding;return !!b&&['driver_confirmed','passenger_confirmed','both','operative'].every(k=>typeof b[k]==='boolean')&&b.both===(b.driver_confirmed&&b.passenger_confirmed)&&b.operative===(n.row.request_status==='angenommen'&&['angeboten','aktiv'].includes(n.row.ride_status))&&n.row.role===TRIP_ROLE&&n.key===v3View.key&&v3Bound(n)&&protocolServerNow()!==null&&Number.isSafeInteger(n.row.read_revision)&&n.row.read_revision>=(v3View.floors.get(n.row.ride_id)||0)&&!n.boardingAwait;}
-function boardingPaint(){for(const n of tripProtocol.nodes.values()){
+function boardingPaint(){
+ if(TRIP_ROLE==='passenger')return paxDraw(paxPanelModel());
+ for(const n of tripProtocol.nodes.values())drawBoarding(n);
+}
+function drawBoarding(n){
  if(!n.boardingBox){n.boardingBox=document.createElement('div');n.boardingStatus=document.createElement('p');n.boardingButton=document.createElement('button');n.boardingButton.type='button';n.boardingButton.textContent=TRIP_ROLE==='driver'?'Einstieg dieser Teilnahme bestätigen':'Einstieg bestätigen';n.boardingButton.onclick=()=>boardingConfirm(n);n.boardingBox.append(n.boardingStatus,n.boardingButton);n.root.appendChild(n.boardingBox);}
  const sig=JSON.stringify([n.row.server_at,n.row.read_revision]);if(n.boardingAwait&&n.boardingAwait!==sig)n.boardingAwait=null;
  const b=n.row.boarding,own=TRIP_ROLE==='driver'?b?.driver_confirmed:b?.passenger_confirmed;
  const fresh=boardingFresh(n);
- const sides='Fahrer: '+(b?.driver_confirmed===true?'bestätigt':'offen')+' · Mitfahrer: '+(b?.passenger_confirmed===true?'bestätigt':'offen');protocolText(n.boardingStatus,(!fresh?'Einstieg derzeit nicht frisch bestätigt – Abgleich erforderlich.':!b?.operative?'Keine aktive Einstiegsfreigabe; gespeicherter Verlauf bleibt erhalten.':b.both===true?'Beide Seiten haben den Einstieg serverseitig bestätigt.':own===true?'Eigener Einstieg gespeichert – Gegenbestätigung offen.':'Eigener Einstieg offen – nicht beidseitig eingestiegen.')+' '+sides);
+ if(TRIP_ROLE==='passenger'){
+   n.boardingBox.hidden=!paxPickupDue(n.row)||n.row.arrived===true||!b?.operative||b?.both;
+   protocolText(n.boardingStatus,n.boardingBox.hidden?'':!fresh?'Einstieg wird geprüft.':own?'Dein Einstieg ist bestätigt. Der Fahrer muss noch bestätigen.':'');
+ }else{
+ const sides='Fahrer: '+(b?.driver_confirmed===true?'bestätigt':'offen')+' · Mitfahrer: '+(b?.passenger_confirmed===true?'bestätigt':'offen');protocolText(n.boardingStatus,(!fresh?'Einstieg derzeit nicht frisch bestätigt – Abgleich erforderlich.':!b?.operative?'Keine aktive Einstiegsfreigabe; gespeicherter Verlauf bleibt erhalten.':b.both===true?'Beide Seiten haben den Einstieg serverseitig bestätigt.':own===true?'Eigener Einstieg gespeichert – Gegenbestätigung offen.':'Eigener Einstieg offen – nicht beidseitig eingestiegen.')+' '+sides);}
  n.boardingButton.hidden=!paxPickupDue(n.row)||!b?.operative||own===true;n.boardingButton.disabled=!fresh||!!tripProtocol.commandSlot||!!tripProtocol.pending||!!v3View.pending||!n.row.meeting?.version||!n.row.driver?.version;
-}}
+}
 async function boardingConfirm(n){if(!paxPickupDue(n.row)||!boardingFresh(n)||tripProtocol.commandSlot||tripProtocol.pending||v3View.pending||!n.row.boarding?.operative)return;
  const row=n.row,key=n.key,owner={key,request:row.request_id,nonce:crypto.randomUUID()};tripProtocol.pending=owner;v3View.pending=owner;n.boardingAwait=JSON.stringify([row.server_at,row.read_revision]);boardingPaint();
  try{const a=await protocolTransport(s=>sb.rpc('ecoride_boarding_v1',{p_ride:row.ride_id,p_request:row.request_id,p_nonce:owner.nonce,p_meeting_version:row.meeting.version,p_driver_version:row.driver.version}).abortSignal(s),key,'commandSlot');
@@ -3749,19 +3579,41 @@ function protocolStopPlan(plan){
  stops.sort((a,b)=>a.n-b.n);stops.push({kind:'driver',point:plan.target});return {points:[from,...stops.map(x=>x.point)],stops,base,at,planned,sourceAt:planned?new Date(at).toISOString():plan.source_at};
 } 
 function protocolRouteTimes(plan,route,legs){if(!Array.isArray(legs)||legs.length!==route.stops.length||legs.some(l=>!Number.isFinite(l.duration)||l.duration<0))return null;let at=route.base;const entries=new Map(plan.requests.map(r=>[r.request_id,{request_id:r.request_id,revision:r.revision,pickup_at:null,target_at:null}]));for(let i=0;i<route.stops.length;i++){const s=route.stops[i];at+=legs[i].duration*1000;if(s.kind==='pickup')at=Math.max(at,s.wait??at);if(s.row)entries.get(s.row.request_id)[s.kind+'_at']=new Date(at).toISOString();}const next=route.stops.find(s=>s.kind==='pickup');return {entries:[...entries.values()],next_pickup_at:next?entries.get(next.row.request_id).pickup_at:null,driver_at:new Date(at).toISOString()};}
-function protocolTickBeforeR3(){if(!document.getElementById('tripRelations'))return;const current=protocolCurrent(tripProtocol.key);let phaseText='';for(const n of tripProtocol.nodes.values()){
+function driverTick(){if(!document.getElementById('tripRelations'))return;const current=protocolCurrent(tripProtocol.key);let phaseText='';for(const n of tripProtocol.nodes.values()){
  if(!current){n.root.hidden=true;continue;}n.root.hidden=false;const row=n.row,iso=TRIP_ROLE==='driver'?row.departure_time:row.agreement?.pickup_at;
  protocolText(n.countdown,['angeboten','aktiv'].includes(row.ride_status)?protocolCountdown(iso,protocolServerNow(),TRIP_ROLE==='passenger')+' · '+protocolBerlin(iso):'Fahrt nicht mehr operativ');
  const eta=tripProtocol.eta.get(row.request_id);n.eta.hidden=row.arrived===true;protocolText(n.eta,row.arrived===true?'':protocolEtaValid(eta,row)?protocolEtaText(eta):'Ankunft derzeit nicht berechenbar');
- const phase=TRIP_ROLE==='passenger'&&!row.boarded&&!row.arrived&&['angeboten','aktiv'].includes(row.ride_status)?protocolPhase(iso):'',token=row.request_id+':'+iso+':'+(row.agreement?.time_version||0);if(phase){tripProtocol.phase.set(token,phase);phaseText=phase==='reached'?'Vereinbarte Abholzeit erreicht – kein Einstiegsnachweis.':(phase==='60'?'In etwa einer Stunde':'In etwa 30 Minuten')+' ist die vereinbarte Abholung.';}
+
  }
  const start=document.getElementById('tripStart');if(start){const ride=getCardConfirmedRide();const iso=ride?.departure_time||getDraftDepartureIsoForCard();protocolText(document.getElementById('tripCountdown'),authUser?.id&&!authV1Checking?(ride?.status==='aktiv'?'Fahrt aktiv – kein Abfahrtscountdown':ride&&!['angeboten','aktiv'].includes(ride.status)?'Fahrt nicht mehr operativ':protocolCountdown(iso)+' · '+protocolBerlin(iso)):'Bitte anmelden');const phase=ride?.status==='angeboten'?protocolPhase(iso):'',token='driver:'+ride?.id+':'+iso;if(authUser?.id&&!authV1Checking&&phase){tripProtocol.phase.set(token,phase);phaseText=phase==='reached'?'Deine Abfahrtszeit ist erreicht. Bereit zum Start?':phase==='60'?'In etwa einer Stunde ist die Fahrerabfahrt.':'In etwa 30 Minuten ist die Fahrerabfahrt.';}start.hidden=authV1Checking||!authUser?.id||!ride||ride.status!=='angeboten'||protocolPhase(ride.departure_time)!=='reached';start.disabled=!canAttemptRideAction('ride-start');}
- if(TRIP_ROLE==='driver'){const e=tripProtocol.eta.get('driver');protocolEtaRender(document.getElementById('tripEta'),protocolCurrent(tripProtocol.key)&&e&&e.fingerprint===tripProtocol.plan?.fingerprint&&!tripProtocol.error?e:null);}else{const row=protocolRows().find(r=>r.request_status==='angenommen'),e=row&&tripProtocol.eta.get(row.request_id);const box=document.getElementById('tripEta');if(box){box.hidden=row?.arrived===true;if(box.hidden)box.replaceChildren();else protocolEtaRender(box,row&&protocolEtaValid(e,row)?e:null);}}
+ if(TRIP_ROLE==='driver'){const e=tripProtocol.eta.get('driver');protocolEtaRender(document.getElementById('tripEta'),protocolCurrent(tripProtocol.key)&&e&&e.fingerprint===tripProtocol.plan?.fingerprint&&!tripProtocol.error?e:null);}
  checkinTick();
  protocolText(document.getElementById('tripPhase'),phaseText);
 }
-function protocolTickBeforeShortR4(){protocolTickBeforeR3();if(TRIP_ROLE!=='passenger')return;for(const n of tripProtocol.nodes.values())if(passengerPersonalExclusion(getRequestForRide(n.row.ride_id))?.request===n.row.request_id){protocolText(n.countdown,'Eigene Teilnahme ausgeschlossen – kein aktueller Mitfahrtcountdown');protocolText(n.eta,'Keine eigene aktive Teilnahme – Ankunft nicht berechnet');}}
-function protocolTick(){protocolTickBeforeShortR4();if(TRIP_ROLE==='passenger')shortPaint();else shortDriverRequestUi();protocolPresentation();}
+function paxDrawTimes({times}){
+  protocolText(document.getElementById('paxOwnEta'),times.eta);
+  protocolText(document.getElementById('p1Countdown'),times.countdown);
+}
+function paxTickKey(view){
+ const r=view.state.row;
+ return JSON.stringify([view.title,view.actions,view.sentence,view.stale,view.uncertain,
+   r?.request_id,r?.read_revision,r?.meeting?.version,r?.arrived,r&&paxPickupDue(r),view.s?.quote.mode,!!view.s,
+   view.s?.quote.mode==='short'&&shortPreviewCurrent(view.s),!!shortUi.pending,!!tripProtocol.commandSlot,
+   !!v3View.pending,!!(view.r&&paxCardGpsReady(view.r.rideId)),protocolCurrent(tripProtocol.key)],
+   (key,value)=>key==='notice'?paxNoticeKey(value):value);
+}
+function protocolTick(){
+ if(TRIP_ROLE==='driver'){driverTick();shortDriverRequestUi();protocolPresentation();return;}
+ if(!document.getElementById('tripRelations'))return;
+ paxScope();paxInvalidateExpired();
+ for(const row of protocolRows()){
+   const iso=row.agreement?.pickup_at;
+   const phase=!row.boarded&&!row.arrived&&['angeboten','aktiv'].includes(row.ride_status)&&protocolPhase(iso);
+   if(phase)tripProtocol.phase.set(row.request_id+':'+iso+':'+(row.agreement?.time_version||0),phase);
+ }
+ const view=paxPanelModel();
+ if(paxPanelState.tick!==paxTickKey(view))renderPaxOwnRideCard();else paxDrawTimes(view);
+}
 async function protocolRouteRefresh(key){
  if(TRIP_ROLE!=='driver'||!protocolCurrent(key)||navigator.onLine===false||document.visibilityState==='hidden')return;
  if(tripProtocol.routeSlot){tripProtocol.routeNeed=true;return;}if(Date.now()<tripProtocol.routeAt)return;
@@ -3813,17 +3665,37 @@ function checkinAccept(rows,key){if(!checkinCurrent(key)||!Array.isArray(rows))r
 async function checkinReadPassenger(owner){const key=protocolContext();const rows=await passengerDataQuery('dialog',owner,()=>sb.rpc('ecoride_checkin_read_v1',{p_ride_id:null}));if(!isCurrentPassengerData(owner)||!checkinAccept(rows,key))throw{passengerRead:'missing'};}
 async function checkinReadDriver(current){const key=protocolContext(),r=await readRideTrackingStatus(sb.rpc('ecoride_checkin_read_v1',{p_ride_id:activeRideId}),current,null,true,'requests');if(!current()||!checkinCurrent(key))return;if(r.error||!checkinAccept(r.data,key))throw Error('CHECKIN_READ');}
 function checkinRow(){v3Reset();if(TRIP_ROLE==='driver')return v3View.driver;const m=paxOwnRideModel();if(!m||m.ambiguous||m.planning||m.signedOut||m.authChecking)return null;const id=m.request?.id||m.requestId;return id?protocolRows().find(r=>r.request_id===id&&r.ride_id===m.rideId)||null:null;}
-function checkinText(id,text){protocolText(document.getElementById(id),text);}
-function checkinRenderBeforeShortR3(){const box=document.getElementById('ecoCheckin');if(!box)return;v3Reset();const r=checkinRow(),checked=TRIP_ROLE==='driver'?r?.checked:r?.own_checked,phase=protocolCheckinPhase(TRIP_ROLE==='driver'?r?.at:r?.meeting?.meeting_at),reason=TRIP_ROLE==='driver'?r?.reason:r?.meeting?.reason||r?.driver?.reason;checkinText('ecoCheckinStatus',!authUser?.id||authV1Checking?'Anmeldung wird geprüft':v3View.error||(!r?'Check-in nach Angebot/Vereinbarung verfügbar':reason?'Teilnahme ausgeschlossen: Check-in fehlte':checked?'Eingecheckt':phase==='unknown'?'Treffzeit/Check-in ungeklärt':phase==='closed'?'Erster Check-in geschlossen':phase==='grace'?'Nachfrist – jetzt Teilnahme bestätigen':'Regulärer Check-in möglich'));document.getElementById('ecoCheckinStatus')?.classList.toggle('eco-checked',checked===true&&!v3View.error&&protocolCurrent(v3View.key)&&navigator.onLine!==false);const b=document.getElementById('ecoCheckinAction');if(b){b.textContent=TRIP_ROLE==='driver'?'Fahrt einchecken':'Ich bin dabei';b.hidden=!r||!!reason||checked===true||phase==='closed'||phase==='unknown'||(TRIP_ROLE==='passenger'&&!r.meeting?.agreed);b.disabled=phase==='unknown'||!!tripProtocol.commandSlot||!!v3View.pending||!protocolCurrent(v3View.key);const key=v3View.key,version=TRIP_ROLE==='driver'?r?.version:r?.meeting?.version;b.onclick=()=>{if(protocolCurrent(key)&&checkinRow()===r&&!b.disabled)void v3Checkin(r,key,version);};}v3InitialSync();checkinTick();}
-function checkinRenderBeforeShortR5(){checkinRenderBeforeShortR3();const r=checkinRow();if(r?.request_terminal_proof){checkinText('ecoCheckinStatus',shortReason(r.request_terminal_proof.reason));document.getElementById('ecoCheckinStatus')?.classList.remove('eco-checked');document.getElementById('ecoCheckinAction').hidden=true;}}
-function checkinRender(){checkinRenderBeforeShortR5();shortOwnCheckinFields();protocolPresentation();}
+function checkinText(id,text){if(TRIP_ROLE==='passenger'){
+ if(id==='ecoCheckinFeedback'){paxPanelState.feedback={key:protocolContext(),request:checkinRow()?.request_id,version:checkinRow()?.meeting?.version,text};paxDraw(paxPanelModel());}
+ return;
+}protocolText(document.getElementById(id),text);}
+function paxDrawProtocol(view){
+ const {state,own,actions,x}=view,r=state.row;
+ const id=k=>document.getElementById(k);
+ const error=v3View.error||tripProtocol.error||passengerDataSync.dialog.error||'';
+ const feedback=paxPanelState.feedback;
+ const msg=feedback?.key===protocolContext()&&r&&feedback.request===r.request_id&&feedback.version===r.meeting?.version&&!(r.own_checked===true&&feedback.text.startsWith('Bestätigung gespeichert'))?feedback.text:'';
+ protocolText(id('ecoCheckinFeedback'),msg);
+ id('ecoCheckin').hidden=!actions.check&&!msg;
+ const b=id('ecoCheckinAction'),key=v3View.key,version=r?.meeting?.version;
+ b.hidden=!actions.check;
+ b.disabled=!actions.check||!!tripProtocol.commandSlot||!!v3View.pending||!protocolCurrent(key);
+ b.onclick=actions.check?()=>{if(protocolCurrent(key)&&checkinRow()===r&&!b.disabled)void v3Checkin(r,key,version);}:null;
+ id('paxRideProtocolArea').hidden=!(own&&r||error);
+ protocolText(id('tripNotice'),error);
+ for(const n of tripProtocol.nodes.values()){
+   n.root.hidden=!own||!r||n.row!==r||!v3Bound(n);
+   if(n.root.hidden)continue;
+   drawRelation(n,true);drawBoarding(n);
+ }
+}
+function checkinRender(){if(TRIP_ROLE==='passenger'){shortPaint();return;}const box=document.getElementById('ecoCheckin');if(!box)return;v3Reset();const r=checkinRow(),checked=TRIP_ROLE==='driver'?r?.checked:r?.own_checked,phase=protocolCheckinPhase(TRIP_ROLE==='driver'?r?.at:r?.meeting?.meeting_at),reason=TRIP_ROLE==='driver'?r?.reason:r?.meeting?.reason||r?.driver?.reason;checkinText('ecoCheckinStatus',!authUser?.id||authV1Checking?'Anmeldung wird geprüft':v3View.error||(!r?'Check-in nach Angebot/Vereinbarung verfügbar':reason?'Teilnahme ausgeschlossen: Check-in fehlte':checked?'Eingecheckt':phase==='unknown'?'Treffzeit/Check-in ungeklärt':phase==='closed'?'Erster Check-in geschlossen':phase==='grace'?'Nachfrist – jetzt Teilnahme bestätigen':'Regulärer Check-in möglich'));document.getElementById('ecoCheckinStatus')?.classList.toggle('eco-checked',checked===true&&!v3View.error&&protocolCurrent(v3View.key)&&navigator.onLine!==false);const b=document.getElementById('ecoCheckinAction');if(b){b.textContent=TRIP_ROLE==='driver'?'Fahrt einchecken':'Ich bin dabei';b.hidden=!r||!!reason||checked===true||phase==='closed'||phase==='unknown'||(TRIP_ROLE==='passenger'&&!r.meeting?.agreed);b.disabled=phase==='unknown'||!!tripProtocol.commandSlot||!!v3View.pending||!protocolCurrent(v3View.key);const key=v3View.key,version=TRIP_ROLE==='driver'?r?.version:r?.meeting?.version;b.onclick=()=>{if(protocolCurrent(key)&&checkinRow()===r&&!b.disabled)void v3Checkin(r,key,version);};}v3InitialSync();checkinTick();if(r?.request_terminal_proof){checkinText('ecoCheckinStatus',shortReason(r.request_terminal_proof.reason));document.getElementById('ecoCheckinStatus')?.classList.remove('eco-checked');document.getElementById('ecoCheckinAction').hidden=true;}protocolPresentation();}
 function formatRideStatusForCheckin(s){return({aktiv:'aktiv',abgeschlossen:'abgeschlossen',abgebrochen:'storniert',abgelaufen:'abgelaufen'})[s]||'ungeklärt';}
 async function checkinSend(kind,row,key){if(!checkinCurrent(key)||!checkinSame(row,checkinRow())||checkinView.pending||tripProtocol.commandSlot||checkinRow()?.checked||checkinRow()?.ride_status!=='angeboten')return;const nonce=crypto.randomUUID(),owner={key,nonce};checkinView.pending=owner;checkinText('ecoCheckinFeedback','Wird gespeichert…');checkinRender();try{
  const rpc=kind==='checkin'?'ecoride_checkin_v1':'ecoride_remind_driver_v1',args=kind==='checkin'?{p_ride_id:row.ride_id,p_version:row.version}:{p_request_id:row.request_id,p_version:row.version,p_nonce:nonce};const ack=await protocolTransport(signal=>sb.rpc(rpc,args).abortSignal(signal),key,'commandSlot');if(!checkinCurrent(key)||!checkinSame(row,checkinRow()))return;if(ack?.saved!==true)throw Error('UNCONFIRMED');if(kind==='checkin')checkinView.minimum.set(row.ride_id,Number(ack.revision||row.revision));checkinText('ecoCheckinFeedback',kind==='checkin'?'Check-in gespeichert.':'Erinnerung gesendet');protocolRequestRead();
  }catch(_){if(checkinCurrent(key)){checkinText('ecoCheckinFeedback','Speichern nicht bestätigt. Aktuellen Abgleich abwarten; keine automatische Wiederholung.');protocolRequestRead();}}finally{if(checkinView.pending===owner){checkinView.pending=null;if(checkinCurrent(key))checkinRender();}}}
-function checkinTickBeforeShortR5(){const r=checkinRow();if(!r||!protocolCurrent(v3View.key))return checkinText('ecoCheckinReminder','');const iso=TRIP_ROLE==='driver'?r.at:r.meeting?.meeting_at;checkinText('ecoCheckinReminder',protocolTime(iso)===null?'Vereinbarte Zeit fehlt.':(TRIP_ROLE==='driver'?'Fahrerabfahrt: ':'Eigene Treffzeit: ')+protocolBerlin(iso)+' · Erster Check-in bis 15 Minuten vorher.');}
-function checkinTick(){checkinTickBeforePresentationR3();protocolPresentation();}
-function checkinTickBeforePresentationR3(){checkinTickBeforeShortR5();if(TRIP_ROLE==='passenger'){shortOwnCheckinFields();return;}const r=checkinRow();if(r?.checked===true&&protocolCurrent(v3View.key))checkinText('ecoCheckinReminder','Fahrerabfahrt: '+protocolBerlin(r.at)+' · Fahrer-Check-in bestätigt.');}
+function driverCheckinTick(){const r=checkinRow();if(!r||!protocolCurrent(v3View.key))return checkinText('ecoCheckinReminder','');const iso=TRIP_ROLE==='driver'?r.at:r.meeting?.meeting_at;checkinText('ecoCheckinReminder',protocolTime(iso)===null?'Vereinbarte Zeit fehlt.':(TRIP_ROLE==='driver'?'Fahrerabfahrt: ':'Eigene Treffzeit: ')+protocolBerlin(iso)+' · Erster Check-in bis 15 Minuten vorher.');}
+function checkinTick(){if(TRIP_ROLE==='passenger')return protocolTick();driverCheckinTick();const r=checkinRow();if(r?.checked===true&&protocolCurrent(v3View.key))checkinText('ecoCheckinReminder','Fahrerabfahrt: '+protocolBerlin(r.at)+' · Fahrer-Check-in bestätigt.');protocolPresentation();}
 async function checkinTone(eventId,manual=false){if(!checkinView.sound||(!manual&&checkinView.heard.has(eventId)))return false;checkinView.heard.add(eventId);try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();const c=new Audio();await c.resume();const o=c.createOscillator(),g=c.createGain();g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.15);o.onended=()=>c.close();return true;}catch(_){checkinText('ecoPushStatus','Ton wird vom Browser oder Gerät nicht unterstützt/freigegeben.');return false;}}
 function checkinSwMessage(worker,data){return new Promise((resolve,reject)=>{if(!worker){reject(Error('SW_NOT_ACTIVE'));return;}const ch=new MessageChannel(),timer=setTimeout(()=>{ch.port1.close();reject(Error('SW_ACK_TIMEOUT'));},15000);ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();e.data?.ok?resolve(e.data):reject(Error('SW_ACK'));};worker.postMessage(data,[ch.port2]);});}
 function checkinClearPushLocal(){if(typeof navigator==='undefined'||!navigator.serviceWorker)return;const owner=authUser?.id||null;checkinView.push=null;void navigator.serviceWorker.getRegistration('./').then(r=>(authUser?.id||null)===owner&&r?.active&&checkinSwMessage(r.active,{type:'eco-account',owner})).catch(()=>{});}
@@ -3855,7 +3727,7 @@ function paxRequestInitialPayload(action,rideId,lat,lng,requireConsent=true){
     protocolTime(s.initial.p_meeting)!==protocolTime(at)||paxSeatCount()!==s.initial.p_seats)
     fail('INITIAL_MEETING','Angaben geändert. Bitte erneut prüfen.');
  }
- return Object.freeze({p_seats:paxSeatCount(),p_nonce:crypto.randomUUID(),p_details:{pickup_label:protocolSafe(v.meetingLabel||v.pickup,'Auf Karte gewählter Treffpunkt'),target:[...v.protocolTarget],target_label:protocolSafe(v.target,'Auf Karte gewähltes eigenes Ziel'),wish_at:at},p_point:[...v.meetingPoint],p_meeting:at});
+ return Object.freeze({p_seats:paxSeatCount(),p_nonce:crypto.randomUUID(),p_details:{pickup_label:paxCleanPickup(protocolSafe(v.meetingLabel||v.pickup,'Auf Karte gewählter Treffpunkt')),target:[...v.protocolTarget],target_label:protocolSafe(v.target,'Auf Karte gewähltes eigenes Ziel'),wish_at:at},p_point:[...v.meetingPoint],p_meeting:at});
 }
 function paxInitialInstall(){document.getElementById('paxWishOffset')?.addEventListener('change',paxInitialOffsetChanged);paxInitialSyncTime();}
 document.addEventListener('DOMContentLoaded',paxInitialInstall);
@@ -6074,12 +5946,12 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       const targetAddressChoiceRow = document.getElementById("paxTargetAddressChoiceRow");
       const targetMapChoiceRow = document.getElementById("paxTargetMapChoiceRow");
       const targetResetBtn = document.getElementById("btnPaxTargetReset");
-      const searchBlock  = document.getElementById("paxSearchBlock");
+
       const searchActions = document.getElementById("paxSearchActions");
       const searchBtn   = document.getElementById("btnPaxSearch");
       const cancelBtn   = document.getElementById("btnPaxCancel");
       const resetBtn    = document.getElementById("btnPaxResetDraft");
-      const resetHint   = document.getElementById("paxResetBlockHint");
+
       const onCooldown = isPaxInputLocked();
       // Modi beenden sobald Suche aktiv oder Cooldown, bevor Texte/Klassen berechnet werden
       if (paxSearchActive || onCooldown) {
@@ -6096,10 +5968,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
 	      const targetEditPending = paxTargetMode || hasPendingPaxTarget();
 	      const resetBlockReason = getPaxResetBlockReason();
 
-      if (!hasMarker && !paxMarkerMode) {
-        if (searchBlock) searchBlock.style.display = "none";
 
-      }
       if (timeBlock) timeBlock.style.display = "";
 
       // Ziel bleibt von Anfang an erreichbar; Suchfreigabe bleibt davon getrennt.
@@ -6134,13 +6003,11 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       if (searchActions) {
         searchActions.style.display = "flex";
       }
-      if (searchBlock) {
-        searchBlock.style.display = (hasMarker && hasTarget) ? "" : "none";
-      }
+
 
       const guidance = pickupEditPending ? "Einstiegspunkt fixieren, wenn die Position passt."
         : targetEditPending ? "Ziel fixieren, wenn die Position passt."
-        : paxSearchActive ? "Suche aktiv – passende Fahrer sind hervorgehoben." : "";
+        : "";
       if (hintEl.textContent !== guidance) hintEl.textContent = guidance;
 
       // Zeitfeld synchronisieren
@@ -6221,10 +6088,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
         resetBtn.setAttribute("aria-disabled", resetBlockReason ? "true" : "false");
         resetBtn.title = resetBlockReason || "Unveroeffentlichte Planung zuruecksetzen";
       }
-      if (resetHint) {
-        resetHint.textContent = resetBlockReason;
-        resetHint.classList.toggle("show", !!resetBlockReason);
-      }
+
 
       // Draggability beider Marker synchron halten
       syncPaxLocationMarkers();
@@ -6272,12 +6136,7 @@ function discardPaxResultDisclosureRide(id){const key=String(id);paxResultDisclo
       }
       if (b3hdr) b3hdr.classList.toggle("locked", locked);
 
-      // --- Block 4: Such-Block ---
-      const searchBlockEl = document.getElementById("paxSearchBlock");
-      if (searchBlockEl) {
-        const hasOwnRideAccess = hasOwnPassengerRequest() || [...passengerRequestsByRide.values()].some(hasProtectedPassengerRideBinding) || paxHasRestoredOwnRide || hasVisibleOwnRideResult() || !!passengerRequestsFetchError || !!passengerRequestRideFetchError;
-        searchBlockEl.style.display = (hasMarker && hasTarget) || hasOwnRideAccess ? "" : "none";
-      }
+
       syncPaxPlanningMarkerPresentation();
       syncPaxOwnPlanningTransition();
       updateOwnRideAccessUi("updatePaxUI");
@@ -7058,8 +6917,7 @@ function isOwnVisibleRequest(request){return !passengerPersonalExclusion(request
     function updateOwnRideAccessUi(reason='unknown'){
  renderPaxOwnRideCard();
  const title=document.querySelector('.pax-flow-title');if(title&&title.textContent!=='Plane deine Fahrt')title.textContent='Plane deine Fahrt';
- const status=document.getElementById('paxMatchStatus'),previous=status?.dataset.ownRideAccessText;
- if(previous&&status.textContent===previous){status.textContent='';status.className='pax-match-status';delete status.dataset.ownRideAccessText;updatePaxMatchingSector();}
+
 }
 
     function openOwnRideAccess(){renderPaxOwnRideCard();focusOwnRideAccess();}
@@ -7233,27 +7091,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       logMapPath("resyncPaxRideResultsFromServerState", { reason, results: paxRideResults.length, requests: passengerRequestsByRide.size, activeRides: activeRides.size });
     }
 
-    function makePaxResultPill(text) {
-      const pill = document.createElement("span");
-      pill.className = "pax-result-pill";
-      pill.textContent = text;
-      return pill;
-    }
 
-    function appendPaxResultDetail(root, label, value) {
-      if (!value) return;
-      const row = document.createElement("div");
-      row.className = "pax-result-detail-row";
-      const labelEl = document.createElement("span");
-      labelEl.className = "pax-result-detail-label";
-      labelEl.textContent = label;
-      const valueEl = document.createElement("span");
-      valueEl.className = "pax-result-detail-value";
-      valueEl.textContent = value;
-      row.appendChild(labelEl);
-      row.appendChild(valueEl);
-      root.appendChild(row);
-    }
 
     function selectPaxResult(driverKey) {
       const result = paxRideResults.find(item => item.driverKey === driverKey);
@@ -7278,25 +7116,18 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       resetPaxResultDisclosure();
       paxRideResults = [];
       openPaxResultDriverKey = null;
-      const listEl = document.getElementById("paxResultList");
-      if (listEl) { listEl.innerHTML = ""; listEl.style.display = "none"; }
-      updatePaxMatchingSector();
+      paxPanelState.results=[];
+
     }
 
-    function updatePaxMatchingSector() {
-      const sectorEl = document.getElementById("paxMatchingSector");
-      if (!sectorEl) return;
-      const statusEl = document.getElementById("paxMatchStatus");
-      const listEl = document.getElementById("paxResultList");
-      const hasStatus = !!statusEl?.classList.contains("show") && !!statusEl.textContent.trim();
-      const hasResults = listEl?.style.display === "flex" && listEl.children.length > 0;
-      sectorEl.classList.toggle("show", hasStatus || hasResults);
-    }
+
 
     function renderPaxResults(results) {
-      const listEl = document.getElementById("paxResultList");
-      if (!listEl) return;
+      paxPanelState.results=results||[];
       renderPaxOwnRideCard();
+    }
+    function paxDrawResults(results){
+      const listEl=document.getElementById('paxResultList');
       const disclosure=syncPaxResultDisclosure(results);
       const visibleActions = new Set((Array.isArray(results) ? results : []).map(result => String(result.rideId)));
       for (const [key, action] of passengerRequestActions) {
@@ -7305,7 +7136,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       listEl.innerHTML = "";
       if (!Array.isArray(results) || results.length === 0) {
         listEl.style.display = "none";
-        updatePaxMatchingSector();
+
         return;
       }
       listEl.style.display = "flex";
@@ -7315,7 +7146,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
         const owner={context:disclosure.context,entry:disclosure.entries.get(key),guard:getPassengerOperationGuard(key)};
         listEl.appendChild(paxResultItem(result,owner));
       }
-      updatePaxMatchingSector();
+
     }
 
     async function runPaxSearch() {
@@ -7334,7 +7165,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       }
 
       if (isPaxRateLimited()) {
-        const statusEl = document.getElementById("paxMatchStatus");
+
         const seconds=Math.max(1,Math.ceil((paxStartTimes[0]+PAX_MAX_WINDOW_MS-Date.now())/1000));
         paxPanelState.readError='Drei Suchen pro Minute. Bitte noch '+seconds+' Sekunden warten.';
         renderPaxOwnRideCard();
@@ -7346,7 +7177,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       paxStartTimes.push(Date.now());
       paxSearchActive=true;passengerDataSync.search={client:sb,uid:authUser?.id,auth:authGeneration,op:passengerOperationGeneration};syncPassengerMapContext();
       const owner={ctx:passengerDataContext(),mapScope:passengerMapScope()};
-      paxPanelState.search=owner;paxPanelState.readError='';updatePaxUI();
+      paxPanelState.search=owner;paxPanelState.searchNotice='';paxPanelState.readError='';updatePaxUI();document.getElementById('panelBody').scrollTop=0;
       try{await requestPassengerDataSync(['rides'],'conscious-search');
       if(!isCurrentPassengerData(owner))return;
       await fetchLatest().catch(()=>{});if(!isCurrentPassengerData(owner))return;
@@ -7366,8 +7197,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       clearManualOpen();
       updatePaxUI();
       updatePanelSearchStatus();
-      const statusEl = document.getElementById("paxMatchStatus");
-      if (statusEl) { statusEl.textContent = ""; statusEl.className = "pax-match-status"; updatePaxMatchingSector(); }
+      paxPanelState.searchNotice='';
       clearPaxResults();
       paxPanelState.search=null;paxRequestInvalidate();paxSimpleUi.chosen=null;
       if(!hasOwnPassengerRequest())paxOwnRideView.choice=null;
@@ -7425,12 +7255,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
 	      refreshSelectedRouteSource();
 	      refreshDriversSource(reason);
 	      updatePanelSearchStatus();
-	      const statusEl = document.getElementById("paxMatchStatus");
-	      if (statusEl) {
-	        statusEl.textContent = "";
-	        statusEl.className = "pax-match-status";
-	        updatePaxMatchingSector();
-	      }
+      paxPanelState.searchNotice='';
 	    }
 
 	    function clearPaxTargetDependentResults(reason = "target-reset") {
@@ -7616,8 +7441,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
 	        if (silent) hideHint();
 	        else showHint("Eingaben zurückgesetzt.");
 	      }
-	      const statusEl = document.getElementById("paxMatchStatus");
-	      if (statusEl && !preserveExpiredNotice) { statusEl.textContent = ""; statusEl.className = "pax-match-status"; updatePaxMatchingSector(); }
+      if(!preserveExpiredNotice)paxPanelState.searchNotice='';
 	    }
 
     function handleObservedRideEnded(driverKey) {
@@ -7643,13 +7467,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       }
       updatePanelSearchStatus();
 
-      const statusEl = document.getElementById("paxMatchStatus");
-      if (statusEl) {
-        statusEl.textContent = paxMatchedKeys.size > 0
-          ? `Eine beobachtete Fahrt ist derzeit nicht sichtbar. ${paxMatchedKeys.size} weitere verfügbar.`
-          : "Die beobachtete Fahrt ist derzeit nicht sichtbar; ihr Status ist ungeklärt.";
-        statusEl.className = "pax-match-status show none";
-      }
+      paxPanelState.searchNotice='Die beobachtete Fahrt ist derzeit nicht sichtbar; ihr Status ist ungeklärt.';renderPaxOwnRideCard();
       return true;
     }
 
@@ -7676,26 +7494,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       return String(cutoffOverride);
     }
     function normId(v) { return String(v ?? "").trim().toLowerCase(); }
-    function setPanelStatusText(text) {
-      const status = document.getElementById("panelStatusText");
-      if (status) status.textContent = text || "";
-    }
-    function setPanelIdleTitle() {
-      const status = document.getElementById("panelStatusText");
-      if (!status) return;
-      status.textContent = "EcoRide";
-    }
-    function updatePanelSearchStatus() {
-      if (hasOwnPassengerRequest() || [...passengerRequestsByRide.values()].some(hasProtectedPassengerRideBinding) || paxHasRestoredOwnRide || hasVisibleOwnRideResult()) {
-        setPanelStatusText("Meine Mitfahrt");
-      } else if (!paxSearchActive) {
-        setPanelIdleTitle();
-      } else if (paxMatchedKeys.size > 0) {
-        setPanelStatusText("Fahrer gefunden");
-      } else {
-        setPanelStatusText("Fahrer werden gesucht");
-      }
-    }
+    function updatePanelSearchStatus(){renderPaxOwnRideCard();}
     function getColorForDriver(driverKey) {
       let hash = 0;
       for (let i = 0; i < driverKey.length; i++) hash = driverKey.charCodeAt(i) + ((hash << 5) - hash);
@@ -7723,15 +7522,7 @@ function buildPaxRideResult(hit,radius){const r=buildPaxRideResultBeforeShortR4(
       el.textContent = "";
     }
 	    function showExpiredOfferNotice() {
-	      showHint("Fahrtangebot abgelaufen: Abfahrtszeit überschritten, ohne Fahrtstart.", true);
-	      const searchBlock = document.getElementById("paxSearchBlock");
-	      if (searchBlock) searchBlock.style.display = "";
-	      const statusEl = document.getElementById("paxMatchStatus");
-	      if (statusEl) {
-	        statusEl.textContent = "Fahrtangebot abgelaufen: Abfahrtszeit überschritten, ohne Fahrtstart.";
-        statusEl.className = "pax-match-status show expired";
-      }
-      updatePaxMatchingSector();
+      paxPanelState.searchNotice='Fahrtangebot abgelaufen: Abfahrtszeit überschritten, ohne Fahrtstart.';renderPaxOwnRideCard();
     }
     function setRealtimeState(state) {
       const dot = document.getElementById("rtDot");
@@ -9530,7 +9321,7 @@ async function paxInspect(result){
     if(!current())return;
     const walk=controller.signal.aborted?null:await checkWalk(location,n.shifted&&!different);
     if(!current())return;
-    const label=n.shifted?(street.name||'Punkt auf der Karte')+' · '+Math.round(n.distance)+' m vom gewählten Punkt':paxOwnPlanningModel().pickup;
+    const label=n.shifted&&street.name?paxCleanPickup(street.name):paxCleanPickup(paxOwnPlanningModel().pickup,n.shifted);
     const notes=[];
     if(!street.name)notes.push('Straße nicht eindeutig.');
     if(n.shifted&&!(different?chosenWalk:walk)?.connected)notes.push('Fußweg vom gewählten Punkt nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
@@ -9538,8 +9329,8 @@ async function paxInspect(result){
     Object.assign(proof,n,{walk,label,note:notes.join(' '),error:''});
     if(n.shifted){
       const eta=walk?.duration?'Etwa '+Math.ceil(walk.duration/60)+' Min. zu Fuß von deinem Standort.':'Gehzeit nicht verfügbar.';
-      proof.proposal=['Zustieg auf der Route: '+label+'.',proof.note,eta].filter(Boolean).join(' ');
-      paxMeetingMarkerSync();
+      proof.proposal=eta;
+      paxMeetingMarkerSync();paxFramePoints([paxLng,paxLat],proof.point);
     }else paxAcceptPoint(proof);
   }catch(e){
     if(paxPanelState.road!==proof)return;
@@ -9562,7 +9353,7 @@ function paxAcceptPoint(proof){
   if(!proof||proof!==paxPanelState.road||!protocolPoint(proof.point)||proof.error||proof.accepted||proof.key!==paxRoadKey(proof.ride)||
     proof.gps!==getPaxGpsPosition()?.generation||proof.client!==sb||proof.search!==passengerDataSync.search||!paxRequestAllowed(proof.ride))return;
   proof.accepted=true;proof.proposal='';
-  paxSimpleSelected(proof.ride);
+  paxPanelState.replacement=null;paxSimpleSelected(proof.ride);
 }
 function paxMeetingFromResult(rideId,origin){
   const proof=paxPanelState.road;
@@ -9580,12 +9371,7 @@ function paxWalkLine(){
  if(w.state==='ready'&&w.route?.duration)return 'Etwa '+Math.ceil(w.route.duration/60)+' Min. zu Fuß von deinem Standort';
  return w.state==='empty'?null:'Gehzeit nicht verfügbar';
 }
-function paxWalkRowSync(label){
- const e=document.getElementById('paxOwnWalkText');if(!e)return;const row=e.closest('.pax-b-walk'),t=paxWalkLine();
- if(label){const dt=row.querySelector('dt');if(dt&&dt.textContent!==label)dt.textContent=label;}
- if(row.hidden!==(t===null))row.hidden=t===null;if(e.textContent!==(t??''))e.textContent=t??'';
- const airline=!!t&&t.endsWith(' Luftlinie');if(e.hasAttribute('data-airline')!==airline)e.toggleAttribute('data-airline',airline);
-}
+
 function paxWalkPaint(){
  const w=paxWalkView,r=w.route;queueMicrotask(()=>paxDraw(paxPanelModel()));
  try{if(!map)return;const data={type:'FeatureCollection',features:r?[{type:'Feature',properties:{profile:'mapbox/walking'},geometry:r.geometry}]:[]};if(map.getSource('pax-foot-route'))map.getSource('pax-foot-route').setData(data);else if(r)map.addSource('pax-foot-route',{type:'geojson',data});if(r&&!map.getLayer('pax-foot-route'))map.addLayer({id:'pax-foot-route',type:'line',source:'pax-foot-route',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#16a34a','line-width':5,'line-dasharray':[1,1.3]}});}catch(_){/* style reload is retried by its existing paint callback */}
@@ -9645,8 +9431,8 @@ function paxMeetingMarkerLabel(marker,label){const e=marker?.getElement?.();if(!
 function paxMeetingMarkerSync(){
  const s=paxMeetingState();if(!s.q&&paxPanelState.road?.proposal)s.point=paxPanelState.road.point;if(!map||!protocolPoint(s.point)){paxMeetingMarkerClear();return;}
  if(!paxMeetingMapView.marker)paxMeetingMapView.marker=new mapboxgl.Marker({color:'#F97316',draggable:false}).setLngLat(s.point).addTo(map);else paxMeetingMapView.marker.setLngLat(s.point);
- paxMeetingMarkerLabel(paxMeetingMapView.marker,s.agreed?'Vereinbarter Einstiegspunkt':s.q?.status==='angenommen'?'Einstiegspunkt · Vereinbarung wird geprüft':s.q?'Angefragter Einstiegspunkt':'Einstiegspunktvorschlag');
- if(paxMarker&&(s.origin||!s.q))paxMeetingMarkerLabel(paxMarker,hasPendingPaxPickup()?'Einstiegspunkt auf Karte wählen':'Dein gewählter Einstiegspunkt');
+ paxMeetingMarkerLabel(paxMeetingMapView.marker,s.agreed?'Vereinbarter Zustiegspunkt':s.q?.status==='angenommen'?'Zustiegspunkt · Vereinbarung wird geprüft':s.q?'Angefragter Zustiegspunkt':'Vorgeschlagener Zustiegspunkt');
+ if(paxMarker&&(s.origin||!s.q))paxMeetingMarkerLabel(paxMarker,hasPendingPaxPickup()?'Zustiegspunkt auf Karte wählen':'Dein gewählter Zustiegspunkt');
 }
 
 function capturePaxOwnRideSelection(action,rideId,lat,lng){
@@ -9796,7 +9582,7 @@ function syncPaxPlanningMarkerPresentation(){syncPaxLocationMarkers();if(!map)re
 }
 // ORION_PAX_MAP_CONTEXT_END
 
-function refreshPaxDiscoveryMatches(){if(!passengerMapSearchCurrent()||passengerDataSync.rides.error)return;paxMatchedKeys.clear();paxMatchedPlannedStarts.clear();const hits=[];for(const[id,r]of activeRides){if(!passengerMapRideAllowed(id)||passengerRideEndProof(id)||!['angeboten','aktiv'].includes(r.status||r.ride_status)||!Array.isArray(r.route_punkte)||r.route_punkte.length<2)continue;const driverKey=normId(r.driver_id);if(!driverKey||!isValidLatLng(Number(r.start_lat),Number(r.start_lng)))continue;const pos={lng:Number(r.start_lng),lat:Number(r.start_lat),source:'planned_start'};hits.push({rideId:id,driverKey,pos,publicRide:r,source:'planned_start',distKm:NaN});paxMatchedKeys.add(driverKey);paxMatchedPlannedStarts.set(driverKey,pos);}paxRideResults=hits.map(hit=>buildPaxRideResult(hit,null));renderPaxResults(paxRideResults);const e=document.getElementById('paxMatchStatus');if(e){e.textContent='';e.className='pax-match-status';}updatePaxMatchingSector();}
+function refreshPaxDiscoveryMatches(){if(!passengerMapSearchCurrent()||passengerDataSync.rides.error)return;paxMatchedKeys.clear();paxMatchedPlannedStarts.clear();const hits=[];for(const[id,r]of activeRides){if(!passengerMapRideAllowed(id)||passengerRideEndProof(id)||!['angeboten','aktiv'].includes(r.status||r.ride_status)||!Array.isArray(r.route_punkte)||r.route_punkte.length<2)continue;const driverKey=normId(r.driver_id);if(!driverKey||!isValidLatLng(Number(r.start_lat),Number(r.start_lng)))continue;const pos={lng:Number(r.start_lng),lat:Number(r.start_lat),source:'planned_start'};hits.push({rideId:id,driverKey,pos,publicRide:r,source:'planned_start',distKm:NaN});paxMatchedKeys.add(driverKey);paxMatchedPlannedStarts.set(driverKey,pos);}paxRideResults=hits.map(hit=>buildPaxRideResult(hit,null));paxPanelState.searchNotice='';renderPaxResults(paxRideResults);}
 
 // ORION_PASSENGER_DATA_SYNC_BEGIN
 const passengerDataSync = {
@@ -9825,17 +9611,7 @@ function passengerDataAllowed() {
       return !!sb && typeof sb.from==='function' && !!authUser?.id && mitfahrerId===authUser.id
         && navigator.onLine!==false && document.visibilityState!=='hidden' && !passengerDataSync.paused;
     }
-function renderPassengerDataFreshness() {
-      const el=document.getElementById('paxDataFreshness');
-      if (!el) return;
-      const parts=[];
-      if (passengerRequestsFetchError) parts.push(passengerRequestsFetchError);
-      if (passengerDataSync.rides.error) parts.push(passengerDataSync.rides.error);
-      if (passengerRequestRideFetchError) parts.push(passengerRequestRideFetchError);
-
-      renderPaxOwnRideCard();
-      el.textContent=parts.join(' '); el.hidden=parts.length===0 || !document.getElementById('paxOwnRideCard')?.hidden;
-    }
+function renderPassengerDataFreshness(){renderPaxOwnRideCard();}
 function invalidatePassengerDataSync(dropChannels = false) {
       passengerDataSync.epoch++;
       if (passengerDataSync.timer) clearTimeout(passengerDataSync.timer);
