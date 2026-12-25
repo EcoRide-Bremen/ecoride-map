@@ -2495,8 +2495,11 @@ function paxSimpleTerms(s){return s?JSON.stringify([s.key,s.initial?.p_seats,s.i
 function paxSimpleConsented(s){const c=paxSimpleUi.consent;return !!c&&!!s&&navigator.onLine!==false&&c.client===sb&&protocolCurrent(c.context)&&c.road===paxPanelState.road&&paxProofCurrent(s.ride)&&c.chosen===s.chosen&&c.terms===paxSimpleTerms(s);}
 function paxSimpleClear(){paxSimpleUi.consent=null;paxSimpleUi.lastKey=null;clearTimeout(paxSimpleUi.timer);paxSimpleUi.timer=null;}
 function paxSimpleResult(){const v=paxOwnRideView.choice;if(!currentPaxOwnView(v)||paxSimpleUi.chosen?.ride!==v.rideId||!paxRequestAllowed(v.rideId))return null;return paxRideResults.find(r=>String(r.rideId)===v.rideId&&!r.request&&['angeboten','aktiv'].includes(r.status))||null;}
+// Temporary pause for NEW bookings only. Existing relations keep their own actions.
+const NEW_SHORT_BOOKINGS_ENABLED=false;
+function paxShortPaused(mode){return !NEW_SHORT_BOOKINGS_ENABLED&&mode==='short';}
 function paxSimpleQueue(force=false){
- if(shortUi.error&&!force)return;
+ if(!force&&(shortUi.error||paxShortPaused(paxDisplayedOffer()?.last?.quote.mode)))return;
  if(!paxValidSeats()||paxUncertain()||!paxProofCurrent(paxSimpleUi.chosen?.ride))return;
  const r=paxSimpleResult();
  if(r && paxCapacity(r)?.allowed===false)return;
@@ -2884,11 +2887,12 @@ function paxPanelModel(){
     row.own_checked!==true&&['regular','grace'].includes(protocolCheckinPhase(row.meeting.meeting_at));
   const slot=tripProtocol.commandSlot;
   const reload=!!(r&&!own&&!uncertain&&(road?.reloadRequired||slot?.invalid&&slot===shortUi.stalledQuote));
-  const consent=!!(!reload&&!own&&liveResult&&s&&paxCardGpsReady(r.rideId)&&quote.mode==='short'&&!shortPreviewCurrent(s)&&!shortUi.pending&&!uncertain);
-  const retry=!!(!reload&&liveResult&&!own&&!uncertain&&!shortUi.pending&&!paxSimpleUi.send&&!x.offline&&shortUi.error&&paxCardGpsReady(r.rideId)&&!consent&&paxProofCurrent(r.rideId));
+  const paused=!!(r&&!own&&!uncertain&&paxShortPaused(quote?.mode));
+  const consent=!!(!paused&&!reload&&!own&&liveResult&&s&&paxCardGpsReady(r.rideId)&&quote.mode==='short'&&!shortPreviewCurrent(s)&&!shortUi.pending&&!uncertain);
+  const retry=!!(!paused&&!reload&&liveResult&&!own&&!uncertain&&!shortUi.pending&&!paxSimpleUi.send&&!x.offline&&shortUi.error&&paxCardGpsReady(r.rideId)&&!consent&&paxProofCurrent(r.rideId));
   const board=!!(own&&state.agreed&&!x.arrived&&!x.both&&row.boarding?.operative&&
     !row.boarding.passenger_confirmed&&paxPickupDue(row));
-  const primary=again?'p1Again':board?'boarding':check?'ecoCheckinAction':r&&!own?consent?'p1GPSConsent':retry?'p1Recheck':'paxRequestSend':
+  const primary=again?'p1Again':board?'boarding':check?'ecoCheckinAction':r&&!own?paused?'p1Edit':consent?'p1GPSConsent':retry?'p1Recheck':'paxRequestSend':
     results?x.hits?'result':'p1Edit':!collapsed?'btnPaxSearch':null;
   const sentence=x.request==='offen'&&own?'Warte auf die Bestätigung des Fahrers.':
     short&&x.checked&&!x.active&&!x.arrived?'Du bist dabei.':short&&!x.arrived&&short.text|| (check?'Bitte bis '+paxClock(protocolTime(row.meeting.meeting_at)-PAX_CHECKIN_CLOSE)+' bestätigen, dass du dabei bist.':
@@ -2904,7 +2908,7 @@ function paxPanelModel(){
     'Die Mitfahrt lässt sich nicht sicher prüfen. Bitte Verbindung prüfen und die Seite neu laden.':''].filter(Boolean).join(' ');
   const hints=done&&!conflict&&!uncertain?terminalHints:[uncertain?'Die Anfrage ist noch nicht bestätigt. Wir gleichen den Stand ab. Bitte nicht erneut senden.':'',    stale&&!done?'Der letzte Stand ist noch nicht bestätigt.':'',paxPanelState.readError,!own&&!note&&paxPanelState.searchNotice,...new Set([passengerRequestsFetchError,passengerRequestRideFetchError,passengerDataSync.rides.error].filter(v=>typeof v==='string')),paxPanelState.receiptError,    m?.action?.state==='error'?m.action.message:'',m?.ambiguous?'Es gibt mehrere Zuordnungen. Bitte den Abgleich abwarten.':''].filter(Boolean).join(' ');
   const notice=again&&note&&(note.ride_status==='abgebrochen'||paxDeclined(note.request_status))?note:null;
-  const actions={again,notice,board,reload,changed,check,consent,retry,primary,results,collapsed,
+  const actions={again,notice,board,paused,reload,changed,check,consent,retry,primary,results,collapsed,
     other:!!r&&!own&&!paxSimpleUi.send,stop:x.search&&x.loading&&!own&&!paxSimpleUi.send};
   return {state,own,note,cancel,r,s,done,title,last,x,stale,uncertain,road,actions,sentence,times,hints,
     details:{data,meeting,when,pickup,target,kind,amount,quote,seats:note?paxSeatPhrase(note.request_seats):paxSeatDisplayText(q,row)}};
@@ -2961,7 +2965,7 @@ function paxDraw(view){
   put('p1TimeLabel',visible?(meeting?'Zustiegszeit':'Abfahrt'):'');
   put('paxOwnMeetingTime',visible?paxWhen(when):'');
   put('paxOwnPickup',visible?pickup:'');put('paxOwnTarget',visible?target:'');
-  const fare=visible&&!note&&!done;
+  const fare=visible&&!note&&!done&&!a.paused;
   put('paxOwnSeats',fare?seats:'');put('paxOwnPrice',fare&&amount!=null?paxPrice(amount)+' gesamt':'');
   show('p1Fare',fare);put('paxOwnBookingMode',fare&&kind==='short'?'Kurzfristig':'');
   put('p1Sentence',view.sentence);
@@ -2989,15 +2993,15 @@ function paxDraw(view){
   id('p1GPSConsent').disabled=checkingGPS||!!tripProtocol.commandSlot;
   show('p1ReviewStatus',uncertain&&!own);
   for(const k of ['paxGpsAcquireBlock','paxAccBlock1','paxAccBlock2','paxAccBlock3','paxSeatsBlock','btnPaxResetDraft','btnPaxSearch'])show(k,!collapsed);
-  show('p1Edit',a.results&&!paxSimpleUi.send);
+  show('p1Edit',(a.results||a.paused)&&!paxSimpleUi.send);
   show('paxResultList',a.results&&x.hits);
   if(paxPanelState.results){paxDrawResults(paxPanelState.results);paxPanelState.results=null;}
-  show('paxRequestReview',!!r&&!own);show('paxRequestSend',!a.reload&&!a.consent&&!a.retry&&!checkingGPS);
+  show('paxRequestReview',!!r&&!own&&!a.paused);show('paxRequestSend',!a.paused&&!a.reload&&!a.consent&&!a.retry&&!checkingGPS);
   const valid=!!s&&!a.changed&&!m?.ambiguous&&!own&&paxCardGpsReady(s.ride)&&!uncertain&&!stale&&!x.offline&&!shortUi.error&&
     (quote.mode==='regular'||shortPreviewCurrent(s))&&paxCapacity(r)?.allowed!==false&&paxProofCurrent(s.ride);
   const button=id('paxRequestSend');
 
-  const reason=uncertain?'Anfragestatus wird geprüft.':paxSimpleUi.send?'Anfrage wird gesendet …':a.reload?'Die Prüfung hat zu lange gedauert. Bitte die Seite neu laden und den Stand prüfen.':a.changed?'Die Fahrt oder die Angaben haben sich geändert. Bitte wähle erneut.':
+  const reason=uncertain?'Anfragestatus wird geprüft.':a.paused?'Kurzfristige Mitfahrten sind derzeit noch nicht verfügbar.':paxSimpleUi.send?'Anfrage wird gesendet …':a.reload?'Die Prüfung hat zu lange gedauert. Bitte die Seite neu laden und den Stand prüfen.':a.changed?'Die Fahrt oder die Angaben haben sich geändert. Bitte wähle erneut.':
     shortUi.pending?(road?.last?'':'Angaben werden geprüft …'):
     shortUi.error||(!r?'':!paxLockAvailable()?'Dieser Browser kann die Anfrage nicht sicher senden. Bitte Browser und Speicherzugriff prüfen.':!paxCardGpsReady(r.rideId)?paxGpsHow():paxCapacity(r)?.allowed===false?paxCapacity(r).text:
     tripProtocol.commandSlot?'Bitte laufende Prüfung abwarten.':!valid&&!road?.last?'Angaben werden geprüft …':'');
@@ -3011,7 +3015,7 @@ function paxDraw(view){
   const boundWalk=own&&!x.arrived&&!x.both&&walked?.account===paxPanelState.account&&walked.ride===state.m.rideId&&
     walked.request===state.q.id&&shortSamePoint(walked.point,state.point);
   put('p1PickupDistance',visible&&r&&!own&&road?.shifted?Math.round(road.distance)+' m vom gewünschten Punkt':'');
-  put('shortBookingRemaining',r&&!own?[mode,road?.note].filter(Boolean).join('\n'):
+  put('shortBookingRemaining',r&&!own&&!a.paused?[mode,road?.note].filter(Boolean).join('\n'):
     own&&!x.arrived&&!x.both?(boundWalk?walked.text:mode):'');
   put('p1Error',(!own&&road?.error)||(!r?shortUi.error:'')||(!own&&!done&&x.gpsMissing?paxGpsHow():''));
   paxPanelState.display=button.disabled?null:paxSimpleTerms(s);
@@ -3312,7 +3316,7 @@ function paxResultItem(result,owner){
     void paxInspect(result);
   };
   const hint=document.createElement('small');
-  hint.textContent='Beim Auswählen wird dein Fußweg über den Kartendienst Mapbox berechnet. Dabei wird dein Standort übermittelt.';
+  hint.textContent='Nur bei regulären Mitfahrten wird dein Standort zur Fußwegberechnung an Mapbox übermittelt.';
   const read=document.createElement('div');read.className='p1Read';read.append(title,facts,hint);
   card.append(read,choose);
   return card;
@@ -3404,7 +3408,7 @@ function shortMessage(e){const t=String(e?.message||e||'');
  if(t==='ROUTE_ORDER_AMBIGUOUS')return 'Die Richtung auf dieser Route ist nicht eindeutig.';
  if(e?.requestCode==='INITIAL_MEETING'||e?.requestCode==='COMMON_START'||e?.requestCode==='INITIAL_TIME')return e.message;if(Object.hasOwn(shortReasonCodes,t))return shortReason(t);return /SOURCE|verification|fetch|Functions|FOOT|GPS|location|Position/i.test(t)?'Erreichbarkeit derzeit nicht prüfbar. Einmaligen Standort und Prüfung bewusst aktualisieren; keine Anfrage automatisch wiederholt.':/TIME|EXPIRED|WINDOW/i.test(t)?'Dieser Zeitpunkt/Modus ist nicht mehr anfragbar. Bitte bewusst neu auswählen.':/PRICE|CONTRACT|VERSION|MODE/i.test(t)?'Auswahl oder Buchungsart geändert. Bitte neu prüfen und bestätigen.':/BUSY/.test(t)?'Ein Vorgang läuft noch. Bitte dessen Abgleich abwarten.':/CONFIRM/.test(t)?'Buchungsart, vollständigen Preis und Treffdaten ausdrücklich bestätigen.':/TARGET/.test(t)?'Eigenes Ziel zuerst bestätigen. Das Fahrerziel wird nicht übernommen.':'Prüfung/Anfrage nicht bestätigt. Bitte eigenen Status prüfen; keine automatische Wiederholung.';}
 function shortKey(ride){return JSON.stringify([protocolContext(),String(ride),TRIP_ROLE==='passenger'?v3InitialKey():null,TRIP_ROLE==='passenger'?paxRequestOfferKey(ride):null]);}
-function shortSelection(ride){const s=shortUi.selection;return s&&s.ride===String(ride)&&s.key===shortKey(ride)&&s.client===sb&&protocolCurrent(s.context)&&paxRequestAllowed(ride)&&paxSimpleChosen(s)?s:null;}
+function shortSelection(ride){const s=shortUi.selection;return s&&!paxShortPaused(s.quote?.mode)&&s.ride===String(ride)&&s.key===shortKey(ride)&&s.client===sb&&protocolCurrent(s.context)&&paxRequestAllowed(ride)&&paxSimpleChosen(s)?s:null;}
 function shortScopeCurrent(o){return o&&o.client===sb&&protocolCurrent(o.context)&&(!o.ride||(o.key===shortKey(o.ride)&&paxRequestAllowed(o.ride)&&paxSimpleChosen(o)));}
 async function shortRpcBeforeShortR5(name,args,key){return protocolTransport(signal=>sb.rpc(name,args).abortSignal(signal),key,'commandSlot');}
 
@@ -3421,11 +3425,24 @@ async function shortCheck(result,gpsPermit=false){
  const old=shortSelection(result.rideId);let candidate=null;shortUi.pending=owner;shortUi.error='';shortPaint();
  try{const {initial}=shortInitial(result),q=await shortRpc('ecoride_booking_quote_v4',{p_seats:initial.p_seats,p_ride:result.rideId,p_point:initial.p_point,p_meeting:initial.p_meeting,p_target:initial.p_details.target},owner.context);if(!shortScopeCurrent(owner))return null;
  if(!shortSamePoint(q?.point,initial.p_point)||!shortSamePoint(q?.target,initial.p_details.target)||protocolTime(q?.meeting)!==protocolTime(initial.p_meeting)||q?.kind!==null||!['regular','short'].includes(q?.mode)||q.quote_only!==true||q.seats!==initial.p_seats||q.full_price===null||q.full_price===''||typeof q.full_price==='boolean'||Number(q.full_price)<0||!Number.isFinite(Number(q.full_price)))throw shortError('UNCONFIRMED_QUOTE');
+ const proof=paxDisplayedOffer();
+ if(paxShortPaused(q.mode)){
+   paxSimpleClear();shortUi.selection=null;
+   if(proof&&proof.ride===owner.ride){
+     proof.last={quote:q,at:initial.p_meeting};
+     proof.walkPending=false;proof.walk=null;proof.note='';
+     paxPanelState.readError='';paxWalkReset();
+   }
+   return null;
+ }
+ if(q.mode==='regular'&&proof?.walkPending){
+   await paxRegularWalk(proof,owner);
+   if(!shortScopeCurrent(owner)||paxDisplayedOffer()!==proof||!paxProofCurrent(owner.ride))return null;
+ }
  if(q.mode==='short'){
    try{paxMeetingProjection(activeRides.get(owner.ride)?.route_punkte,initial.p_details.target);}
    catch(e){throw shortError(e.message==='OFF_SELECTED_ROUTE'?'TARGET_OFF_ROUTE':'ROUTE_ORDER_AMBIGUOUS');}
  }
- const proof=paxDisplayedOffer();
  if(proof&&proof.ride===owner.ride){
    const last=proof.last;
    if(last&&(Number(last.quote.full_price)!==Number(q.full_price)||last.quote.mode!==q.mode||
@@ -9511,6 +9528,42 @@ async function paxSelectionGPS(current){
   paxHasGps=true;
   return paxGpsPosition;
 }
+// Consume this selection's walk once, only after the server classified the quote.
+// A refresh is not permission to transmit the location again.
+async function paxRegularWalk(proof,owner){
+  const current=()=>shortScopeCurrent(owner)&&paxDisplayedOffer()===proof&&paxProofCurrent(owner.ride);
+  const gps=getPaxGpsPosition(),origin=[paxLng,paxLat],n=proof;
+  if(!gps||!current())return;
+  proof.walkPending=false;
+  const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),10000);
+  paxPanelState.pending=controller;
+  try{
+    const location=[gps.lng,gps.lat];
+    const different=origin[0]!==gps.lng||origin[1]!==gps.lat;
+    // A missing pedestrian connection is a warning, not a local booking rule.
+    const checkWalk=(from,chosen)=>paxFoot(from,n.point,controller.signal,chosen).catch(()=>null);
+    const chosenWalk=n.shifted&&different?await checkWalk(origin,true):null;
+    if(!current())return;
+    let walk=controller.signal.aborted?null:await checkWalk(location,n.shifted&&!different);
+    // Retry an incomplete network snap with stricter endpoints, never add an estimated remainder.
+    if(current()&&!controller.signal.aborted&&!walk?.connected){
+      // An indoor GPS fix may be outside the narrow network radius. Only the
+      // validated outdoor segment may be shown; never extrapolate a duration.
+      const strict=await paxFoot(location,n.point,controller.signal,!walk,true).catch(()=>null);
+      if(strict?.connected||!walk)walk=strict;
+    }
+    if(!current())return;
+    const notes=[];
+    if(walk&&!walk.connected)notes.push('Der grüne Fußweg zeigt nur eine Teilstrecke. Bitte prüfe den Zustieg auf der Karte.');
+    if(n.shifted&&!(different?chosenWalk:walk)?.connected&&(!walk||walk.connected))notes.push('Fußweg vom gewählten Punkt nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
+    else if(!proof.streetNamed)notes.push('Bitte prüfe die Stelle auf der Karte.');
+    Object.assign(proof,{walk,note:notes.join(' ')});
+    paxWalkReset();
+  }finally{
+    clearTimeout(limit);
+    if(paxPanelState.pending===controller)paxPanelState.pending=null;
+  }
+}
 async function paxInspect(result){
   const ride=String(result.rideId),r=activeRides.get(ride);
   if(!paxRequestAllowed(ride)||shortUi.pending||paxSimpleUi.send||paxUncertain()||!r)return;
@@ -9543,28 +9596,8 @@ async function paxInspect(result){
     // Inspect exactly the point shown and quoted. A nearby route is not its street.
     const street=paxStreet(n.point,n.shifted||n.distance<1e-6?route:null);
     if(street.blocked)throw Error('STREET');
-    const location=[gps.lng,gps.lat];
-    const different=origin[0]!==gps.lng||origin[1]!==gps.lat;
-    // A missing pedestrian connection is a warning, not a local booking rule.
-    // The short-trip server still decides whether that trip is eligible.
-    const checkWalk=(from,chosen)=>paxFoot(from,n.point,controller.signal,chosen).catch(()=>null);
-    const chosenWalk=n.shifted&&different?await checkWalk(origin,true):null;
-    if(!current())return;
-    let walk=controller.signal.aborted?null:await checkWalk(location,n.shifted&&!different);
-    // Retry an incomplete network snap with stricter endpoints, never add an estimated remainder.
-    if(current()&&!controller.signal.aborted&&!walk?.connected){
-      // An indoor GPS fix may be outside the narrow network radius. Only the
-      // validated outdoor segment may be shown; never extrapolate a duration.
-      const strict=await paxFoot(location,n.point,controller.signal,!walk,true).catch(()=>null);
-      if(strict?.connected||!walk)walk=strict;
-    }
-    if(!current())return;
     const label=n.shifted&&street.name?paxCleanPickup(street.name):paxCleanPickup(paxOwnPlanningModel().pickup,n.shifted);
-    const notes=[];
-    if(walk&&!walk.connected)notes.push('Der grüne Fußweg zeigt nur eine Teilstrecke. Bitte prüfe den Zustieg auf der Karte.');
-    if(n.shifted&&!(different?chosenWalk:walk)?.connected&&(!walk||walk.connected))notes.push('Fußweg vom gewählten Punkt nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
-    else if(!street.name)notes.push('Bitte prüfe die Stelle auf der Karte.');
-    Object.assign(proof,n,{walk,label,note:notes.join(' '),error:''});
+    Object.assign(proof,n,{label,streetNamed:!!street.name,walkPending:true,note:'',error:''});
     // Technical selection only. The request gesture binds the displayed point and price.
     paxPreparePoint(proof);
   }catch(e){
