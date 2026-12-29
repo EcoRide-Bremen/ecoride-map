@@ -307,6 +307,7 @@
 	    .panel.panel-mid .panel-shell { height: var(--sheet-mid-height); }
 	    .panel.collapsed .panel-shell { height: var(--sheet-collapsed-height); padding-bottom: 10px; }
 
+    .panel.panel-half .panel-shell.walk-frame { max-height: calc(100dvh - min(184px, 44dvh)); }
     .title {
       flex-shrink: 0;
       font-weight: 600;
@@ -2911,7 +2912,11 @@ function paxPanelModel(){
   const notice=again&&note&&(note.ride_status==='abgebrochen'||paxDeclined(note.request_status))?note:null;
   const actions={again,notice,board,blocked,paused,reload,changed,check,consent,retry,primary,results,collapsed,
     other:!!r&&!own&&!paxSimpleUi.send,stop:x.search&&x.loading&&!own&&!paxSimpleUi.send};
-  return {state,own,note,cancel,r,s,done,title,last,x,stale,uncertain,road,actions,sentence,times,hints,
+  const path=own?paxBoundWalk(state):r&&!changed&&road;
+  const walking=path?.walk?.connected&&path.walk.duration;
+  const at=protocolTime(meeting);
+  const late=!!walking&&at!==null&&(protocolServerNow()??Date.now())+walking*1000>at;
+  return {state,own,note,cancel,r,s,done,title,last,x,stale,uncertain,road,path,late,actions,sentence,times,hints,
     details:{data,meeting,when,pickup,target,kind,amount,quote,seats:note?paxSeatPhrase(note.request_seats):paxSeatDisplayText(q,row)}};
 }
 function paxSeatPhrase(n){return n>0?n+(Number(n)===1?' Sitzplatz':' Sitzplätze'):'';}
@@ -3009,19 +3014,11 @@ function paxDraw(view){
     tripProtocol.commandSlot?'Bitte laufende Prüfung abwarten.':!valid&&!road?.last?'Angaben werden geprüft …':'');
   show('p1Recheck',a.retry);
   put('shortBookingFeedback',r&&!own?reason:'');button.disabled=!valid||!!reason||!!shortUi.pending||!!tripProtocol.commandSlot||!!m?.action?.pending;
-  const walk=r&&!own&&!a.changed&&road?.walk;
-  const walking=walk?.connected&&walk.duration;
-  const at=protocolTime(meeting);
-  const late=walking&&at!==null&&(protocolServerNow()??Date.now())+walking*1000>at;
-  const mode=s?.quote.mode==='short'&&shortPreviewCurrent(s)&&!(road?.walk&&!road.walk.connected)
-    ?'Etwa '+Math.ceil(s.preview.walk_s/60)+' Min. zu Fuß von deinem Standort':
-    r&&!own?paxWalkSummary(walk):paxWalkLine()||'Gehzeit nicht verfügbar';
-  const walked=paxPanelState.walked;
-  const boundWalk=own&&!x.arrived&&!x.both&&walked?.account===paxPanelState.account&&walked.ride===state.m.rideId&&
-    walked.request===state.q.id&&shortSamePoint(walked.point,state.point);
+  const {path,late}=view;
+  id('panelShell').classList.toggle('walk-frame',!!path?.walk);
   put('p1PickupDistance',visible&&r&&!own&&road?.shifted?'Vorschlag auf der Route':'');
-  put('shortBookingRemaining',r&&!own&&!a.paused?[mode,late?'Zu Fuß schaffst du es wahrscheinlich nicht rechtzeitig.':'',road?.note].filter(Boolean).join('\n'):
-    own&&!x.arrived&&!x.both?(boundWalk?walked.text:mode):'');
+  put('shortBookingRemaining',(own?!x.arrived&&!x.both:r&&!a.paused)?
+    [paxWalkSummary(path),late?'Zu Fuß schaffst du es wahrscheinlich nicht rechtzeitig.':'',path?.note].filter(Boolean).join('\n'):'');
   put('p1Error',(!own&&road?.error&&road.key===paxRoadKey(road.ride)&&!paxChoiceFailure(road.ride)&&road.error)||(!r?shortUi.error:'')||(!own&&!done&&x.gpsMissing?paxGpsHow():''));
   paxPanelState.display=button.disabled?null:paxSimpleTerms(s);
   const stage=paxNoticeKey(note)+'|'+title+'|'+(r?.rideId||'')+'|'+a.primary;
@@ -3114,7 +3111,7 @@ function paxScheduleFrame(){
   if(!map||paxPanelState.framePending)return;
   paxPanelState.framePending=requestAnimationFrame(()=>{
     paxPanelState.framePending=null;
-    const {q,m,row,v,point}=paxMeetingState(),proof=paxDisplayedOffer();
+    const state=paxMeetingState(),{q,m,row,v,point}=state,proof=paxDisplayedOffer();
     const own=q&&['offen','angenommen'].includes(q.status);
     const search=!own&&passengerMapSearchCurrent()&&paxRideResults.length;
     const id=own?m.rideId:proof?.ride||paxRideResults[0]?.rideId;
@@ -3126,18 +3123,19 @@ function paxScheduleFrame(){
     const ride=activeRides.get(String(id)),key=normId(ride?.driver_id);
     const route=key&&passengerMapDriverAllowed(key)&&paxCommonDriverRouteAllowed(key)&&paxCommonRouteAllowed(id)?ride?.route_punkte:null;
     const host=map.getContainer(),top=document.getElementById('panelShell').getBoundingClientRect().top;
-    const walk=!own&&proof?.walk;
-    const frame=JSON.stringify([paxPanelState.account,id,q?.id,!!proof,start,end,walk?.geometry,route,host.clientWidth,host.clientHeight,top]);
+    const path=own?paxBoundWalk(state):proof,walk=path?.walk;
+    const focus=path?.shifted&&protocolPoint(path.wish);
+    const frame=JSON.stringify([paxPanelState.account,id,q?.id,!!proof,start,end,path?.wish,walk?.geometry,route,host.clientWidth,host.clientHeight,top]);
     if(frame===paxPanelState.frame)return;
-    const bounds=new mapboxgl.LngLatBounds().extend(start).extend(end);
-    if(!own&&proof?.shifted&&protocolPoint([paxLng,paxLat]))bounds.extend([paxLng,paxLat]);
+    // The distant destination must not shrink the walk under the markers.
+    const bounds=new mapboxgl.LngLatBounds().extend(start).extend(focus?path.wish:end);
     if(walk)for(const pt of walk.geometry.coordinates)bounds.extend(pt);
     if(Array.isArray(route)){
       try{
         const a=paxNearest(route,start,Infinity),b=paxNearest(route,end,Infinity);
         if(b.index>a.index){
           const line=[a.point,...route.slice(Math.floor(a.index)+1,Math.ceil(b.index)),b.point];
-          for(const pt of line)bounds.extend(pt);
+          if(!focus)for(const pt of line)bounds.extend(pt);
           if(own||proof||paxRideResults.length===1)persistSelectedDriverRoute(key,line);
         }
       }catch{/* Ambiguous or incomplete geometry: frame only the passenger's points. */}
@@ -3146,6 +3144,11 @@ function paxScheduleFrame(){
     paxPanelState.frame=frame;
     const room=Math.max(0,top-host.getBoundingClientRect().top);
     const side=Math.min(104,Math.floor(host.clientWidth*.29));
+    if(focus&&room>0){
+      map.fitBounds(bounds,{padding:{left:side,right:side,top:Math.min(48,room*.38),
+        bottom:Math.max(0,host.clientHeight-room+Math.min(31,room*.21))},duration:0,maxZoom:20,retainPadding:false});
+      return;
+    }
     map.fitBounds(bounds,{padding:{left:side,right:side,top:Math.min(50,room*.33),
       bottom:Math.max(20,host.clientHeight-Math.max(84,room-38))},duration:0,maxZoom:16,retainPadding:false});
   });
@@ -3340,7 +3343,7 @@ function paxResultItem(result,owner){
     void paxInspect(result);
   };
   const hint=document.createElement('small');
-  hint.textContent='Für deinen Fußweg nutzen wir deinen Standort und den Kartendienst Mapbox.';
+  hint.textContent='Für deinen Fußweg nutzen wir den Kartendienst Mapbox.';
   const read=document.createElement('div');read.className='p1Read';read.append(title,facts,hint);
   const status=document.createElement('small');status.className='p1ChoiceStatus';read.append(status);
   card.append(read,choose);
@@ -3840,7 +3843,7 @@ function paxDrawTimes({times}){
 }
 function paxTickKey(view){
  const r=view.state.row;
- return JSON.stringify([view.title,view.actions,view.sentence,view.stale,view.uncertain,
+ return JSON.stringify([view.title,view.late,view.actions,view.sentence,view.stale,view.uncertain,
    r?.request_id,r?.read_revision,r?.meeting?.version,r?.arrived,r&&paxPickupDue(r),view.s?.quote.mode,!!view.s,
    view.s?.quote.mode==='short'&&shortPreviewCurrent(view.s),!!shortUi.pending,!!tripProtocol.commandSlot,
    !!v3View.pending,!!(view.r&&paxCardGpsReady(view.r.rideId)),protocolCurrent(tripProtocol.key)],
@@ -9578,30 +9581,26 @@ async function paxSelectionGPS(current){
 // A refresh is not permission to transmit the location again.
 async function paxRegularWalk(proof,owner){
   const current=()=>shortScopeCurrent(owner)&&paxDisplayedOffer()===proof&&paxProofCurrent(owner.ride);
-  const gps=getPaxGpsPosition(),origin=[paxLng,paxLat],n=proof;
-  if(!gps||!current())return;
+  if(!current())return;
   proof.walkPending=false;
+  if(!proof.shifted){
+    proof.walk=null;proof.note=proof.streetNamed?'':'Bitte prüfe die Stelle auf der Karte.';
+    paxWalkReset();return;
+  }
   const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),10000);
   paxPanelState.pending=controller;
   try{
-    const location=[gps.lng,gps.lat];
-    const different=origin[0]!==gps.lng||origin[1]!==gps.lat;
-    // A missing pedestrian connection is a warning, not a local booking rule.
-    const checkWalk=(from,chosen)=>paxFoot(from,n.point,controller.signal,chosen).catch(()=>null);
-    const chosenWalk=n.shifted&&different?await checkWalk(origin,true):null;
-    if(!current())return;
-    let walk=controller.signal.aborted?null:await checkWalk(location,n.shifted&&!different);
-    // Retry an incomplete network snap with stricter endpoints, never add an estimated remainder.
+    // Both attempts start at the choice, never at an independent device fix.
+    const read=strict=>paxFoot(proof.wish,proof.point,controller.signal,true,strict).catch(()=>null);
+    let walk=await read(false);
     if(current()&&!controller.signal.aborted&&!walk?.connected){
-      // An indoor GPS fix may be outside the narrow network radius. Only the
-      // validated outdoor segment may be shown; never extrapolate a duration.
-      const strict=await paxFoot(location,n.point,controller.signal,!walk,true).catch(()=>null);
+      const strict=await read(true);
       if(strict?.connected||!walk)walk=strict;
     }
     if(!current())return;
     const notes=[];
     if(walk&&!walk.connected)notes.push('Der grüne Fußweg zeigt nur eine Teilstrecke. Bitte prüfe den Zustieg auf der Karte.');
-    if(n.shifted&&!(different?chosenWalk:walk)?.connected&&(!walk||walk.connected))notes.push('Fußweg vom gewählten Punkt nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
+    if(!walk)notes.push('Fußweg vom gewählten Punkt nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
     else if(!proof.streetNamed)notes.push('Bitte prüfe die Stelle auf der Karte.');
     Object.assign(proof,{walk,note:notes.join(' ')});
     paxWalkReset();
@@ -9644,7 +9643,7 @@ async function paxInspect(result){
     if(street.structure)throw Error('STRUCTURE');
     if(street.blocked)throw Error('STREET');
     const label=n.shifted&&street.name?paxCleanPickup(street.name):paxCleanPickup(paxOwnPlanningModel().pickup,n.shifted);
-    Object.assign(proof,n,{label,streetNamed:!!street.name,walkPending:true,note:'',error:''});
+    Object.assign(proof,n,{wish:origin,label,streetNamed:!!street.name,walkPending:true,note:'',error:''});
     // Technical selection only. The request gesture binds the displayed point and price.
     paxPreparePoint(proof);
   }catch(e){
@@ -9690,18 +9689,19 @@ function paxMeetingFromResult(rideId,origin){
 
 function paxMeetingCurrent(v){return currentPaxOwnView(v)&&isCurrentPassengerOperationGuard(v.action?.guard,v.rideId)&&v.offerKey===paxRequestOfferKey(v.rideId)&&v.pickupLat===paxLat&&v.pickupLng===paxLng&&protocolPoint(v.meetingPoint);}
 function paxWalkReset(){paxWalkView.controller?.abort();paxWalkView.controller=null;paxWalkView.generation++;paxWalkView.key=null;paxWalkView.route=null;paxWalkView.state='empty';paxWalkPaint();}
-// Never use the projection distance or the walk from the wish as GPS walking metres.
-function paxWalkSummary(walk){
- if(!walk?.connected)return 'Gehzeit nicht verfügbar';
- return Math.round(walk.distance)+' m bis zum Zustieg · '+(walk.duration?
-   'etwa '+Math.ceil(walk.duration/60)+' Min. zu Fuß':'Gehzeit nicht verfügbar');
+// Session-only. A restored request without its original wish has no walking proof.
+function paxBoundWalk({m,q,point,row}){
+ const w=paxPanelState.walked;
+ return q&&['offen','angenommen'].includes(q.status)&&!row?.arrived&&!row?.boarding?.both&&
+   w?.account===paxPanelState.account&&w.ride===m.rideId&&w.request===q.id&&shortSamePoint(w.point,point)?w:null;
 }
-// Text only for the current tracked context: route result, else an explicitly labelled Luftlinie between the same validated points; null hides the row.
-function paxWalkLine(){
- const w=paxWalkView;
- if(w.state==='pending')return 'Fußweg wird geprüft …';
- if(w.state==='ready'&&w.route?.duration)return 'Etwa '+Math.ceil(w.route.duration/60)+' Min. zu Fuß von deinem Standort';
- return w.state==='empty'?null:'Gehzeit nicht verfügbar';
+function paxWalkSummary(path){
+ if(path?.shifted===false)return '';
+ const walk=path?.walk;
+ if(!walk?.connected)return 'Gehzeit nicht verfügbar';
+ const distance=walk.distance<1000?Math.round(walk.distance)+' m':(walk.distance/1000).toFixed(1).replace('.',',')+' km';
+ return distance+' ab deinem gewählten Punkt · '+(walk.duration?
+   'etwa '+Math.ceil(walk.duration/60)+' Min. zu Fuß':'Gehzeit nicht verfügbar');
 }
 
 function paxWalkPaint(){
@@ -9724,20 +9724,17 @@ function paxWalkValidate(j,from,to,chosen=false){
  const duration=connected&&Number.isFinite(r.duration)&&r.duration>0&&r.distance/r.duration>=.5&&r.distance/r.duration<=3?r.duration:null;
  return Object.freeze({connected,geometry:{type:'LineString',coordinates:g.coordinates.map(p=>[...p])},distance:r.distance,duration,profile:'mapbox/walking',from:[...from],to:[...to]});
 }
-function paxWalkContext(){
- const s=paxMeetingState(),v=s.v;if(!s.valid||!s.origin||!protocolPoint(s.point))return null;
- // Only the still-current, consciously approved GPS position counts; any switch/reset/new fix invalidates.
- const gps=getPaxGpsPosition();if(v.originSource!=='gps'||!gps||v.originGpsGeneration!==gps.generation||gps.lng!==s.origin[0]||gps.lat!==s.origin[1])return null;
- return {key:JSON.stringify([protocolContext(),passengerOperationGeneration,paxRequestUi.revision,v.rideId,v.requestId,v.offerKey,gps.generation,s.origin,s.point,s.mode]),from:s.origin,to:s.point,mode:s.mode};
-}
 function paxWalkSync(){
- const c=paxWalkContext();if(!c){if(paxWalkView.key!==null||paxWalkView.state!=='empty')paxWalkReset();return;}
- if(c.key===paxWalkView.key){paxWalkPaint();return;}paxWalkReset();paxWalkView.key=c.key;
- const proof=paxPanelState.road;
- // Reuse only the approved pair; a later refresh is not consent for another location transfer.
- if(proof?.accepted&&proof.walk&&shortSamePoint(proof.point,c.to)&&shortSamePoint(proof.walk.from,c.from)){
-   paxWalkView.state='ready';paxWalkView.route=proof.walk;
- }else paxWalkView.state='unavailable';
+ const s=paxMeetingState();
+ const path=s.q?paxBoundWalk(s):s.valid&&paxDisplayedOffer();
+ const walk=path?.walk;
+ if(!walk||!shortSamePoint(walk.from,path.wish)||!shortSamePoint(walk.to,s.point)){
+   if(paxWalkView.route)paxWalkReset();
+   return;
+ }
+ if(paxWalkView.route!==walk){
+   paxWalkView.state='ready';paxWalkView.route=walk;
+ }
  paxWalkPaint();
 }
 // R2 presentation only: never infer an origin or a booking mode from request pickup/intent absence.
@@ -9788,10 +9785,9 @@ function bindPaxOwnRideSelection(action,request){
   const v=paxOwnRideView.choice;
   if(currentPaxOwnView(v)&&v.action===action&&v.rideId===String(request.ride_id)&&isCurrentPassengerOperationGuard(action.guard,request.ride_id)){
     const p=paxPanelState.road,s=shortUi.selection;
-    if(p?.ride===v.rideId&&shortSamePoint(p.point,v.meetingPoint)){
-      const seconds=s?.chosen===paxSimpleUi.chosen&&s?.preview?.eligible&&!(p.walk&&!p.walk.connected)?s.preview.walk_s:p.walk?.duration;
+    if(p?.ride===v.rideId&&shortSamePoint(p.point,v.meetingPoint)&&shortSamePoint(p.wish,[v.pickupLng,v.pickupLat])&&s?.quote?.mode==='regular'){
       paxPanelState.walked={account:paxPanelState.account,ride:v.rideId,request:request.id,point:v.meetingPoint,
-        text:s?.quote?.mode==='regular'?paxWalkSummary(p.walk):seconds>0?'Etwa '+Math.ceil(seconds/60)+' Min. zu Fuß von deinem Standort':'Gehzeit nicht verfügbar'};
+        wish:p.wish,shifted:p.shifted,walk:p.walk,note:p.note};
     }
     paxOwnRideView.choice=Object.freeze({...v,requestId:request.id});
   }
