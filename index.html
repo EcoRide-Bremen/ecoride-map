@@ -2505,7 +2505,9 @@ function paxSimpleQueue(force=false){
  const r=paxSimpleResult();
  if(r && paxCapacity(r)?.allowed===false)return;
  if(!r||paxSimpleUi.send||shortUi.pending||tripProtocol.commandSlot)return;const key=shortKey(r.rideId),client=sb,context=protocolContext(),chosen=paxSimpleUi.chosen;if(!force&&paxSimpleUi.lastKey===key&&shortSelection(r.rideId))return;if(paxSimpleUi.queued)return;paxSimpleUi.queued=true;
- Promise.resolve().then(()=>{paxSimpleUi.queued=false;if(!shortScopeCurrent({client,context,ride:String(r.rideId),key,chosen})){paxSimpleQueue();return;}if(paxSimpleUi.send||shortUi.pending||tripProtocol.commandSlot)return;paxSimpleUi.lastKey=key;void shortCheck(r);});
+ // Only the quote queued by the selection itself can initiate a location transfer.
+ const walkProof=!force&&paxPanelState.road?.walkPending?paxPanelState.road:null;
+ Promise.resolve().then(()=>{paxSimpleUi.queued=false;if(!shortScopeCurrent({client,context,ride:String(r.rideId),key,chosen})){paxSimpleQueue();return;}if(paxSimpleUi.send||shortUi.pending||tripProtocol.commandSlot)return;paxSimpleUi.lastKey=key;void shortCheck(r,false,walkProof);});
 }
 function paxSimpleArm(){clearTimeout(paxSimpleUi.timer);paxSimpleUi.timer=null;const r=paxSimpleResult(),s=r&&shortSelection(r.rideId);if(s?.quote.mode==='regular')paxSimpleUi.timer=setTimeout(()=>paxSimpleQueue(true),15000);}
 function paxSimpleSelected(rideId){const r=paxRideResults.find(r=>String(r.rideId)===String(rideId));if(!paxProofCurrent(rideId)||!r||!paxRequestAllowed(rideId))return;paxSimpleClear();paxSimpleUi.chosen=Object.freeze({ride:String(rideId),generation:++paxSimpleUi.choiceGeneration});paxSimpleUi.expiryShown=null;try{shortInitial(r);paxSimpleQueue();}catch(e){shortUi.error=shortMessage(e);shortPaint();}}
@@ -3124,11 +3126,11 @@ function paxScheduleFrame(){
     const route=key&&passengerMapDriverAllowed(key)&&paxCommonDriverRouteAllowed(key)&&paxCommonRouteAllowed(id)?ride?.route_punkte:null;
     const host=map.getContainer(),top=document.getElementById('panelShell').getBoundingClientRect().top;
     const path=own?paxBoundWalk(state):proof,walk=path?.walk;
-    const focus=path?.shifted&&protocolPoint(path.wish);
-    const frame=JSON.stringify([paxPanelState.account,id,q?.id,!!proof,start,end,path?.wish,walk?.geometry,route,host.clientWidth,host.clientHeight,top]);
+    const focus=protocolPoint(walk?.from);
+    const frame=JSON.stringify([paxPanelState.account,id,q?.id,!!proof,start,end,walk?.from,walk?.geometry,route,host.clientWidth,host.clientHeight,top]);
     if(frame===paxPanelState.frame)return;
     // The distant destination must not shrink the walk under the markers.
-    const bounds=new mapboxgl.LngLatBounds().extend(start).extend(focus?path.wish:end);
+    const bounds=new mapboxgl.LngLatBounds().extend(start).extend(focus?walk.from:end);
     if(walk)for(const pt of walk.geometry.coordinates)bounds.extend(pt);
     if(Array.isArray(route)){
       try{
@@ -3343,7 +3345,7 @@ function paxResultItem(result,owner){
     void paxInspect(result);
   };
   const hint=document.createElement('small');
-  hint.textContent='Für deinen Fußweg nutzen wir den Kartendienst Mapbox.';
+  hint.textContent='Für deinen Fußweg nutzen wir deinen Standort und den Kartendienst Mapbox.';
   const read=document.createElement('div');read.className='p1Read';read.append(title,facts,hint);
   const status=document.createElement('small');status.className='p1ChoiceStatus';read.append(status);
   card.append(read,choose);
@@ -3444,7 +3446,7 @@ async function shortWorkerBeforeShortR4(intent,key){const r=await protocolTransp
 async function shortWorker(intent,key){const started=shortPreviewClock(),p=await shortWorkerBeforeShortR4(intent,key);const now=shortPreviewClock(),server=protocolTime(p?.server_at),until=protocolTime(p?.source_valid_until);const window=server!==null&&until!==null?Math.max(0,Math.min(15000,until-server)-(now-started)):0;shortPreviewReceipts.set(p,{at:now,until:now+window,wallUntil:Date.now()+window});return p;}
 function shortOrigin(owner){return new Promise((resolve,reject)=>{if(!navigator.geolocation?.getCurrentPosition)return reject(shortError('GPS_UNAVAILABLE'));navigator.geolocation.getCurrentPosition(p=>{if(!shortScopeCurrent(owner))return reject(shortError('CONTEXT_CHANGED'));const c=p.coords,at=Number(p.timestamp);if(!Number.isFinite(c?.latitude)||!Number.isFinite(c?.longitude)||!Number.isFinite(c?.accuracy)||c.accuracy>30||!Number.isFinite(at))return reject(shortError('SOURCE_UNUSABLE'));resolve({point:[c.longitude,c.latitude],observed:new Date(at).toISOString(),accuracy:c.accuracy});},()=>reject(shortError('GPS_UNAVAILABLE')),{enableHighAccuracy:true,maximumAge:0,timeout:15000});});}
 function shortInitial(result){const action=getPassengerRequestAction(result.rideId,true);if(!action||action.pending)throw shortError('BUSY');capturePaxOwnRideSelection(action,result.rideId,paxLat,paxLng);const initial=paxRequestInitialPayload(action,result.rideId,paxLat,paxLng,false);if(!protocolPoint(initial.p_details.target))throw shortError('OWN_TARGET_REQUIRED');renderPaxOwnRideCard();return {action,initial};}
-async function shortCheck(result,gpsPermit=false){
+async function shortCheck(result,gpsPermit=false,walkProof=null){
  if(paxDisplayedOffer()?.reloadRequired)return null;
  if(!paxProofCurrent(result.rideId)||paxUncertain()||!paxValidSeats()||paxCapacity(result)?.allowed===false)return null;
  if(shortUi.pending||tripProtocol.commandSlot)return null;const owner={gpsPermit,context:protocolContext(),client:sb,ride:String(result.rideId),key:shortKey(result.rideId),chosen:paxSimpleUi.chosen};if(!shortScopeCurrent(owner))return null;
@@ -3463,7 +3465,7 @@ async function shortCheck(result,gpsPermit=false){
    }
    return null;
  }
- if(q.mode==='regular'&&proof?.walkPending){
+ if(q.mode==='regular'&&proof&&proof===walkProof){
    await paxRegularWalk(proof,owner);
    if(!shortScopeCurrent(owner)||paxDisplayedOffer()!==proof||!paxProofCurrent(owner.ride))return null;
  }
@@ -9581,26 +9583,29 @@ async function paxSelectionGPS(current){
 // A refresh is not permission to transmit the location again.
 async function paxRegularWalk(proof,owner){
   const current=()=>shortScopeCurrent(owner)&&paxDisplayedOffer()===proof&&paxProofCurrent(owner.ride);
-  if(!current())return;
-  proof.walkPending=false;
-  if(!proof.shifted){
+  const gps=getPaxGpsPosition();
+  if(!gps||!current()||!paxCardGpsReady(owner.ride))return;
+  const from=[gps.lng,gps.lat];
+  proof.noWalk=paxMeetingMetres(from,proof.point)<=1e-6;
+  syncPaxLocationMarkers();
+  if(proof.noWalk){
     proof.walk=null;proof.note=proof.streetNamed?'':'Bitte prüfe die Stelle auf der Karte.';
     paxWalkReset();return;
   }
   const controller=new AbortController(),limit=setTimeout(()=>controller.abort(),10000);
   paxPanelState.pending=controller;
   try{
-    // Both attempts start at the choice, never at an independent device fix.
-    const read=strict=>paxFoot(proof.wish,proof.point,controller.signal,true,strict).catch(()=>null);
-    let walk=await read(false);
+    // The wish determines the meeting point only. No fallback to a different origin.
+    const read=(strict,wide)=>paxFoot(from,proof.point,controller.signal,wide,strict).catch(()=>null);
+    let walk=await read(false,false);
     if(current()&&!controller.signal.aborted&&!walk?.connected){
-      const strict=await read(true);
+      const strict=await read(true,!walk);
       if(strict?.connected||!walk)walk=strict;
     }
     if(!current())return;
     const notes=[];
     if(walk&&!walk.connected)notes.push('Der grüne Fußweg zeigt nur eine Teilstrecke. Bitte prüfe den Zustieg auf der Karte.');
-    if(!walk)notes.push('Fußweg vom gewählten Punkt nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
+    if(!walk)notes.push('Fußweg von deinem Standort nicht bestätigt. Bitte den Zustieg auf der Karte prüfen.');
     else if(!proof.streetNamed)notes.push('Bitte prüfe die Stelle auf der Karte.');
     Object.assign(proof,{walk,note:notes.join(' ')});
     paxWalkReset();
@@ -9679,7 +9684,8 @@ function paxPreparePoint(proof){
     proof.gps!==getPaxGpsPosition()?.generation||proof.client!==sb||proof.search!==passengerDataSync.search||!paxRequestAllowed(proof.ride))return;
   proof.result=paxRideResults.find(r=>String(r.rideId)===proof.ride);
   proof.accepted=true;
-  paxPanelState.replacement=null;paxSimpleSelected(proof.ride);
+  paxPanelState.replacement=null;
+  try{paxSimpleSelected(proof.ride);}finally{proof.walkPending=false;}
 }
 function paxMeetingFromResult(rideId,origin){
   const proof=paxPanelState.road;
@@ -9689,18 +9695,17 @@ function paxMeetingFromResult(rideId,origin){
 
 function paxMeetingCurrent(v){return currentPaxOwnView(v)&&isCurrentPassengerOperationGuard(v.action?.guard,v.rideId)&&v.offerKey===paxRequestOfferKey(v.rideId)&&v.pickupLat===paxLat&&v.pickupLng===paxLng&&protocolPoint(v.meetingPoint);}
 function paxWalkReset(){paxWalkView.controller?.abort();paxWalkView.controller=null;paxWalkView.generation++;paxWalkView.key=null;paxWalkView.route=null;paxWalkView.state='empty';paxWalkPaint();}
-// Session-only. A restored request without its original wish has no walking proof.
+// Session-only. A restored request without its original walking proof never triggers a new GPS transfer.
 function paxBoundWalk({m,q,point,row}){
  const w=paxPanelState.walked;
  return q&&['offen','angenommen'].includes(q.status)&&!row?.arrived&&!row?.boarding?.both&&
    w?.account===paxPanelState.account&&w.ride===m.rideId&&w.request===q.id&&shortSamePoint(w.point,point)?w:null;
 }
 function paxWalkSummary(path){
- if(path?.shifted===false)return '';
+ if(path?.noWalk)return '';
  const walk=path?.walk;
  if(!walk?.connected)return 'Gehzeit nicht verfügbar';
- const distance=walk.distance<1000?Math.round(walk.distance)+' m':(walk.distance/1000).toFixed(1).replace('.',',')+' km';
- return distance+' ab deinem gewählten Punkt · '+(walk.duration?
+ return Math.round(walk.distance)+' m bis zum Zustieg · '+(walk.duration?
    'etwa '+Math.ceil(walk.duration/60)+' Min. zu Fuß':'Gehzeit nicht verfügbar');
 }
 
@@ -9728,7 +9733,7 @@ function paxWalkSync(){
  const s=paxMeetingState();
  const path=s.q?paxBoundWalk(s):s.valid&&paxDisplayedOffer();
  const walk=path?.walk;
- if(!walk||!shortSamePoint(walk.from,path.wish)||!shortSamePoint(walk.to,s.point)){
+ if(!walk||!shortSamePoint(walk.to,s.point)||(!s.q&&!shortSamePoint(walk.from,s.origin))){
    if(paxWalkView.route)paxWalkReset();
    return;
  }
@@ -9787,7 +9792,7 @@ function bindPaxOwnRideSelection(action,request){
     const p=paxPanelState.road,s=shortUi.selection;
     if(p?.ride===v.rideId&&shortSamePoint(p.point,v.meetingPoint)&&shortSamePoint(p.wish,[v.pickupLng,v.pickupLat])&&s?.quote?.mode==='regular'){
       paxPanelState.walked={account:paxPanelState.account,ride:v.rideId,request:request.id,point:v.meetingPoint,
-        wish:p.wish,shifted:p.shifted,walk:p.walk,note:p.note};
+        noWalk:p.noWalk,walk:p.walk,note:p.note};
     }
     paxOwnRideView.choice=Object.freeze({...v,requestId:request.id});
   }
